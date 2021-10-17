@@ -59,7 +59,7 @@ The AddElement method takes a single argument; an ElementDescriptor.  ElementDes
 
 - TrackingIdX and TrackingIdY are important when you have multiple elements within a control.   The two values, when combined, should uniquely represent the element, and must be maintained if your Paint routine is called again.  This is needed for supporting events.  For example, in a grid control, each cell would have a TrackingIdX / TrackingIdY value associated with it, given the X/Y co-ordinates of the cell. 
 
-- Currently, only muse events are provided, but focus events are coming soon as well as keyboard events.
+- Currently, only mouse events are provided, but focus events are coming soon, as well as keyboard events.
 
 - You can use class-based event handlers by simply using the `AddressOf MyEvent` which is now possible to use even on class members.  You can see this used frequently in the samples, such as WaynesGrid.    All mouse events have the following format:   
 ```
