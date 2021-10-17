@@ -1,3 +1,5 @@
+## _This page is under construction_
+
 # Painting / drawing to your control
 ### The ICustomControl.Paint method
 This is by far the most important method of a CustomControl.  It tells the form engine exactly how you want it to render your control.
@@ -20,7 +22,7 @@ The `Canvas.Dpi` property represents the DPI setting in Windows.  If no DPI scal
 The `Canvas.DpiScaleFactor` property gives a floating point value representing the DPI scaling percentage.  A value of 1 indicates no scaling.  For example, if you have scaling set at 150% on your monitor, then the `Canvas.DpiScaleFactor` property will be 1.5.
 
 The `Canvas.AddElement` method is used for adding elements to your control.  An *element* is considered to be something that the form-engine will render for you.  For example, you might have a grid control that is display 100 cells at a time.  Each of those cells would be an *element*.  Elements can overlap each over (allowing for opacity/transparency).  The form engine draws them in the order that you call AddElement, meaning that the last element added will have the highest z-order.
-
+***
 ### AddElement(ElementDescriptor)
 The AddElement method takes a single argument; an ElementDescriptor.  ElementDescriptor is a UDT that defines exactly how the element will be drawn and how it reacts to events like mouse clicks.
 
@@ -47,7 +49,7 @@ The AddElement method takes a single argument; an ElementDescriptor.  ElementDes
        Corners As Corners               ' options to customize corner rendering
        Borders As Borders               ' options to customize border rendering
     End Type
-
+***
 ### Tips
 - Each time your OnPaint method is called, you start with a blank canvas.
 
