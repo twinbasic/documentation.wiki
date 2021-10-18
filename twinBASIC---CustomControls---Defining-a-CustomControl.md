@@ -7,23 +7,23 @@ A CustomControl is simply an ordinary twinBASIC class, with a few extra attribut
 
 This is a required attribute for all CustomControls.  You must provide the relative path to an image file within your project that can be used to identify your control in the form designer toolbox.  We recommend that you put the image file in the Miscellaneous folder in your project.
 
-![CustomControl attribute](https://www.twinbasic.com/images/wiki/ccGridButtonImage.png)
+![CustomControl GridImage Folder](https://www.twinbasic.com/images/wiki/ccGridButtonImage.png)
 ***
 ###  ClassId() attribute
-![CustomControl attribute](https://www.twinbasic.com/images/wiki/ccClassIdAttribute.png)
+![CustomControl ClassId Attribute](https://www.twinbasic.com/images/wiki/ccClassIdAttribute.png)
 
 This is a required attribute for all CustomControls.  You must provide a unique CLSID (GUID) in order for the form engine to work with your control. 
 ##### TIP:  if you enter ` [ ClassId () ] ` twinBASIC helps you out - just press the 'insert a randomly generated GUID' text:
 
-![CustomControl attribute](https://www.twinbasic.com/images/wiki/ccClassIdInsert.png)
+![CustomControl ClassId auto-generate](https://www.twinbasic.com/images/wiki/ccClassIdInsert.png)
 ***
 ###  COMCreatable() attribute
-![CustomControl attribute](https://www.twinbasic.com/images/wiki/ccCOMCreatable.png)
+![CustomControl COMCreatable attribute](https://www.twinbasic.com/images/wiki/ccCOMCreatable.png)
 
 This is an optional attribute, but it is usually advisable to set this attribute to False, as you don't need to instantiate CustomControls from external COM environments.
 ***
 ### Must implement ICustomControl
-![CustomControl attribute](https://www.twinbasic.com/images/wiki/ccICustomControl.png)
+![CustomControl ICustomControl interface](https://www.twinbasic.com/images/wiki/ccICustomControl.png)
 
 All CustomControls *must* implement CustomControls.ICustomControl.  This interface currently has 3 methods that you must implement:
 
