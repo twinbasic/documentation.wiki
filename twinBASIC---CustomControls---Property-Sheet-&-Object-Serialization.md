@@ -24,7 +24,7 @@ An alternative method for setting up default values is to inline them into the c
 The `Deserialize(Me)` call inside your serialization constructor will overwrite the property value if  the control is being synchronized from the persisted property sheet data.
 ***
 ### Enumerations
-Enumerations that you define in your twinBASIC project are supported.  Simply expose a class field with the enumeration as normal:
+Enumerations that you define in your twinBASIC project are supported.  Simply expose a class field with the enumeration:
 
 ![CustomControl attribute](https://www.twinbasic.com/images/wiki/ccMyEnumFieldPropertySheet.png)
 
@@ -58,7 +58,7 @@ Events that you define in your class will be exposed in the Events property shee
 At the moment, the form-designer doesn't yet support code-behind-forms, so this feature is not yet complete.
 ***
 ### Tips
-- If you make changes to your CustomControl class, such as exposing new properties or changing how a control is drawn, these changes will get reflected immediately to open form designers.  Form designers will show a 'resync' button when you return to them, once pressed the changes will be apparent.
+- If you make changes to your CustomControl class, such as exposing new properties or changing how a control is drawn, these changes will get reflected immediately to any open form designers.  Form designers will show a 'resync' button when you return to them, once pressed the changes will be apparent.
 
 - The serialization happens via JSON when running in the IDE, but via a binary format when running in a compiled DLL/EXE.  The `SerializationInfo` object that is passed to your serialization constructor is a different implementation when running in the IDE, but this should be transparent to you as a CustomControl implementer.
 
