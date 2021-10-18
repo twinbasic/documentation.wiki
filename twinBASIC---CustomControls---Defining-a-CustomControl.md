@@ -1,25 +1,30 @@
-## _This page is under construction_
-
 # Defining a CustomControl
 A CustomControl is simply an ordinary twinBASIC class, with a few extra attributes and requirements.
 
 ***
 ### CustomControl() attribute
-(PICTURE)
+![CustomControl attribute](https://www.twinbasic.com/images/wiki/ccCustomControlAttribute.png)
+
 This is a required attribute for all CustomControls.  You must provide the relative path to an image file within your project that can be used to identify your control in the form designer toolbox.  We recommend that you put the image file in the Miscellaneous folder in your project.
-(PICTURE)
+
+![CustomControl attribute](https://www.twinbasic.com/images/wiki/ccGridButtonImage.png)
 ***
 ###  ClassId() attribute
-(PICTURE)
+![CustomControl attribute](https://www.twinbasic.com/images/wiki/ccClassIdAttribute.png)
+
 This is a required attribute for all CustomControls.  You must provide a unique CLSID (GUID) in order for the form engine to work with your control. 
-##### TIP:  if you enter `[ ClassId () ]` twinBASIC helps you out:
-(PICTURE)
+##### TIP:  if you enter ` [ ClassId () ] ` twinBASIC helps you out - just press the 'insert a randomly generated GUID' text:
+
+![CustomControl attribute](https://www.twinbasic.com/images/wiki/ccClassIdInsert.png)
 ***
 ###  COMCreatable() attribute
-(PICTURE)
+![CustomControl attribute](https://www.twinbasic.com/images/wiki/ccCOMCreatable.png)
+
 This is an optional attribute, but it is usually advisable to set this attribute to False, as you don't need to instantiate CustomControls from external COM environments.
 ***
 ### Must implement ICustomControl
+![CustomControl attribute](https://www.twinbasic.com/images/wiki/ccICustomControl.png)
+
 All CustomControls *must* implement CustomControls.ICustomControl.  This interface currently has 3 methods that you must implement:
 
     Sub Initialize(ByVal Context As CustomControlContext)
@@ -44,7 +49,7 @@ As twinBASIC doesn't yet support inheritance, you must expose a set of common pr
     Public Visible As Boolean
 The form designer and the form engine work with these properties, so it is important to include them in your CustomControl class.
 
-Note that the form designer works with pixel values which are not DPI-scaled.  So the Left/Top/Width/Height properties of your control do not reflect DPI scaling.  For example, if your control has a width of 50 pixels, then at DPI 150%, then the actual drawing width is 75 pixels ( see [Painting / drawing to your control](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC---CustomControls---Painting---drawing-to-your-control)).
+Note that the form designer works with pixel values which are not DPI-scaled.  So the Left/Top/Width/Height properties of your control do not reflect DPI scaling.  For example, if your control has a width of 50 pixels, then at DPI 150%, then the actual drawing width is 75 pixels ( see [Painting / drawing to your control](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC---CustomControls---Painting---drawing-to-your-control) ).
 ***
 ### Must have a serialization constructor
 CustomControls *must* offer a serialization constructor:
