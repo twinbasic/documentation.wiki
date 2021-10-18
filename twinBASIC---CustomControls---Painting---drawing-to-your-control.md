@@ -1,8 +1,8 @@
-## _This page is under construction_
-
 # Painting / drawing to your control
 ### The ICustomControl.Paint method
 This is by far the most important method of a CustomControl.  It tells the form engine exactly how you want it to render your control.
+
+_**TIP: It is highly advisable to look at and experiment with the sample project provided with twinBASIC before trying to implement your own CustomControl.**_
 
     Private Sub OnPaint(ByVal Canvas As CustomControls.Canvas)  _
         Implements ICustomControl.Paint
@@ -44,10 +44,10 @@ The AddElement method takes a single argument; an ElementDescriptor.  ElementDes
        TrackingIdX As LongLong          ' for tracking this element, passed to events
        TrackingIdY As LongLong          ' for tracking this element, passed to events
        Text As String                   ' the text to render
-       TextRenderingOptions As TextRendering ' options to customize text rendering
-       BackgroundFill As Fill           ' options to customize back fill rendering
-       Corners As Corners               ' options to customize corner rendering
-       Borders As Borders               ' options to customize border rendering
+       TextRenderingOptions As TextRendering ' options to customize text rendering (object)
+       BackgroundFill As Fill           ' options to customize back fill rendering (object)
+       Corners As Corners               ' options to customize corner rendering (object)
+       Borders As Borders               ' options to customize border rendering (object)
     End Type
 ***
 ### Tips
