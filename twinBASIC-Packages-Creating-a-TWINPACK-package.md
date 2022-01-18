@@ -2,13 +2,13 @@
 
 To create a new TWINPACK package, navigate to the twinBASIC activity panel and choose the option labelled 'Package':
 
-<img src="https://twinbasic.com/images/wiki/packCreatePackage1.png" alt="Create Package" width="40%">
+<img src="https://twinbasic.com/images/wiki/packCreatePackage1.png" alt="Create Package" width="55%">
 <br>
 <br>
 
 Once you've created the project, you should find the extra 'TWINBASIC PACKAGE MANAGER' panel in the main Explorer activity panel:
 
-<img src="https://twinbasic.com/images/wiki/packCreatePackage2.png" alt="Create Package" width="25%">
+<img src="https://twinbasic.com/images/wiki/packCreatePackage2.png" alt="Create Package" width="45%">
 <br>
 <br>
 
@@ -29,7 +29,7 @@ You can now create components (Class, Module, Interface) in your project as norm
 
 Use this option if you want to just create a local TWINPACK file that you can use in other projects.  For this, the build process is the same as any ordinary twinBASIC build... just hit the Build button in the TWINBASIC panel:
 
-<img src="https://twinbasic.com/images/wiki/packCreateTWINPACK.png" alt="Create Package" width="75%">
+<img src="https://twinbasic.com/images/wiki/packCreateTWINPACK.png" alt="Create Package" width="85%">
 <br>
 <br>
 
@@ -51,16 +51,16 @@ If you're publishing your package onto TWINSERV, you don't need to create the TW
 
 You will then be prompted to confirm the package details:
 
-<img src="https://twinbasic.com/images/wiki/packPublishPackage1.png" alt="Create Package" width="45%">
+<img src="https://twinbasic.com/images/wiki/packPublishPackage1.png" alt="Create Package" width="65%">
 <br>
 <br>
 
 After pressing `YES`, the package will be uploaded to TWINSERV.   Check the `DEBUG CONSOLE` for completion notices:
 
-<img src="https://twinbasic.com/images/wiki/packPublishComplete1.png" alt="Create Package" width="75%">
+<img src="https://twinbasic.com/images/wiki/packPublishComplete1.png" alt="Create Package" width="85%">
 <br>
 <br>
 
  If the package got uploaded successfully, it should be available via TWINSERV within a few moments.   If you've created a `PUBLIC` package, others will be able to see and download it at this point.
 
-See {LINK} for referencing and using the packages from TWINSERV. 
+See [Importing a package from TWINSERV](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-Packages-Importing-a-package-from-TWINSERV) for referencing and using the uploaded packages.
