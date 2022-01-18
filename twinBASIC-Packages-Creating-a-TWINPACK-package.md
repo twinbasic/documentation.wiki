@@ -35,7 +35,7 @@ Use this option if you want to just create a local TWINPACK file that you can us
 
 You'll see the build output notification in the `DEBUG CONSOLE`, as seen above.
 
-Job done.  See {LINK} for referencing and using the TWINPACK file in other twinBASIC projects.
+Job done.  See [Importing a package from a TWINPACK file](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-Packages-Importing-a-package-from-a-TWINPACK-file) for referencing and using the TWINPACK file in other twinBASIC projects.
 
 <br>
 
