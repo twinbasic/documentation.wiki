@@ -29,7 +29,7 @@ You can now create components (Class, Module, Interface) in your project as norm
 
 Use this option if you want to just create a local TWINPACK file that you can use in other projects.  For this, the build process is the same as any ordinary twinBASIC build... just hit the Build button in the TWINBASIC panel:
 
-<img src="https://twinbasic.com/images/wiki/packCreateTWINPACK.png" alt="Create Package" width="85%">
+<img src="https://twinbasic.com/images/wiki/packCreateTWINPACK.png" alt="Create Package" width="95%">
 <br>
 <br>
 
@@ -43,7 +43,7 @@ Job done.  See {LINK} for referencing and using the TWINPACK file in other twinB
 
 If you're publishing your package onto TWINSERV, you don't need to create the TWINPACK file manually.  Just use the 'PUBLISH THIS PACKAGE' button:
 
-<img src="https://twinbasic.com/images/wiki/packPublishButton.png" alt="Create Package" width="25%">
+<img src="https://twinbasic.com/images/wiki/packPublishButton.png" alt="Create Package" width="45%">
 <br>
 <br>
 
