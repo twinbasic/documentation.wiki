@@ -64,3 +64,16 @@ After pressing `YES`, the package will be uploaded to TWINSERV.   Check the `DEB
  If the package got uploaded successfully, it should be available via TWINSERV within a few moments.   If you've created a `PUBLIC` package, others will be able to see and download it at this point.
 
 See [Importing a package from TWINSERV](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-Packages-Importing-a-package-from-TWINSERV) for referencing and using the uploaded packages.
+
+<br>
+<br>
+
+### Special files LICENCE.md and CHANGELOG.md
+
+When you create a new package project, you'll see two additional files created for you in the project filesystem:
+
+<img src="https://twinbasic.com/images/wiki/packLicenceFiles.png" alt="Create Package" width="55%">
+<br>
+<br>
+
+If you're publishing a `PUBLIC` package to the package manager service, it is important that you edit these two files before publishing.  These are both markdown files, and will in future become more accessible to users that are considering using your package from TWINSERV. 
