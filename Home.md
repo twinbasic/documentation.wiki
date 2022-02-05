@@ -12,3 +12,4 @@
 2. [Creating a TWINPACK package](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-Packages-Creating-a-TWINPACK-package)
 3. [Importing a package from TWINSERV](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-Packages-Importing-a-package-from-TWINSERV)
 4. [Importing a package from a TWINPACK file](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-Packages-Importing-a-package-from-a-TWINPACK-file)
+5. [Updating a package](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-Packages-Updating-a-package)
