@@ -16,6 +16,6 @@ You will then be prompted to remove it from the filesystem:
 <br/>
 <br/>
 
-Select YES.  Now, you can add the updated package to your project as usual:
+Select YES.  Now, you can add the updated package to your project as usual.  See [Importing a package from TWINSERV](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-Packages-Importing-a-package-from-TWINSERV).
 
 #### Don't forget to close the Settings file and save the changes! (which will in turn cause a restart of the compiler).
