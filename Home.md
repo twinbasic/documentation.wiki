@@ -1,5 +1,9 @@
 ### Welcome to the twinBASIC wiki!
 
+## ActiveX
+1. [HOW TO: Create a Custom ActiveX Control with twinBASIC](https://nolongerset.com/create-activex-control-with-twinbasic/) _[by Mike Wolfe @nolongerset]_
+2. [HOW TO: Create a Tool Window in the VBIDE with twinBASIC](https://nolongerset.com/create-a-vbe-addin-with-twinbasic/) _[by Mike Wolfe @nolongerset]_
+
 ## CustomControls
 1. [Introduction](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-CustomControls-Introduction)
 2. [Defining a CustomControl](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC---CustomControls---Defining-a-CustomControl)
