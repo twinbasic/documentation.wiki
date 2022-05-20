@@ -9,3 +9,4 @@ It is HIGHLY recommended that you override the default behaviour, and instead pr
 <img src="https://twinbasic.com/images/wiki/tbWebView2CreateEvent.png" alt="Create Package" width="80%">
 <br>
 <br>
+ Set the `EnvironmentOptions.UserDataFolder` property to a string containing the output path to use (folder will be created if necessary).
