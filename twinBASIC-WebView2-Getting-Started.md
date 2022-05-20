@@ -31,7 +31,7 @@ There are lots of WebView2 properties and events to experiment with.
 <img src="https://twinbasic.com/images/wiki/tbWebView2Properties.png" alt="Create Package" width="45%">
 <br>
 <br>
-Note that toggling any property will show extra information at the bottom of the properties list to give you a little bit more information.  For further information on a particular property, try searching the official [WebView2 documentation](https://docs.microsoft.com/en-us/microsoft-edge/webview2/)
+Note that toggling any property will show extra information at the bottom of the properties list to give you a little bit more information.  For further information on a particular property, try searching the official <a href="https://docs.microsoft.com/en-us/microsoft-edge/webview2/">WebView2 documentation</a>
 
 ## Samples
 
