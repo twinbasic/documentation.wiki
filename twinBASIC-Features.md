@@ -1,4 +1,4 @@
-This page is intended to list all new features that twinBASIC brings. They are categorized with the following sections.
+This page is intended to list all new features that twinBASIC brings, and assumes existing familiarity with the principles of programming in the BASIC language. They are categorized with the following sections.
 
 * [Language Syntax](https://github.com/twinbasic/documentation/wiki/twinbasic-features#language-syntax)
 * [Project Configuration](https://github.com/twinbasic/documentation/wiki/twinbasic-features#project-configuration)
@@ -18,7 +18,7 @@ This page is intended to list all new features that twinBASIC brings. They are c
 ## Interfaces and coclasses
 
 ### Defining interfaces
-twinBASIC supports defining COM interfaces using BASIC syntax, rather than needing an type library with IDL and C++. The generic form for this is as follows:
+twinBASIC supports defining COM interfaces using BASIC syntax, rather than needing an type library with IDL and C++. These are only supported in .twin files, not in legacy .bas or .cls files. They must appear *before* the `Class` or `Module` statement, and will always have a project-wide scope. the The generic form for this is as follows:
 
 ```
 [ InterfaceId ("00000000-0000-0000-0000-000000000000") ]
@@ -52,8 +52,54 @@ Available attributes for methods currently include:
 
 * `[ PreserveSig ]` - For COM interfaces, normally methods return an HRESULT that the language hides from you. The `[ PreserveSig ]` attribute overrides this behavior and defines the function exactly as you provide. This is neccessary if you need to define it as returning something other than a 4-byte `Long`, or want to handle the result yourself, bypassing the normal runtime error raised if the return value is negative (this is helpful when a negative value indicates an expected, acceptable failure, rather than a true error, like when an enum interface is out of items).
 
+* `[ DispId (number) ]` - Defines a dispatch ID associated with the method.
 
-### Changes to `Implements`
+#### Example 
+```
+[ InterfaceId("E7064791-0E4A-425B-8C8F-08802AAFEE61") ]
+[ Description("Defines the IFoo interface") ]
+[ OleAutomation (False) ]
+Interface IFoo Extends IUnknown
+    Sub MySub(Arg1 As Long)
+    Function Clone() As IFoo
+    [ PreserveSig ]
+    Function MyFunc([ TypeHint(MyEnum) ] Arg1 As Variant) As Boolean
+End Interface 
+```
+(Where MyEnum is a standard `Enum ... End Enum` block.
+
+
+### Defining coclasses
+In addition to interfaces, twinBASIC also allows defining coclasses-- creatable classes that implement one or more defined interfaces. Like interfaces, these too must be in .twin files and not legacy .bas/.cls files, and must appear prior to the `Class` or `Module` statement. The generic form is:
+
+```
+[ CoClassId ("00000000-0000-0000-0000-000000000000") ]
+*<attributes>*
+CoClass <name>
+    [ Default ] Interface <interface name>
+    *[ Default, Source] Interface <event interface name>*
+    *<additional Interface items>*
+End CoClass
+```
+Each coclass must specify a `[ Default ]` interface, a source interface and additional interfaces are optional. Each represents a contract that the class will provide an implementation of the given interface. Note that at this time, twinBASIC does not yet support defining `dispinterface` interfaces, the usual form of Source interfaces for events.
+
+The attributes available for coclasses are as follows:
+* `[ Description ("text") ]` - Provides a description in info popups and other places.
+* `[ ComCreatable (True/False) ]` - Indicates that this coclass can be created with the `New` keyword. This is *True* by default. 
+* `[ AppObject ]` - Indicates the class is part of the global namespace. You should not include this attribute without a full understanding of the meaning.
+* `[ Hidden ]` - Hides the coclass from appearing in certain places. 
+
+#### Example
+```
+[ CoClassId ("52112FA1-FBE4-11CA-B5DD-0020AFE7292D") ]
+CoClass Foo
+   [ Default] Interface IFoo
+   Interface IBar
+End CoClass
+```
+Where `IFoo` and `IBar` are interface defined with the `Interface` syntax described earlier.
+
+### Enhancements to `Implements`
 * Implements allowed on inherited interfaces-- e.g. you can just implement `IShellFolder2`, and provide all the methods for `IShellFolder`, and tB will automatically respond to `IUnknown::QueryInterface` for `IShellFolder` *and* `IShellFolder2`.
 * If you have an interface multiple others extend from, you can write multiple implementations, or specify one implementation for all. For example: 
 
