@@ -9,11 +9,51 @@ This page is intended to list all new features that twinBASIC brings. They are c
 
 # Language Syntax
 
-* `LongPtr` data type (4 bytes on 32bit, 8 on 64bit)
-* `LongLong` data type, available in both 32bit and 64bit (VBA `LongLong` is only available in 64bit Office)
-* True `Decimal` data type instead of just inside a `Variant`.
-* All the standard accessories for the new data types, e.g. `DefDec`/`DefLngLng`/`DefLongPtr`, `CDec`/`CLngLng`/`CLongPtr`, and `vbDecimal`/`vbLongLong`/`vbLongPtr` constants for type checking.
-* Define interfaces and coclasses in language
+## New data types
+* `LongPtr` Meant primarily to handle pointers, `LongPtr` is a 4-byte (32 bits) signed integer in 32bit mode, and a signed 8-byte integer (64 bits) in 64bit mode.
+* `LongLong` A signed 8-byte (64 bits) integer, ranging from -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807. Note that this type is available in both 32bit and 64bit mode (VBA restricts it to 64bit mode). 
+* `Decimal` In twinBASIC, `Decimal` is implementented as a full, regular data type, in addition to use within a `Variant`. This is a 16-byte (128 bits) type which holds a 12-byte (96 bits) integer with variable decimal point scaling and sign bit information. Values range from -79,228,162,514,264,337,593,543,950,335 to 79,228,162,514,264,337,593,543,950,335.
+* All of the datatype management features also exist for these types: `DefDec`/`DefLngLng`/`DefLongPtr`, `CDec`/`CLngLng`/`CLongPtr`, and `vbDecimal`/`vbLongLong`/`vbLongPtr` constants for type checking.
+
+## Interfaces and coclasses
+
+### Defining interfaces
+twinBASIC supports defining COM interfaces using BASIC syntax, rather than needing an type library with IDL and C++. The generic form for this is as follows:
+
+```
+[ InterfaceId ("00000000-0000-0000-0000-000000000000") ]
+*<attributes>*
+Interface <name> Extends <base-interface>
+    *<attributes>*
+    <method 1>
+    *<attributes>*
+    <method 2>
+    ...
+End Interface
+```
+Methods can be any of the following: `Sub`, `Function`, `Property Get`, `Property Let`, or `Property Set`, with arguments following the standard syntax, and with the standard attributes available. These cannot be modified with `Public/Private/Friend`. `End <method>` is not used, as these are prototype definitions only. 
+
+Available attributes for interfaces currently include:
+* `[ Description ("text") ]` - Provides a description in information popups, and is exported as a `helpstring` attribute in the type library (if applicable).
+
+* `[ Hidden ]` - Hides the interface from certain Intellisense and other lists.
+
+* `[ Restricted ]` - Restricts the interface methods from being called in most contexts.
+
+* `[ OleAutomation (True/False) ]` - Controls whether this attribute is applied in the typelibrary. This attribute is set to **True** by default.
+
+* `[ ComImport ]` - Specifies that an interface is an import from an external COM library, for instance, the Windows shell.
+
+* `[COMExtensible (True/False) ]` - Specifies whether new members added at runtime can be called by name through an interface implementing IDispatch. This attribute is set to **False** by default.
+
+Available attributes for methods currently include:
+
+* `[ Description ("text") ]` - See above.
+
+* `[ PreserveSig ]` - For COM interfaces, normally methods return an HRESULT that the language hides from you. The `[ PreserveSig ]` attribute overrides this behavior and defines the function exactly as you provide. This is neccessary if you need to define it as returning something other than a 4-byte `Long`, or want to handle the result yourself, bypassing the normal runtime error raised if the return value is negative (this is helpful when a negative value indicates an expected, acceptable failure, rather than a true error, like when an enum interface is out of items).
+
+
+### Changes to `Implements`
 * Implements allowed on inherited interfaces-- e.g. you can just implement `IShellFolder2`, and provide all the methods for `IShellFolder`, and tB will automatically respond to `IUnknown::QueryInterface` for `IShellFolder` *and* `IShellFolder2`.
 * If you have an interface multiple others extend from, you can write multiple implementations, or specify one implementation for all. For example: 
 
@@ -24,6 +64,8 @@ IOleWindow_GetWindow() As LongPtr _
 
 * `Implements` allowed on interfaces with 'As Any' parameters-- you can substitute `LongPtr`.
 * `Implements Via` to extend classes.
+
+## Other new language features
 * `vbNullPtr` allows passing null pointers to UDT members of APIs/interfaces. In VBx you'd have to declare them `As Any` and then pass `ByVal 0` at call sites.
 * Short-circuit conditional operators `OrElse` and `AndAlso`.
 * Bitshift operators << and >>
