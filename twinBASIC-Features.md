@@ -100,22 +100,57 @@ End CoClass
 Where `IFoo` and `IBar` are interface defined with the `Interface` syntax described earlier.
 
 ### Enhancements to `Implements`
-* Implements allowed on inherited interfaces-- e.g. you can just implement `IShellFolder2`, and provide all the methods for `IShellFolder`, and tB will automatically respond to `IUnknown::QueryInterface` for `IShellFolder` *and* `IShellFolder2`.
+* `Implements` in twinBASIC is allowed on inherited interfaces-- for instance, if you have `Interface IFoo2 Extends IFoo`, you then use `Implements IFoo2` in a class, where in VBx this would not be allowed. You'll need to provide methods for all inherited interfaces (besides `IDispatch` and `IUnknown`). The class will mark all interfaces as available-- you don't need a separate statement for `IFoo`, it will be passed through `Set` statements (and their underlying `QueryInterface` calls) automatically.
+
 * If you have an interface multiple others extend from, you can write multiple implementations, or specify one implementation for all. For example: 
 
-```
-IOleWindow_GetWindow() As LongPtr _
-  Implements IOleWindow.GetWindow, IShellBrowser.GetWindow, IShellView2.GetWindow
-```
+    ```
+    IOleWindow_GetWindow() As LongPtr _
+      Implements IOleWindow.GetWindow, IShellBrowser.GetWindow, IShellView2.GetWindow
+    ```
 
-* `Implements` allowed on interfaces with 'As Any' parameters-- you can substitute `LongPtr`.
+* `Implements` allowed on interfaces with 'As Any' parameters: In VBx, you'd get an error if you attempted to use any interface containing a member with an `As Any` argument. With twinBASIC, this is allowed if you substitute `As LongPtr` for `As Any`, for example:
+
+    ```
+    Interface IFoo Extends IUnknown
+        Sub Bar(ppv As Any)
+    End Interface
+
+    Class MyClass
+    Implements IFoo
+
+    Private Sub IFoo_Bar(ppv As LongPtr) Implements IFoo.Bar
+
+    End Sub
+    ```
+
 * `Implements Via` to extend classes.
 
-## Other new language features
-* `vbNullPtr` allows passing null pointers to UDT members of APIs/interfaces. In VBx you'd have to declare them `As Any` and then pass `ByVal 0` at call sites.
-* Short-circuit conditional operators `OrElse` and `AndAlso`.
-* Bitshift operators << and >>
+## New Language Syntax
+
+### New operators
+* Bitshift operators ``<<`` and ``>>`` perform left-shift and right-shift operations on a numeric variable. Note that shifts beyond available size result in 0, not wrapping.   
+
+* `vbNullPtr` - Allows passing null pointers to UDT members of APIs/interfaces. The equivalent behavior in VBx is to declare them `As Any` and then pass `ByVal 0` at call sites.
+
+    **Example**
+    ```
+    Type Foo
+       bar As Long
+    End Type
+    Public Declare PtrSafe Function MyFunc Lib "MyDLL" (pFoo As Foo) As Long
+
+    Private Sub CallMyFunc()
+        Dim ret As Long = MyFunc(vbNullPtr)
+    End Sub
+    ```
+* Short-circuit conditional operators `OrElse` and `AndAlso`. With the regular `Or` and `And` statements, both sides are evaluated, even when not necessary. With a short circuit operator, if the condition is resolved by the first side, the other side is not evaluated. So if you have:
+`If Condition1 OrElse Condition2 Then`, if Condition1 is `True`, then `Condition2` will not be evaluated, and any code called by it will not run. 
+
 * New assignment operators: += -= /= *= ^= &= <<= >>=
+
+These are the equivalent of `var = var (operand) (var2)`. So `i += 1` is the equivalent of `i = i + 1`. 
+
 * Thread safety/multithreading support-- no native language syntax yet (planned), but you can call `CreateThread` directly with no hacks.
 * `AddressOf` can be used on class/form/usercontrol members, including from outside the class by specifying the instance. Also, no need for `FARPROC`-type functions, you can use it like `Ptr = AddressOf Func`.
 * Overloading, both with type of argument and number of arguments.
