@@ -147,13 +147,97 @@ Where `IFoo` and `IBar` are interface defined with the `Interface` syntax descri
 * Short-circuit conditional operators `OrElse` and `AndAlso`. With the regular `Or` and `And` statements, both sides are evaluated, even when not necessary. With a short circuit operator, if the condition is resolved by the first side, the other side is not evaluated. So if you have:
 `If Condition1 OrElse Condition2 Then`, if Condition1 is `True`, then `Condition2` will not be evaluated, and any code called by it will not run. 
 
-* New assignment operators: += -= /= *= ^= &= <<= >>=
+* New assignment operators: `+= -= /= *= ^= &= <<= >>=`
 
-These are the equivalent of `var = var (operand) (var2)`. So `i += 1` is the equivalent of `i = i + 1`. 
+    These are the equivalent of `var = var (operand) (var2)`. So `i += 1` is the equivalent of `i = i + 1`. 
 
-* Thread safety/multithreading support-- no native language syntax yet (planned), but you can call `CreateThread` directly with no hacks.
-* `AddressOf` can be used on class/form/usercontrol members, including from outside the class by specifying the instance. Also, no need for `FARPROC`-type functions, you can use it like `Ptr = AddressOf Func`.
-* Overloading, both with type of argument and number of arguments.
+### Thread safety/multithreading support
+While there's no native language syntax yet (planned), but you can call `CreateThread` directly with no hacks. Previous BASIC languages typically required elaborate workarounds to be able to use `CreateThread` for anything but some specialized, extremely simple things. In twinBASIC, you can call it and all other threading APIs without any special steps, other than of course the careful management of doing threading at a low level like this. 
+
+#### Example
+
+In a new Standard EXE project, add a CommandButton and TextBox to your form:
+
+```
+    Private Declare PtrSafe Function GetCurrentThreadId Lib "kernel32" () As Long
+
+    Private Declare PtrSafe Function CreateThread Lib "kernel32" ( _
+                            ByRef lpThreadAttributes As Any, _
+                            ByVal dwStackSize As Long, _
+                            ByVal lpStartAddress As LongPtr, _
+                            ByRef lpParameter As Any, _
+                            ByVal dwCreationFlags As Long, _
+                            ByRef lpThreadId As Long) As LongPtr
+
+    Private Declare PtrSafe Function WaitForSingleObject Lib "kernel32" ( _
+                            ByVal hHandle As LongPtr, _
+                            ByVal dwMilliseconds As Long) As Long
+
+ 
+    
+    Private Const INFINITE = -1&
+    
+    Private Sub Command1_Click() Handles Command1.Click
+        Dim lTID As Long
+        Dim lCurTID As Long
+        Dim hThreadNew As LongPtr
+        lCurTID = GetCurrentThreadId()
+        hThreadNew = CreateThread(ByVal 0, 0, AddressOf TestThread, ByVal 0, 0, lTID)
+        Text1.Text = "Thread " & lCurTID & " is waiting on thread " & lTID
+        Dim hr As Long
+        hr = WaitForSingleObject(hThreadNew, 30000&) 'Wait 30s as a default. You can use INFINITE instead if you never want to time out.
+        Text1.Text = "Wait end code " & CStr(hr)
+    End Sub
+
+    Public Sub TestThread()
+        MsgBox "Hello thread"
+    End Sub
+```
+Under a single-threaded code, if you called `TestThread` before updating `Text1.Text`, the text wouldn't update until you clicked ok on the message box. But here, the message box in launched in a separate thread, so execution continues and updates the text, after which we manually choose to wait for the message box thread to exit.
+
+
+### Improvements to `AddressOf` 
+`AddressOf` can be now be used on class/form/usercontrol members, including from outside the class by specifying the instance. Also, no need for `FARPROC`-type functions, you can use it like `Ptr = AddressOf Func`. So if you have class `CFoo` with member function `bar`, the following is valid:
+```
+Dim foo1 As New CFoo
+Dim lpfn As LongPtr = AddressOf foo1.bar
+```
+
+### Overloading
+
+twinBASIC supports overloading in two ways:
+
+#### Overloading by type of argument
+The following Subs are valid together in a module/class/etc:
+
+```
+Sub foo(bar As Integer)
+'...
+End Sub
+
+Sub foo(bar As Long)
+'...
+End Sub
+
+Sub foo(bar As Double)
+'...
+End Sub
+```
+The compiler will automatically pick which one is called by the data type.
+
+#### Overloading by number of arguments
+In addition to the above, you could also add the following:
+
+```
+Sub Foo(bar1 As Integer, bar2 As Long)
+'...
+End Sub
+Sub Foo(bar1 As Integer, bar2 As Integer)
+'...
+End Sub
+```
+The compiler will automatically pick which one is called by the number and/or types of arguments.
+
 * Generics.
 * `DeclareWide` to disable Unicode-ANSI conversion on API declares.
 * `CDecl` support for API calls (though The trick has a patch for VB6 that adds this).
