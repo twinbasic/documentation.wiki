@@ -126,9 +126,7 @@ Where `IFoo` and `IBar` are interface defined with the `Interface` syntax descri
 
 * `Implements Via` to extend classes.
 
-## New Language Syntax
-
-### New operators
+## New operators
 * Bitshift operators ``<<`` and ``>>`` perform left-shift and right-shift operations on a numeric variable. Note that shifts beyond available size result in 0, not wrapping.   
 
 * `vbNullPtr` - Allows passing null pointers to UDT members of APIs/interfaces. The equivalent behavior in VBx is to declare them `As Any` and then pass `ByVal 0` at call sites.
@@ -151,10 +149,10 @@ Where `IFoo` and `IBar` are interface defined with the `Interface` syntax descri
 
     These are the equivalent of `var = var (operand) (var2)`. So `i += 1` is the equivalent of `i = i + 1`. 
 
-### Thread safety/multithreading support
+## Thread safety/multithreading support
 While there's no native language syntax yet (planned), but you can call `CreateThread` directly with no hacks. Previous BASIC languages typically required elaborate workarounds to be able to use `CreateThread` for anything but some specialized, extremely simple things. In twinBASIC, you can call it and all other threading APIs without any special steps, other than of course the careful management of doing threading at a low level like this. 
 
-#### Example
+### Example
 
 In a new Standard EXE project, add a CommandButton and TextBox to your form:
 
@@ -196,18 +194,18 @@ In a new Standard EXE project, add a CommandButton and TextBox to your form:
 Under a single-threaded code, if you called `TestThread` before updating `Text1.Text`, the text wouldn't update until you clicked ok on the message box. But here, the message box in launched in a separate thread, so execution continues and updates the text, after which we manually choose to wait for the message box thread to exit.
 
 
-### Improvements to `AddressOf` 
+## Improvements to `AddressOf` 
 `AddressOf` can be now be used on class/form/usercontrol members, including from outside the class by specifying the instance. Also, no need for `FARPROC`-type functions, you can use it like `Ptr = AddressOf Func`. So if you have class `CFoo` with member function `bar`, the following is valid:
 ```
 Dim foo1 As New CFoo
 Dim lpfn As LongPtr = AddressOf foo1.bar
 ```
 
-### Overloading
+## Overloading
 
 twinBASIC supports overloading in two ways:
 
-#### Overloading by type of argument
+### Overloading by type of argument
 The following Subs are valid together in a module/class/etc:
 
 ```
@@ -225,7 +223,7 @@ End Sub
 ```
 The compiler will automatically pick which one is called by the data type.
 
-#### Overloading by number of arguments
+### Overloading by number of arguments
 In addition to the above, you could also add the following:
 
 ```
@@ -238,11 +236,60 @@ End Sub
 ```
 The compiler will automatically pick which one is called by the number and/or types of arguments.
 
-* Generics.
-* `DeclareWide` to disable Unicode-ANSI conversion on API declares.
-* `CDecl` support for API calls (though The trick has a patch for VB6 that adds this).
-* `Continue For`, `Continue While`, `Continue Do`, `Exit While`.
-* `Return` syntax for functions.
+## Generics
+
+## Enhancements to API/method declarations
+### `DeclareWide` 
+The `DeclareWide` keyword, in place of `Declare`, disables ANSI<->Unicode conversion for API calls. This applies both directly to arguments, and to String arguments inside a UDT. For example, the following are equivalent in functionality:
+```
+Public Declare PtrSafe Sub FooW Lib "some.dll" (ByVal bar As LongPtr)
+Public DeclareWide PtrSafe Sub Foo Lib "some.dll" Alias "FooW" (ByVal bar As String)
+```
+Both represent a fully Unicode operation, but the allows direct use of the `String` datatype without requiring the use of `StrPtr` to prevent conversion. 
+
+WARNING: This does **not** change the underlying data types-- the `String` type is a `BSTR`, not an `LPWSTR`, so in the event an API returns a pre-allocated `LPWSTR`, rather than filling a buffer you have created, it will not provide a valid `String` type. This would be the case where an API parameter is given as `[out] LPWSTR *arg`.
+
+### `CDecl` support
+The cdecl calling convention is supported both for API declares and methods in your code. This includes DLL exports in standard DLLs. Examples:
+
+`Private DeclareWide PtrSafe Function _wtoi64 CDecl Lib "msvcrt" (ByVal psz As String) As LongLong`
+ 
+```
+[ DllExport ]
+Public Function MyExportedFunction CDecl(foo As Long, Bar As Long) As Long
+```
+
+## Loop control
+The following new statements are available for controlling the procession of loops:
+
+* `Continue For` - Proceed to the next iteration (or end) of `For` loop.
+* `Continue While` - Proceed to the next iteration (or end) of `While` loop.
+* `Continue Do` - Proceed to the next iteration of `Do` loop.
+* `Exit While` - Exit a `While` loop immediately.
+
+## `Return` syntax for functions.
+You can now combine assigning a return value and exiting a function into a single statement like many other languages allow. This is accomplished with the `Return` keyword:
+
+```
+Private Function Foo() As Long
+Dim i As Long = 1
+If i Then
+    Return i
+End If
+End Function
+```
+this is the equivalent of
+```
+Private Function Foo() As Long
+Dim i As Long = 1
+If i Then
+    Foo = i
+    Exit Function
+End If
+End Function
+```
+`Return` can be used for objects as well. It is currently only valid with a value specified and within a function; you cannot use `Return` without anything after it in a sub.
+
 * `Err.LastHResult` and `Err.ReturnHResult` to get/set COM interface hresults.
 * Parameterized class constructors.
 * `Private`/`Public` modifiers for modules and classes
