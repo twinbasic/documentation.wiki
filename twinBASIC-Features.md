@@ -149,6 +149,8 @@ Where `IFoo` and `IBar` are interface defined with the `Interface` syntax descri
 
     These are the equivalent of `var = var (operand) (var2)`. So `i += 1` is the equivalent of `i = i + 1`. 
 
+* `IsNot` operator: The logical opposite of the *Is* operator for testing object equivalence. For example, instead of `If (object Is Nothing) = False` you could now write `If object IsNot Nothing Then`. 
+
 ## Thread safety/multithreading support
 While there's no native language syntax yet (planned), but you can call `CreateThread` directly with no hacks. Previous BASIC languages typically required elaborate workarounds to be able to use `CreateThread` for anything but some specialized, extremely simple things. In twinBASIC, you can call it and all other threading APIs without any special steps, other than of course the careful management of doing threading at a low level like this. 
 
@@ -290,12 +292,28 @@ End Function
 ```
 `Return` can be used for objects as well. It is currently only valid with a value specified and within a function; you cannot use `Return` without anything after it in a sub.
 
-* `Err.LastHResult` and `Err.ReturnHResult` to get/set COM interface hresults.
+## New class member handler syntax
+You can now separate the name of method from the class member it applies to.
+
+### `Handles` for events
+For events events on Forms, UserControls, and event-raising objects, you can define any method as the handler, rather than need to name it as `Object_Event()`, by following it with `Handles Object.Event`. For example, in a form, instead of `Private Sub Form_Load()` you could handle the `Load` event with `Private Sub OnLoad() Handles Form.Load`. 
+
+### `Implements` for interfaces
+Similar to the above, for forms/UCs/classes that use `Implements`, you can use `Sub Bar() Implements IFoo.Bar`. Note that you can specify more than one implemented method; for more information, see the Enhancements to Implements subsection of the Interfaces and Coclasses section detailing the new in-language syntax for defining these.
+
+### These are opt-in and optional
+For compatibility, twinBASIC will always continue to support the traditional syntax for event handling and Implements, and you're not required to use this new syntax. Whether or not automatically created prototypes use this syntax is controlled via IDE Options: "IDE: Use new handles/implements syntax".
+
+## Direct access to COM error handling
+You can retrieve the last `HRESULT` to a COM interface call via `Err.LastHResult`; these are usually hidden and mapped to internal errors-- everything in a COM interface normally called a `Sub` is actually an `HRESULT`-returning function.
+
+More importantly, you can now **set** the `HRESULT` in interface implementations with `Err.ReturnHResult`. This was a critical missing feature for which sometimes Err.Raise would work, but mostly programmers resorted to complicated vtable-swapping code to redirect to a standard module function. For instance you can now return `S_FALSE` where expected with `Err.ReturnHResult = S_FALSE`.
+
+---
+
 * Parameterized class constructors.
 * `Private`/`Public` modifiers for modules and classes
 * Removal of limits on line continuations, procedure size, etc.
-* `Handles` and `Implements` procedure syntax so you can use different names if you wish, for instance instead of `Form_Load` you can have `Sub AppStart() Handles Form.Load`.
-* IsNot operator.
 * `CurrentComponentName`, `CurrentProcedureName`, `CurrentProjectName`, `CurrentSourceFile` and `CurrentComponentCLSID` variables; easily make boilerplate code like error handlers.
 * Inline initialization of variables. For example, `Dim x As Long = 1`.
 * Can have module-level declares in between Subs/Functions instead of needing to all be above them. While often bad coding practice this is good for a very simple 1-line macros directly related to declares.
