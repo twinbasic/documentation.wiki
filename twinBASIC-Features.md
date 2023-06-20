@@ -1,4 +1,4 @@
-This page is intended to list all new features that twinBASIC brings, and assumes existing familiarity with the principles of programming in the BASIC language. They are categorized with the following sections.
+This page is intended to list and briefly describe all new features that twinBASIC brings, and assumes existing familiarity with the principles of programming in the BASIC language. They are categorized with the following sections:
 
 * [Language Syntax](https://github.com/twinbasic/documentation/wiki/twinbasic-features#language-syntax)
 * [Project Configuration](https://github.com/twinbasic/documentation/wiki/twinbasic-features#project-configuration)
@@ -238,6 +238,18 @@ End Sub
 ```
 The compiler will automatically pick which one is called by the number and/or types of arguments.
 
+## Inline variable initialization
+You can now set initial values for variables inline, without needing a line-continuation character.
+
+**Examples**
+
+`Dim i As Long = 1`
+
+`Dim foo As Boolean = bar()`
+
+`Dim arr As Variant = Array(1, 2, 3)`
+
+
 ## Generics
 
 ## Enhancements to API/method declarations
@@ -309,14 +321,36 @@ You can retrieve the last `HRESULT` to a COM interface call via `Err.LastHResult
 
 More importantly, you can now **set** the `HRESULT` in interface implementations with `Err.ReturnHResult`. This was a critical missing feature for which sometimes Err.Raise would work, but mostly programmers resorted to complicated vtable-swapping code to redirect to a standard module function. For instance you can now return `S_FALSE` where expected with `Err.ReturnHResult = S_FALSE`.
 
+## Module-level definitions not limited to top
+It's now possible to insert module-level code in between methods or properties. Where previously all `Declare` statements, `Enum`, `Type`, etc had to appear prior to the first `Sub/Function/Property`, the following would now be valid:
+
+```
+Private Const foo = "foo"
+Sub SomeMethod()
+'...
+End Sub
+Private Const bar = "bar"
+Sub SomeOtherMethod()
+'...
+End Sub
+```
+
+## Preset methods for code part names
+The following can be used and what they represent will be automatically inserted as a `String`:
+
+* `CurrentComponentName`, e.g. "Form1"
+* `CurrentProcedureName`, e.g. "Foo" when in `Sub Foo()`
+* `CurrentProjectName`, 
+* `CurrentSourceFile`
+* `CurrentComponentCLSID`
+
 ---
+
+Raw list:
 
 * Parameterized class constructors.
 * `Private`/`Public` modifiers for modules and classes
 * Removal of limits on line continuations, procedure size, etc.
-* `CurrentComponentName`, `CurrentProcedureName`, `CurrentProjectName`, `CurrentSourceFile` and `CurrentComponentCLSID` variables; easily make boilerplate code like error handlers.
-* Inline initialization of variables. For example, `Dim x As Long = 1`.
-* Can have module-level declares in between Subs/Functions instead of needing to all be above them. While often bad coding practice this is good for a very simple 1-line macros directly related to declares.
 
 # Project Configuration
 
