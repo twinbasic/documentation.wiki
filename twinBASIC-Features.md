@@ -381,6 +381,7 @@ Attributes has two major functions; it can act as instructions to compiler to in
 # Standard Library
 
 * Internal functions like `MsgBox` now support Unicode.
+* `LoadPicture` can now accept a byte array as a source for images.
 
 # GUI components 
 
