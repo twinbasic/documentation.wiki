@@ -344,23 +344,47 @@ The following can be used and what they represent will be automatically inserted
 * `CurrentSourceFile`
 * `CurrentComponentCLSID`
 
----
 
-Raw list:
+## Removal of limits on line continuations, procedure size, etc.
+twinBASIC imposes no artificial limitations on those, number of controls on a form, module size, and more.
 
-* Parameterized class constructors.
-* `Private`/`Public` modifiers for modules and classes
-* Removal of limits on line continuations, procedure size, etc.
+## Parameterized class constructors.
+
+## `Private`/`Public` modifiers for modules and classes
 
 # Project Configuration
+## Built in support for making Standard DLLs
+While it was possible to accomplish this via hacks previously, tB offers it as a built in project type. You can choose this project type at startup, then you simply need to mark functions with `[ DllExport ]` when you want them exported. The name will be used as-is, it will not be mangled. The `CDecl` calling convention is supported with the normal syntax, e.g. `Public Function foo CDecl(bar As Long) As Long`. 
 
-* Built in support for making kernel-mode drivers.
-* Built in support for overriding entry point.
-* Option to put all API declares in the import table rather than runtime calls like VB6 (VB6 puts TLB-declared APIs in the import table; tB replicates this too but further provides an option for in-project declares).
-* Built in support to mark projects DEP-aware and `LARGEADDRESSAWARE`.
-* Register ActiveX builds to `HKEY_LOCAL_MACHINE` or `HKEY_CURRENT_USER` option.
+## Built in support for making Console Applications
+This project type allows making a true console project rather than a GUI project.  Helpfully, it will also add a default `Console` class for reading/writing console IO and provided debug console.
+
+## Built in support for making Kernel-Mode Drivers.
+*(Expert use only)* Kernel mode drivers can only access a very limited subset of the API, and can't call usermode DLLs like a runtime. So it would typically require elaborate hacks and dramatically limit what you could do in prior BASIC products, if possible at all. And of course, there's no WOW64 layer for kernel mode, so tB is the first BASIC product to support making drivers for 64bit Windows. This is controlled by the 'Project: Native subsystem' option, as well as the following two features.
+
+## Built in support for overriding entry point.
+*(Expert use only)* BASIC applications typically have a hidden entry point that is the first to run, before `Sub Main` or the startup form's `Form_Load`. This sets up features of the app like initializing COM. twinBASIC supports overriding this and setting one of your own procedures as the true entry point. This is mostly useful for kernel mode projects, which must have a specific kind of entry point and can't call the normal APIs in the default. But there are other reasons you might want to use this option, but be warned: Many things will break in a normal application if you don't do the initialization procedures yourself or understand precisely what you can't use. 
+
+## Place API declares in the IAT
+tB has the option to put all API declares in the import table rather than call them at runtime via `LoadLibrary/GetProcAddress` like VBx (which puts TLB-declared APIs in the import table; tB replicates this too but further provides an option for in-project declares).
+
+This has a small performance advantage in that it's loaded  and bound at startup rather than on the first call, but the primary use is for kernel mode, which cannot call `LoadLibrary` and other user mode APIs to use late binding.
+
+## Built in support to mark projects DEP-aware and `LARGEADDRESSAWARE`.
+
+## Register ActiveX builds to `HKEY_LOCAL_MACHINE` or `HKEY_CURRENT_USER` option.
+While modern applications use `HKEY_CURRENT_USER`, for VBx compatibility components must be registered to `HKEY_LOCAL_MACHINE`. Note that this requires running as admin when registering.
+
+## Registration at build time is optional
+tB provides the Project: Register DLL after build option so you can disable automatic registration, if for example you wanted to move the file first.
+
+
+---
+Raw list:
+
 * Customize COM initialization call used by hidden entry point with the following options: `CoInitialize STA`, `CoInitializeEx MTA`, `OleInitialize STA`.
-* Built-in ability to make a console project rather than a GUI project with default `Console` class for reading/writing console IO and provided debug console.
+* Customize symbol table parameters
+* Sanitize booleans
 
 # Attributes
 
