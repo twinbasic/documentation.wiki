@@ -7,6 +7,11 @@ This page is intended to list and briefly describe all new features that twinBAS
 * [GUI components](https://github.com/twinbasic/documentation/wiki/twinbasic-features#gui-components) (e.g. controls and forms)
 * [Design Experience](https://github.com/twinbasic/documentation/wiki/twinbasic-features#design-experience)
 
+# Attributes
+Attributes has two major functions; it can act as instructions to compiler to influence how code is generated or to annotate an element (Forms, Modules, Classes, Types, Enums, Declares, Subs/Functions, etc.) In VBx, attributes are present but are not exposed via the code pane and uses cryptic syntax that is hard to use via the source file. Previously in VBx, some attributes like a procedure description, hidden attribute, default member were set via hidden text the editor didn't show you, set via the Procedure Attributes dialog or some other places. In tB, these are all visible in the code editor. The legacy ones from VBx are supported for compatibility, but new attributes utilize the following syntax:\
+`[ Attribute ]` or `[ Attribute(value) ]`\
+Many of the following items will have their associated attributes described, then miscellaneous ones will be described later on.
+
 # Language Syntax
 
 ## New data types
@@ -316,6 +321,31 @@ Similar to the above, for forms/UCs/classes that use `Implements`, you can use `
 ### These are opt-in and optional
 For compatibility, twinBASIC will always continue to support the traditional syntax for event handling and Implements, and you're not required to use this new syntax. Whether or not automatically created prototypes use this syntax is controlled via IDE Options: "IDE: Use new handles/implements syntax".
 
+## Custom UDT packing
+If you've done extensive work with the Windows API, every so often you'll come across user-defined types that have an extraneous member added called pad, padding, reserved, etc, that doesn't appear in the documentation for that type. This is the result of the UDT applying packing rules different from the default. By default, UDTs have hidden spacing bytes that make their largest sized member appear at a multiple of it's size, and making the entire UDT be a multiple of that size. Consider the following UDT:
+```
+Private Type MyUDT
+    x As Integer
+    y As Long
+    z As Integer
+End Type
+Private t As MyUDT
+```
+If you ask for `Len(t)`, you get 8-- the sum of 2x2-byte Integers and 1 4-byte Long. But if you ask for `LenB(t)`, you get 12. This is because the largest size type is 4, so that's the packing alignment number. Each Long must appear at a multiple of 4 bytes, so 2 byte of hidden padding is inserted between x and y. You can see this for yourself by checking `VarPtr(t.y) - VarPtr(t)`. This gives you the starting offset of `y`-- which is 4, not 2 like you'd get if it immediately followed `x`. Finally, with the hidden 2 bytes, we're now up to 10 bytes. But the total UDT size must be a multiple of 4, so 2 more hidden bytes are added on the end.\
+Some API UDTs will look like `MyUDT` is correct, but you'll see it defined in VBx as 2 Longs-- which gets the required 8 bytes, with some special handling for the first member. If you refer back to the original C/C++ header, you'll find, for this situation, something like `#include <pshpack1.h>` or `#pragma pack(push,1)` somewhere before the UDT. This manually alters the packing rule to insert no hidden bytes anywhere.\
+In twinBASIC, instead of two Longs and having to worry about getting the first one right when it's not an Integer, you can use the original definition with:
+```
+[ PackingAlignment(1) ]
+Private Type MyUDT
+    x As Integer
+    y As Long
+    z As Integer
+End Type
+Private t As MyUDT
+```
+You'll now find that both `Len(t)` and `LenB(t)` are 8. **NOTE:** Alignment, not packing alignment, is not set this way-- specifying 16 would not get you a 16-byte structure for `t`. twinBASIC does not currently have an equivalent for `__declspec_align(n)`, but such a feature is planned. This is very, very rare outside kernel mode programming.
+
+
 ## Direct access to COM error handling
 You can retrieve the last `HRESULT` to a COM interface call via `Err.LastHResult`; these are usually hidden and mapped to internal errors-- everything in a COM interface normally called a `Sub` is actually an `HRESULT`-returning function.
 
@@ -349,6 +379,7 @@ The following can be used and what they represent will be automatically inserted
 twinBASIC imposes no artificial limitations on those, number of controls on a form, module size, and more.
 
 ## Parameterized class constructors.
+Classes now support a `New` sub with ability to add arguments, called as the class is constructed prior to the `Class_Initialize` event.
 
 ## `Private`/`Public` modifiers for modules and classes
 
@@ -382,17 +413,11 @@ tB provides the Project: Register DLL after build option so you can disable auto
 ---
 Raw list:
 
-* Customize COM initialization call used by hidden entry point with the following options: `CoInitialize STA`, `CoInitializeEx MTA`, `OleInitialize STA`.
-* Customize symbol table parameters
-* Sanitize booleans
 
-# Attributes
+# Misc Attributes
+The following attributes are also available but haven't been described above:
 
-Attributes has two major functions; it can act as instructions to compiler to influence how code is generated or to annotate an element. In VBx, attributes are present but are not exposed via the code pane and uses cryptic syntax that is hard to use via the source file. tB will support the `Attribute` for backward compatibility but exposes attributes using bracket syntax above the element.
-
-* Ability to define custom packing for UDTs with `[ PackingAlignment(n) ]` attribute.
 * `[ Description("text") ]` attribute for APIs, UDTs , and Consts that are shown in popups when you hover over uses of them and in VBx object browser.
-* Built in support for making standard DLLs with simple `[ DllExport ]` attribute.
 * `[ RunAfterBuild ]` attribute-- you can specify a function that runs after your exe is built (there's `App.LastBuildPath` to know where it is if you're e.g. signing the exe).
 * Per-procedure `[ IntegerOverflowChecks(False) ]`, `[ FloatingPointErrorChecks(False) ]` and `[ ArrayBoundsChecks(False) ]` attributes to disable those checks on performance-critical routines while leaving them generally in place.
 * Constant function folding. You can specify a `[ ConstantFoldable ]` attribute for functions where when called with non-variable input, will be computed at compile time, rather than runtime. For example, a function to converted string literals to ANSI. The result would never change, so the resulting ANSI string is stored, rather than recomputing every run.
@@ -402,7 +427,9 @@ Attributes has two major functions; it can act as instructions to compiler to in
 * `[ TypeHint() ]` attribute allows populating Intellisense with an enum for types other than `Long`.
 * `[ CompileIf(condition)]` method attribute for more advanced control over conditional compilation.
 
-# Standard Library
+Note that you can also use VBx attributes with the new syntax; `[ PredeclaredId ]`, `[ Hidden ]`, etc.
+
+# Standard Library Enhancements
 
 * Internal functions like `MsgBox` now support Unicode.
 * `LoadPicture` can now accept a byte array as a source for images.
@@ -422,8 +449,11 @@ Attributes has two major functions; it can act as instructions to compiler to in
 * `TextBox.NumbersOnly` property.
 * `PictureDpiScaling` property for forms, usercontrols and pictureboxes.
 
-# Design Experience
+# Design Experience and Compiler Features
 
+* Customize COM initialization call used by hidden entry point with the following options: `CoInitialize STA`, `CoInitializeEx MTA`, `OleInitialize STA`.
+* Customize symbol table parameters
+* Sanitize booleans
 * Detects stale/dangling pointers for strings, replacing them with warning symbols
 * Warnings for likely-incorrect hex literals `&H8000`-`&HFFFF` and `&H80000000`-`&HFFFFFFFF`. These almost always should be e.g. &H8000& to avoid being interpreted as a negative Integer.
 * Compiler warnings for common bad practices or likely oversights, with ability to set them to ignore or turn them into an error both project-wide and per-procedure with `[ IgnoreWarnings(TB___)]`, `[ EnforceWarnings(TB____) ]`, and `[ EnforceErrors(TB____) ]` attributes.
