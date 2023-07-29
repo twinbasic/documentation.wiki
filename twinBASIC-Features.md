@@ -208,6 +208,9 @@ Dim foo1 As New CFoo
 Dim lpfn As LongPtr = AddressOf foo1.bar
 ```
 
+## `Len/LenB(Of <type>)` Support
+The classic `Len` and `LenB` functions can now be used to directly get the length/size of a type, both intrinsic and user-defined, without needing have declared a variable of that type. For instance, to know the pointer size, you can use `LenB(Of LongPtr)`. 
+
 ## Overloading
 
 twinBASIC supports overloading in two ways:
