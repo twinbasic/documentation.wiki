@@ -150,6 +150,8 @@ Where `IFoo` and `IBar` are interface defined with the `Interface` syntax descri
 * Short-circuit conditional operators `OrElse` and `AndAlso`. With the regular `Or` and `And` statements, both sides are evaluated, even when not necessary. With a short circuit operator, if the condition is resolved by the first side, the other side is not evaluated. So if you have:
 `If Condition1 OrElse Condition2 Then`, if Condition1 is `True`, then `Condition2` will not be evaluated, and any code called by it will not run. 
 
+* Short-circuit `If()` operator with syntax identical to the tradition `IIf`. 
+
 * New assignment operators: `+= -= /= *= ^= &= <<= >>=`
 
     These are the equivalent of `var = var (operand) (var2)`. So `i += 1` is the equivalent of `i = i + 1`. 
