@@ -25,7 +25,7 @@ Many of the following items will have their associated attributes described, the
 ### Defining interfaces
 twinBASIC supports defining COM interfaces using BASIC syntax, rather than needing an type library with IDL and C++. These are only supported in .twin files, not in legacy .bas or .cls files. They must appear *before* the `Class` or `Module` statement, and will always have a project-wide scope. the The generic form for this is as follows:
 
-```
+```vb6
 [ InterfaceId ("00000000-0000-0000-0000-000000000000") ]
 *<attributes>*
 Interface <name> Extends <base-interface>
@@ -60,7 +60,7 @@ Available attributes for methods currently include:
 * `[ DispId (number) ]` - Defines a dispatch ID associated with the method.
 
 #### Example 
-```
+```vb6
 [ InterfaceId("E7064791-0E4A-425B-8C8F-08802AAFEE61") ]
 [ Description("Defines the IFoo interface") ]
 [ OleAutomation (False) ]
@@ -77,7 +77,7 @@ End Interface
 ### Defining coclasses
 In addition to interfaces, twinBASIC also allows defining coclasses-- creatable classes that implement one or more defined interfaces. Like interfaces, these too must be in .twin files and not legacy .bas/.cls files, and must appear prior to the `Class` or `Module` statement. The generic form is:
 
-```
+```vb6
 [ CoClassId ("00000000-0000-0000-0000-000000000000") ]
 *<attributes>*
 CoClass <name>
@@ -95,7 +95,7 @@ The attributes available for coclasses are as follows:
 * `[ Hidden ]` - Hides the coclass from appearing in certain places. 
 
 #### Example
-```
+```vb6
 [ CoClassId ("52112FA1-FBE4-11CA-B5DD-0020AFE7292D") ]
 CoClass Foo
    [ Default] Interface IFoo
@@ -109,14 +109,14 @@ Where `IFoo` and `IBar` are interface defined with the `Interface` syntax descri
 
 * If you have an interface multiple others extend from, you can write multiple implementations, or specify one implementation for all. For example: 
 
-    ```
+    ```vb6
     IOleWindow_GetWindow() As LongPtr _
       Implements IOleWindow.GetWindow, IShellBrowser.GetWindow, IShellView2.GetWindow
     ```
 
 * `Implements` allowed on interfaces with 'As Any' parameters: In VBx, you'd get an error if you attempted to use any interface containing a member with an `As Any` argument. With twinBASIC, this is allowed if you substitute `As LongPtr` for `As Any`, for example:
 
-    ```
+    ```vb6
     Interface IFoo Extends IUnknown
         Sub Bar(ppv As Any)
     End Interface
@@ -137,7 +137,7 @@ Where `IFoo` and `IBar` are interface defined with the `Interface` syntax descri
 * `vbNullPtr` - Allows passing null pointers to UDT members of APIs/interfaces. The equivalent behavior in VBx is to declare them `As Any` and then pass `ByVal 0` at call sites.
 
     **Example**
-    ```
+    ```vb6
     Type Foo
        bar As Long
     End Type
@@ -165,7 +165,7 @@ While there's no native language syntax yet (planned), but you can call `CreateT
 
 In a new Standard EXE project, add a CommandButton and TextBox to your form:
 
-```
+```vb6
     Private Declare PtrSafe Function GetCurrentThreadId Lib "kernel32" () As Long
 
     Private Declare PtrSafe Function CreateThread Lib "kernel32" ( _
@@ -205,7 +205,7 @@ Under a single-threaded code, if you called `TestThread` before updating `Text1.
 
 ## Improvements to `AddressOf` 
 `AddressOf` can be now be used on class/form/usercontrol members, including from outside the class by specifying the instance. Also, no need for `FARPROC`-type functions, you can use it like `Ptr = AddressOf Func`. So if you have class `CFoo` with member function `bar`, the following is valid:
-```
+```vb6
 Dim foo1 As New CFoo
 Dim lpfn As LongPtr = AddressOf foo1.bar
 ```
@@ -220,7 +220,7 @@ twinBASIC supports overloading in two ways:
 ### Overloading by type of argument
 The following Subs are valid together in a module/class/etc:
 
-```
+```vb6
 Sub foo(bar As Integer)
 '...
 End Sub
@@ -238,7 +238,7 @@ The compiler will automatically pick which one is called by the data type.
 ### Overloading by number of arguments
 In addition to the above, you could also add the following:
 
-```
+```vb6
 Sub Foo(bar1 As Integer, bar2 As Long)
 '...
 End Sub
@@ -271,14 +271,15 @@ Public DeclareWide PtrSafe Sub Foo Lib "some.dll" Alias "FooW" (ByVal bar As Str
 ```
 Both represent a fully Unicode operation, but the allows direct use of the `String` datatype without requiring the use of `StrPtr` to prevent conversion. 
 
-WARNING: This does **not** change the underlying data types-- the `String` type is a `BSTR`, not an `LPWSTR`, so in the event an API returns a pre-allocated `LPWSTR`, rather than filling a buffer you have created, it will not provide a valid `String` type. This would be the case where an API parameter is given as `[out] LPWSTR *arg`.
+> [!WARNING]
+> This does **not** change the underlying data types-- the `String` type is a `BSTR`, not an `LPWSTR`, so in the event an API returns a pre-allocated `LPWSTR`, rather than filling a buffer you have created, it will not provide a valid `String` type. This would be the case where an API parameter is given as `[out] LPWSTR *arg`.
 
 ### `CDecl` support
 The cdecl calling convention is supported both for API declares and methods in your code. This includes DLL exports in standard DLLs. Examples:
 
 `Private DeclareWide PtrSafe Function _wtoi64 CDecl Lib "msvcrt" (ByVal psz As String) As LongLong`
  
-```
+```vb6
 [ DllExport ]
 Public Function MyExportedFunction CDecl(foo As Long, Bar As Long) As Long
 ```
@@ -294,7 +295,7 @@ The following new statements are available for controlling the procession of loo
 ## `Return` syntax for functions.
 You can now combine assigning a return value and exiting a function into a single statement like many other languages allow. This is accomplished with the `Return` keyword:
 
-```
+```vb6
 Private Function Foo() As Long
 Dim i As Long = 1
 If i Then
@@ -303,7 +304,7 @@ End If
 End Function
 ```
 this is the equivalent of
-```
+```vb6
 Private Function Foo() As Long
 Dim i As Long = 1
 If i Then
@@ -328,7 +329,7 @@ For compatibility, twinBASIC will always continue to support the traditional syn
 
 ## Custom UDT packing
 If you've done extensive work with the Windows API, every so often you'll come across user-defined types that have an extraneous member added called pad, padding, reserved, etc, that doesn't appear in the documentation for that type. This is the result of the UDT applying packing rules different from the default. By default, UDTs have hidden spacing bytes that make their largest sized member appear at a multiple of it's size, and making the entire UDT be a multiple of that size. Consider the following UDT:
-```
+```vb6
 Private Type MyUDT
     x As Integer
     y As Long
@@ -339,7 +340,7 @@ Private t As MyUDT
 If you ask for `Len(t)`, you get 8-- the sum of 2x2-byte Integers and 1 4-byte Long. But if you ask for `LenB(t)`, you get 12. This is because the largest size type is 4, so that's the packing alignment number. Each Long must appear at a multiple of 4 bytes, so 2 byte of hidden padding is inserted between x and y. You can see this for yourself by checking `VarPtr(t.y) - VarPtr(t)`. This gives you the starting offset of `y`-- which is 4, not 2 like you'd get if it immediately followed `x`. Finally, with the hidden 2 bytes, we're now up to 10 bytes. But the total UDT size must be a multiple of 4, so 2 more hidden bytes are added on the end.\
 Some API UDTs will look like `MyUDT` is correct, but you'll see it defined in VBx as 2 Longs-- which gets the required 8 bytes, with some special handling for the first member. If you refer back to the original C/C++ header, you'll find, for this situation, something like `#include <pshpack1.h>` or `#pragma pack(push,1)` somewhere before the UDT. This manually alters the packing rule to insert no hidden bytes anywhere.\
 In twinBASIC, instead of two Longs and having to worry about getting the first one right when it's not an Integer, you can use the original definition with:
-```
+```vb6
 [ PackingAlignment(1) ]
 Private Type MyUDT
     x As Integer
@@ -359,7 +360,7 @@ More importantly, you can now **set** the `HRESULT` in interface implementations
 ## Module-level definitions not limited to top
 It's now possible to insert module-level code in between methods or properties. Where previously all `Declare` statements, `Enum`, `Type`, etc had to appear prior to the first `Sub/Function/Property`, the following would now be valid:
 
-```
+```vb6
 Private Const foo = "foo"
 Sub SomeMethod()
 '...
@@ -414,15 +415,10 @@ While modern applications use `HKEY_CURRENT_USER`, for VBx compatibility compone
 ## Registration at build time is optional
 tB provides the Project: Register DLL after build option so you can disable automatic registration, if for example you wanted to move the file first.
 
-
----
-Raw list:
-
-
 # Misc Attributes
 The following attributes are also available but haven't been described above:
 
-* `[ Description("text") ]` attribute for APIs, UDTs , and Consts that are shown in popups when you hover over uses of them and in VBx object browser.
+* `[ Description("text") ]` attribute for APIs, UDTs , and Consts that are shown in popups when you hover over uses of them and in VBx object browser. Additionally, this attribute can be used for `Class` to describe the class itself, and if that class represents a creatable control, it will often be used in component lists to describe the control, as it's exported as the `helpstring` attribute at the class level too.
 * `[ RunAfterBuild ]` attribute-- you can specify a function that runs after your exe is built (there's `App.LastBuildPath` to know where it is if you're e.g. signing the exe).
 * Per-procedure `[ IntegerOverflowChecks(False) ]`, `[ FloatingPointErrorChecks(False) ]` and `[ ArrayBoundsChecks(False) ]` attributes to disable those checks on performance-critical routines while leaving them generally in place.
 * Constant function folding. You can specify a `[ ConstantFoldable ]` attribute for functions where when called with non-variable input, will be computed at compile time, rather than runtime. For example, a function to converted string literals to ANSI. The result would never change, so the resulting ANSI string is stored, rather than recomputing every run.
@@ -436,20 +432,45 @@ Note that you can also use VBx attributes with the new syntax; `[ PredeclaredId 
 
 # Standard Library Enhancements
 
-* Internal functions like `MsgBox` now support Unicode.
-* `LoadPicture` can now accept a byte array as a source for images.
+## Unicode support
+Internal functions like `MsgBox` now support Unicode. Additionally, .twin files make this easy to use as the editor supports Unicode as well. So you can paste a Unicode string in the editor, see it appear correctly, then have the same string correctly displayed by tB functions and controls.
+
 
 # GUI components 
 
-* Support for modern image formats
-* Transparency on forms
-* All tB-implemented controls support Unicode
+## Support for modern image formats
+You no longer face an incredibly limited format selection for images in tB Forms and Controls; not only do the Bitmap and Icon formats support the full range of formats for those, you can additionally load PNG Images, JPEG Images, Metafiles (.emf/.wmf), and SVG Vector Graphics (.svg). 
+
+### Improved `LoadPicture`
+Additionally, `LoadPicture` can load all image types directly from a byte array, rather than requiring a file on disk. You can use this to load images from resource files or other sources.
+
+## Transparency and Alpha Blending on Forms
+
+## Form.TransparencyKey
+This new property specifies a color that will be transparent to the window below it in the z-order (all windows, not just in your project). Setting this property will cause the specified color to be 100% transparent. A Shape control with a solid `FillStyle` is a helpful tool to color the areas of the form in the key color.
+
+## Form.Opacity
+
+This sets an alpha blending level for the entire form. Like transparency, this is to all windows immediately underneath it. Note that any areas covered by the `TransparencyKey` color will remain 100% transparent.
+
+The following image shows a Form with a `TransparencyKey` of Red, using a Shape control to define the transparent area, while also specifying 75% `Opacity` for the entire form:
+
+![image alt ><](https://github.com/twinbasic/documentation/assets/7834493/85f25aa2-abc8-4d42-8510-078f8ee4a324)
+
+
+## Unicode support
+All tB-implemented controls support Unicode, both in the code editor and when displayed.
+
+> [!IMPORTANT]
+> If you subclass controls, note that this means you will receive the Unicode (W) version of window messages, e.g. ListViews will send `LVN_GETDISPINFOW (LVN_FIRST - 77)` instead of `LVN_GETDISPINFOA (LVN_FIRST - 50)`. 
+
+---
+Unfinished raw list:
 * tB-implemented controls all support x64 and are DPI dpi aware. Currently available: CommandButton, TextBox, ComboBox, CheckBox, OptionButton, Label, Frame, PictureBox, Line, Shape, VScrollBar, HScrollBar, Timer, DriveListBox, DirListBox, FileListBox, Image, TreeView, ProgressBar, DTPicker, MonthView, Slider, and UpDown. 
 * The Microsoft-provided OCXs for others will work but the x64 version of `MSComCtl.ocx` doesn't come with Windows and isn't legally redistributable but if you have Office 64bit, it works in tB.
 * `DpiScaleX`/`DpiScaleY` properties for `Form`.
 * Form `.MinWidth`, `.MinHeight`, `.MaxWidth`, and `.MaxHeight` properties.
 * Control anchors-- control x/y/cx/cy can made relative, so they're automatically moved/resized with the Form.
-* `Form.Opacity` property for alpha blending.
 * `Form.TopMost` property.
 * `TextBox.NumbersOnly` property.
 * `PictureDpiScaling` property for forms, usercontrols and pictureboxes.
