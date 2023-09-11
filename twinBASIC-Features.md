@@ -147,6 +147,7 @@ Where `IFoo` and `IBar` are interface defined with the `Interface` syntax descri
         Dim ret As Long = MyFunc(vbNullPtr)
     End Sub
     ```
+
 * Short-circuit conditional operators `OrElse` and `AndAlso`. With the regular `Or` and `And` statements, both sides are evaluated, even when not necessary. With a short circuit operator, if the condition is resolved by the first side, the other side is not evaluated. So if you have:
 `If Condition1 OrElse Condition2 Then`, if Condition1 is `True`, then `Condition2` will not be evaluated, and any code called by it will not run. 
 
@@ -157,6 +158,12 @@ Where `IFoo` and `IBar` are interface defined with the `Interface` syntax descri
     These are the equivalent of `var = var (operand) (var2)`. So `i += 1` is the equivalent of `i = i + 1`. 
 
 * `IsNot` operator: The logical opposite of the *Is* operator for testing object equivalence. For example, instead of `If (object Is Nothing) = False` you could now write `If object IsNot Nothing Then`. 
+
+## New Literals Notations
+
+In addition to `&H` for hexadecimal literals, twinBASIC also provides `&B` for binary notation, and `&O` for octal notation. For example, `Dim b As Long = &B010110` is valid syntax, and b = 26.
+
+
 
 ## Thread safety/multithreading support
 While there's no native language syntax yet (planned), but you can call `CreateThread` directly with no hacks. Previous BASIC languages typically required elaborate workarounds to be able to use `CreateThread` for anything but some specialized, extremely simple things. In twinBASIC, you can call it and all other threading APIs without any special steps, other than of course the careful management of doing threading at a low level like this. 
