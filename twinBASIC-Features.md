@@ -159,9 +159,9 @@ Where `IFoo` and `IBar` are interface defined with the `Interface` syntax descri
 
 * `IsNot` operator: The logical opposite of the *Is* operator for testing object equivalence. For example, instead of `If (object Is Nothing) = False` you could now write `If object IsNot Nothing Then`. 
 
-## New Literals Notations
+## New Binary Literal Notation
 
-In addition to `&H` for hexadecimal literals, twinBASIC also provides `&B` for binary notation, and `&O` for octal notation. For example, `Dim b As Long = &B010110` is valid syntax, and b = 26.
+In addition to `&H` for hexadecimal literals and `&O` for octal notation, twinBASIC also provides `&B` for binary notation. For example, `Dim b As Long = &B010110` is valid syntax, and b = 26.
 
 
 
