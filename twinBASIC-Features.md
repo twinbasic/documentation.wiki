@@ -463,22 +463,44 @@ The following image shows a Form with a `TransparencyKey` of Red, using a Shape 
 
 ![image alt ><](https://github.com/twinbasic/documentation/assets/7834493/85f25aa2-abc8-4d42-8510-078f8ee4a324)
 
+## Additional Form features
+
+In addition to the above, forms have:
+
+[*] `DpiScaleX`/`DpiScaleY` properties to retrieve the current values\
+[*] `.MinWidth`, `.MinHeight`, `.MaxWidth`, and `.MaxHeight` properties so subclassing isn't needed for this\
+[*] Control anchoring: control x/y/cx/cy can made relative, so they're automatically moved/resized with the Form. For example if you put a TextBox in the bottom right, then check the Right and Bottom anchors (in addition to Top and Left), the bottom right will size with the form on resize. This saves a lot of boiler-plate sizing code.\
+[*] `Form.TopMost` property.\
+
 
 ## Unicode support
 All tB-implemented controls support Unicode, both in the code editor and when displayed.
 
 **Important:** If you subclass controls, note that this means you will receive the Unicode (W) version of window messages, e.g. ListViews will send `LVN_GETDISPINFOW (LVN_FIRST - 77)` instead of `LVN_GETDISPINFOA (LVN_FIRST - 50)`. 
 
+## Control Modernization
+
+tB will eventually replace all built in controls that you're used to, for now the ones available are: CommandButton, TextBox, ComboBox, CheckBox, OptionButton, Label, Frame, PictureBox, Line, Shape, VScrollBar, HScrollBar, Timer, DriveListBox, DirListBox, FileListBox, Image, and Data from the basic set; then, ListView, TreeView, ProgressBar, DTPicker, MonthView, Slider, and UpDown from the Common Controls.
+
+[*] Controls support x64: Every control can be compiled both as 32bit and 64bit without changing anything.\
+[*] Controls are DPI aware: They will automatically size correctly when dpi awareness is enabled for your app.\
+[*] Controls support Visual Styles per-control: Comctl6 styles can be applied, or not, on a control-by-control basis with the `.VisualStyles` property.\
+
+### Alternatives for unimplemented controls
+
+The best option is Krool's VBCCR and VBFlexGrid projects. These are now available [from the Package Server](https://github.com/twinbasic/documentation/wiki/twinBASIC-Packages-Importing-a-package-from-TWINSERV) in x64-compatible form, and are also DPI aware and support Visual Styles. 
+
+Additionally, the original OCX controls provided by Microsoft will work fine; however, they're mostly 32-bit only. The x64 version of `MSComCtl.ocx` doesn't come with Windows and isn't legally redistributable but if you have Office 64bit, it works in tB.
+
+## Misc additional control properties
+
+[*] `TextBox.NumbersOnly` property: Restricts input to 0-9 by setting the `ES_NUMBER` style on the underlying control.
+
+[*] `PictureDpiScaling` property for forms, usercontrols and pictureboxes: PictureDpiScaling property allows you to turn off DPI scaling of images so that they display at 1:1 rather than allowing the OS to stretch them.  The idea being you may want to choose a different bitmap manually, rather than apply the somewhat limited OS-stretching.
+
 ---
-Unfinished raw list:
-* tB-implemented controls all support x64 and are DPI dpi aware. Currently available: CommandButton, TextBox, ComboBox, CheckBox, OptionButton, Label, Frame, PictureBox, Line, Shape, VScrollBar, HScrollBar, Timer, DriveListBox, DirListBox, FileListBox, Image, TreeView, ProgressBar, DTPicker, MonthView, Slider, and UpDown. 
-* The Microsoft-provided OCXs for others will work but the x64 version of `MSComCtl.ocx` doesn't come with Windows and isn't legally redistributable but if you have Office 64bit, it works in tB.
-* `DpiScaleX`/`DpiScaleY` properties for `Form`.
-* Form `.MinWidth`, `.MinHeight`, `.MaxWidth`, and `.MaxHeight` properties.
-* Control anchors-- control x/y/cx/cy can made relative, so they're automatically moved/resized with the Form.
-* `Form.TopMost` property.
-* `TextBox.NumbersOnly` property.
-* `PictureDpiScaling` property for forms, usercontrols and pictureboxes.
+
+Unfinished raw list: 
 
 # Design Experience and Compiler Features
 
