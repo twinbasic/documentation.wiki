@@ -467,10 +467,10 @@ The following image shows a Form with a `TransparencyKey` of Red, using a Shape 
 
 In addition to the above, forms have:
 
-[*] `DpiScaleX`/`DpiScaleY` properties to retrieve the current values\
-[*] `.MinWidth`, `.MinHeight`, `.MaxWidth`, and `.MaxHeight` properties so subclassing isn't needed for this\
-[*] Control anchoring: control x/y/cx/cy can made relative, so they're automatically moved/resized with the Form. For example if you put a TextBox in the bottom right, then check the Right and Bottom anchors (in addition to Top and Left), the bottom right will size with the form on resize. This saves a lot of boiler-plate sizing code.\
-[*] `Form.TopMost` property.\
+* `DpiScaleX`/`DpiScaleY` properties to retrieve the current values\
+* `.MinWidth`, `.MinHeight`, `.MaxWidth`, and `.MaxHeight` properties so subclassing isn't needed for this\
+* Control anchoring: control x/y/cx/cy can made relative, so they're automatically moved/resized with the Form. For example if you put a TextBox in the bottom right, then check the Right and Bottom anchors (in addition to Top and Left), the bottom right will size with the form on resize. This saves a lot of boiler-plate sizing code.\
+[*] `Form.TopMost` property.
 
 
 ## Unicode support
@@ -482,9 +482,9 @@ All tB-implemented controls support Unicode, both in the code editor and when di
 
 tB will eventually replace all built in controls that you're used to, for now the ones available are: CommandButton, TextBox, ComboBox, CheckBox, OptionButton, Label, Frame, PictureBox, Line, Shape, VScrollBar, HScrollBar, Timer, DriveListBox, DirListBox, FileListBox, Image, and Data from the basic set; then, ListView, TreeView, ProgressBar, DTPicker, MonthView, Slider, and UpDown from the Common Controls.
 
-[*] Controls support x64: Every control can be compiled both as 32bit and 64bit without changing anything.\
-[*] Controls are DPI aware: They will automatically size correctly when dpi awareness is enabled for your app.\
-[*] Controls support Visual Styles per-control: Comctl6 styles can be applied, or not, on a control-by-control basis with the `.VisualStyles` property.\
+* Controls support x64: Every control can be compiled both as 32bit and 64bit without changing anything.\
+* Controls are DPI aware: They will automatically size correctly when dpi awareness is enabled for your app.\
+* Controls support Visual Styles per-control: Comctl6 styles can be applied, or not, on a control-by-control basis with the `.VisualStyles` property.
 
 ### Alternatives for unimplemented controls
 
