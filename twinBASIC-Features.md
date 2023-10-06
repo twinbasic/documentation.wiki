@@ -424,9 +424,9 @@ tB provides the Project: Register DLL after build option so you can disable auto
 # Misc Attributes
 The following attributes are also available but haven't been described above:
 
-* `[ Description("text") ]` attribute for APIs, UDTs , and Consts that are shown in popups when you hover over uses of them and in VBx object browser. Additionally, this attribute can be used for `Class` to describe the class itself, and if that class represents a creatable control, it will often be used in component lists to describe the control, as it's exported as the `helpstring` attribute at the class level too.
+* `[ Description("text") ]` attribute for APIs, UDTs , and Consts that are shown in popups when you hover over uses of them and in VBx object browser. Additionally, this attribute can be used for `Module` or `Class` to describe the module/class itself, and if a class represents a creatable control, it will often be used in component lists to describe the control, as it's exported as the `helpstring` attribute at the class level too.
 * `[ RunAfterBuild ]` attribute-- you can specify a function that runs after your exe is built (there's `App.LastBuildPath` to know where it is if you're e.g. signing the exe).
-* Per-procedure `[ IntegerOverflowChecks(False) ]`, `[ FloatingPointErrorChecks(False) ]` and `[ ArrayBoundsChecks(False) ]` attributes to disable those checks on performance-critical routines while leaving them generally in place.
+* Per-class/module and Per-procedure `[ IntegerOverflowChecks(False) ]`, `[ FloatingPointErrorChecks(False) ]` and `[ ArrayBoundsChecks(False) ]` attributes to disable those checks on performance-critical routines while leaving them generally in place.
 * Constant function folding. You can specify a `[ ConstantFoldable ]` attribute for functions where when called with non-variable input, will be computed at compile time, rather than runtime. For example, a function to converted string literals to ANSI. The result would never change, so the resulting ANSI string is stored, rather than recomputing every run.
 * `[ Unimplemented ]` attribute for methods allows showing a compiler warning about it being unimplemented wherever it's called. You can upgrade it to error too.
 * `[ SetDllDirectory (True/False) ]` attribute to allow an explicitly loaded DLL to load it's own dependencies from it's load path. Also has the effect of allowing searching the app path for the DLLs in the base app's declare statements. It can be used per-declare or within a module.
@@ -498,17 +498,38 @@ Additionally, the original OCX controls provided by Microsoft will work fine; ho
 
 * `PictureDpiScaling` property for forms, usercontrols and pictureboxes: PictureDpiScaling property allows you to turn off DPI scaling of images so that they display at 1:1 rather than allowing the OS to stretch them.  The idea being you may want to choose a different bitmap manually, rather than apply the somewhat limited OS-stretching.
 
+
+# Design Experience and Compiler Features
+
+## Customize COM initialization 
+You can specify the call used by the hidden entry point with the following options: `CoInitialize STA`, `CoInitializeEx MTA`, `OleInitialize STA`. If you don't know the difference, don't change it from the default.
+
+## Customize symbol table parameters
+
+You can adjust the following parameters: Max Size Raw, Max Size Lookup, and Data Type Lookup. These options allow for compiling very large projects that would otherwise have issues, and the compiler will notify you if these values need to be increased.
+
+## Sanitize Boolean types
+Under the hood, a Boolean is a 2-byte type. With memory APIs, or when receiving these from outside code, it's possible to store values other than the ones representing `True` and `False`. This option validates Booleans from external sources, e.g. COM objects and APIs, to ensure only the two supported values are stored.
+
+## Stale/dangling pointer detection
+
+Bugs result from using Strings and Variants after they have been freed. It may not be noticed immediately if the memory has not been overwritten, but it's sometimes hard to detect and can cause issues like a String displaying it's previous value or garbage. This debugging option detects use-after-free, and replaces the data with a special symbol indicating the problem. Below shows an example where the ListView ColumnHeader text had been set by previously-freed string and detected by this feature:
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/021f6cbf-acce-445d-ade7-3fcad0af4927)
+
+Previously, it had shown the same text for every column-- but only under certain circumstances, leading to the issue being overlooking for a long time. 
+
+## Warnings for likely-incorrect hex literals 
+
+Non-explicit values are coerced into the lowest possible type first. So if you declare a constant as `&H8000`, the compiler sees it as an -32,768 `Integer`, and when you're putting that into a `Long` you almost certainly do not want -32,768, you want **positive** 32,768, which requires you to instead use `&H8000&`.\
+This warning is supplied for `&H8000`-`&HFFFF` and `&H80000000`-`&HFFFFFFFF`.
+
+
 ---
 
 Unfinished raw list: 
 
-# Design Experience and Compiler Features
-
-* Customize COM initialization call used by hidden entry point with the following options: `CoInitialize STA`, `CoInitializeEx MTA`, `OleInitialize STA`.
-* Customize symbol table parameters
-* Sanitize booleans
-* Detects stale/dangling pointers for strings, replacing them with warning symbols
-* Warnings for likely-incorrect hex literals `&H8000`-`&HFFFF` and `&H80000000`-`&HFFFFFFFF`. These almost always should be e.g. &H8000& to avoid being interpreted as a negative Integer.
+* 
 * Compiler warnings for common bad practices or likely oversights, with ability to set them to ignore or turn them into an error both project-wide and per-procedure with `[ IgnoreWarnings(TB___)]`, `[ EnforceWarnings(TB____) ]`, and `[ EnforceErrors(TB____) ]` attributes.
 * CodeLens allows running Subs in modules with no arguments right from the editor without starting the full program.
 * IDE features long desired that VB6 lacks: Code folding (with ability to define Regions that can also be folded via `#Region` ... `#End Region`), sticky scroll, multiple modules/classes per file, Unicode support in editor/properties, info on hover, advanced info option for hover shows `Len`/`LenB`/alignment for UDTs and offsets for UDTs and interface methods, and the full inheritance chain for interfaces. Also History panel, parenthesis/bracket color matching, minimap, and Variables panel that dumps the values of ones in use by that procedure on break, controls with Visible=False are faded, Outline panel with control over what's outlined. Type library viewer shows the entire source in tB language syntax.
