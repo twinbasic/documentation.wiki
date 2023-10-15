@@ -592,7 +592,7 @@ While the twinBASIC IDE still has a lot of work planned, it already includes a n
 * On the Form Designer, control with `Visible = False` are faded to visually indicate this. Also, pressing and holding Control shows the tab index of each tab stop.
 
 ![image](https://github.com/twinbasic/documentation/assets/7834493/014a1d28-30af-4a4d-8b9b-83ab6084f00a)\
-[Full size](https://i.imgur.com/alGiOtf.png)
+[Full size](https://www.twinbasic.com/images/fafaloneIDEscreenshot1.png)
 
 ## Package Server
 
