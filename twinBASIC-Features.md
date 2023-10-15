@@ -531,18 +531,89 @@ Bugs result from using Strings and Variants after they have been freed. It may n
 
 Previously, it had shown the same text for every column-- but only under certain circumstances, leading to the issue being overlooking for a long time. 
 
-## Warnings for likely-incorrect hex literals 
+## Compiler Warnings
 
+twinBASIC provides compiler warnings during design time for common bad practices or likely oversights, including:
+*  Warnings for likely-incorrect hex literals\
 Non-explicit values are coerced into the lowest possible type first. So if you declare a constant as `&H8000`, the compiler sees it as an -32,768 `Integer`, and when you're putting that into a `Long` you almost certainly do not want -32,768, you want **positive** 32,768, which requires you to instead use `&H8000&`.\
 This warning is supplied for `&H8000`-`&HFFFF` and `&H80000000`-`&HFFFFFFFF`.
 
+*  Warnings for implicit variable creation with `ReDim`.\
+When you use `ReDim myArray(1)`, the `myArray` variable is created for you, when it's good practice to declare all variables first.
 
----
+*  Warnings for use of `DefType`\
+This feature is discouraged for it making code difficult to read and prone to difficult to debug errors.
 
-Unfinished raw list: 
+The full list can be found in your project's Settings page:\
+![image](https://github.com/twinbasic/documentation/assets/7834493/017bd6f8-4b35-43a9-b6be-84cba69daf64)
 
-* 
-* Compiler warnings for common bad practices or likely oversights, with ability to set them to ignore or turn them into an error both project-wide and per-procedure with `[ IgnoreWarnings(TB___)]`, `[ EnforceWarnings(TB____) ]`, and `[ EnforceErrors(TB____) ]` attributes.
-* CodeLens allows running Subs in modules with no arguments right from the editor without starting the full program.
-* IDE features long desired that VB6 lacks: Code folding (with ability to define Regions that can also be folded via `#Region` ... `#End Region`), sticky scroll, multiple modules/classes per file, Unicode support in editor/properties, info on hover, advanced info option for hover shows `Len`/`LenB`/alignment for UDTs and offsets for UDTs and interface methods, and the full inheritance chain for interfaces. Also History panel, parenthesis/bracket color matching, minimap, and Variables panel that dumps the values of ones in use by that procedure on break, controls with Visible=False are faded, Outline panel with control over what's outlined. Type library viewer shows the entire source in tB language syntax.
-* Online package server for code packages that can contain any type of tB code-- modules, classes, etc. (They can be used offline too. Note: Ability to publish not yet added to IDE but still available via old VSCode plugin).
+### Adjusting warnings
+Each warning has the ability to set them to ignore or turn them into an error both project-wide via the Settings page, and per-module/class, and per-procedure with `[ IgnoreWarnings(TB___)]`, `[ EnforceWarnings(TB____) ]`, and `[ EnforceErrors(TB____) ]` attributes, where the underscores are replaced with the **full** number, e.g. `[ IgnoreWarnings(TB0001) ]`; the leading zeroes must be included.
+
+## Run some Subs from the IDE
+
+The CodeLens feature allows running Subs and Functions, with no arguments and in modules (but not classes/Forms/UserControls) right from the editor without starting the full program. It has robust access to your code; it can access constants, call other functions both instrinsic and user-define, call APIs, and print to the Debug Console.\
+Methods eligible to run with CodeLens (when enabled), have a bar above them that you can click to run:\
+![image](https://github.com/twinbasic/documentation/assets/7834493/351d0147-cad3-4e16-89e5-0a9e43496740)
+
+
+## Modern IDE features
+
+While the twinBASIC IDE still has a lot of work planned, it already includes a number of features that make life much easier found in other modern IDE, but not the ancient VBx IDEs, including:
+
+* Code folding, with foldable custom-defined regions via `#Region "name" ... #End Region` blocks.
+
+* Sticky-scroll, which keeps context lines at the top showing major sections of code like module, region, method, `With` blocks, etc.
+
+* Indent guides, lines drawn along common indent points to help line things up right.
+
+* Auto-indent on paste.
+
+* Paste as comment.
+
+* Full Unicode support in .twin files, so you can use the full Unicode range of the font in your comments and strings.
+
+* Inline code hints, which provide annotations at the end of blocks for what the block is (see picture).
+
+* Code mini-map, shows a graphics overview of the code structure alongside the scroll bar, helping to guide your scrolling.
+
+* Advanced Information popup, which shows offsets for UDT members, their total size via both `Len()` plus `LenB()`, and their alignment; and v-table entry offsets for interfaces and classes, as well as their inheritance chain.
+
+* A type library viewer for controls and TLB files that displays the full contents in twinBASIC-style syntax rather than ODL.
+
+* Color-matching for parentheses and brackets.
+
+* A History panel containing a list of recently modified methods.
+
+* An Outline panel with selectable categories.
+
+* Problems panel, provides a list of all current errors and warnings (you can filter to show only one or the other).
+
+* On the Form Designer, control with `Visible = False` are faded to visually indicate this. Also, pressing and holding Control shows the tab index of each tab stop.
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/014a1d28-30af-4a4d-8b9b-83ab6084f00a)\
+[Full size](https://i.imgur.com/alGiOtf.png)
+
+## Package Server
+
+Code can be grouped as a package, and published to an online server. You can have Private packages, visible only to you, or Public packages, visible to everyone.
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/fcc084dc-cfa5-4d42-9a78-167db24a686f)
+
+For more information, see the following Wiki entries:
+
+[twinBASIC Packages What is a package](https://github.com/twinbasic/documentation/wiki/twinBASIC-Packages-What-is-a-package)
+
+[twinBASIC Packages Creating a TWINPACK package](https://github.com/twinbasic/documentation/wiki/twinBASIC-Packages-Creating-a-TWINPACK-package)
+
+[twinBASIC Packages Importing a package from a TWINPACK file](https://github.com/twinbasic/documentation/wiki/twinBASIC-Packages-Importing-a-package-from-a-TWINPACK-file)
+
+[twinBASIC Packages Importing a package from TWINSERV](https://github.com/twinbasic/documentation/wiki/twinBASIC-Packages-Importing-a-package-from-TWINSERV)
+
+[twinBASIC Packages Updating a package](https://github.com/twinbasic/documentation/wiki/twinBASIC-Packages-Updating-a-package)
+
+
+
+# Many more to come!
+
+This list has covered all new features at the present time. There's many more planned, including built-in multithreading syntax, unsigned variable types, native support for aliases (currently supported in type libraries only), full inheritance, and more! If there's a feature you'd like to see, please feel welcome to make a feature request by [posting an issue in the main twinBASIC GitHub repository](https://github.com/twinbasic/twinbasic/issues).
