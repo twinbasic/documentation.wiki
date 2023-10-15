@@ -22,3 +22,6 @@
 1. [Getting Started](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-WebView2-Getting-Started)
 2. [Customize the UserDataFolder](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-WebView2-Customize-The-UserDataFolder)
 3. [Information about re-entrancy](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-WebView2-Information-about-re-entrancy)
+
+## New Language and IDE Features
+1. [Overview of features new to twinBASIC](https://github.com/twinbasic/documentation/wiki/twinBASIC-Features) (compared to VBx)
