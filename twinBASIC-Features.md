@@ -255,7 +255,7 @@ The compiler will automatically pick which one is called by the data type.
 In addition to the above, you could also add the following:
 
 ```vb6
-Sub Foo(bar1 As Integer, bar2 As Long)
+Sub Foo(bar1 As Integer)
 '...
 End Sub
 Sub Foo(bar1 As Integer, bar2 As Integer)
