@@ -404,6 +404,23 @@ twinBASIC imposes no artificial limitations on those, number of controls on a fo
 Classes now support a `New` sub with ability to add arguments, called as the class is constructed prior to the `Class_Initialize` event.
 
 ## `Private`/`Public` modifiers for modules and classes
+A private module or class won't have it's members entered into the type library in an ActiveX project.
+
+## Exported Functions and Variables
+It's possible to export a function or variable from standard modules, including with CDecl, e.g.
+
+```vb
+[ DllExport ]
+Public Const MyExportedSymbol As Long = &H00000001
+
+[ DllExport ]
+Public Function MyExportedFunction(ByVal arg As Long) As Long
+
+[ DllExport ]
+Public Function MyCDeclExport CDecl(ByVal arg As Long)
+```
+
+This is primary used to create Standard DLLs (see next section), but this functionality is also available in Standard EXE and other compiled project types.
 
 # Project Configuration
 ## Built in support for making Standard DLLs
@@ -612,7 +629,15 @@ For more information, see the following Wiki entries:
 
 [twinBASIC Packages Updating a package](https://github.com/twinbasic/documentation/wiki/twinBASIC-Packages-Updating-a-package)
 
+## View Forms and Packages as JSON
+Project forms and packages are stored as JSON format data, and you can view this by right-click in Project Explorer and selecting 'View as JSON'. This is particularly interesting for packages as it exposes the entire code in a much more easily parsed format.
 
+![image](https://github.com/twinbasic/documentation/assets/7834493/22660f54-ff5d-4b21-93d3-39715f1f35ed)
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/a6525b1d-ac22-4303-ae27-7984c20eba0c)
+
+
+---
 
 # Many more to come!
 
