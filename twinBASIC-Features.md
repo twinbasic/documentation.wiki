@@ -282,6 +282,16 @@ You can now set initial values for variables inline, without needing a line-cont
 
 
 ## Generics
+The following is an examples of generics use in tB:
+
+```vb6
+Public Function TCast(Of T)(ByRef Expression As T) As T
+Return Expression
+End Function
+```
+Which could be used e.g. to return a `Date` typed variable with `TCast(Of Date)("2021-01-01")`
+
+
 
 ## Enhancements to API/method declarations
 ### `DeclareWide` 
