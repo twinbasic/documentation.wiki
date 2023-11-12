@@ -175,7 +175,7 @@ You can see that the Honk method is only implemented by the parent class, then c
 
 ## New Binary Literal Notation
 
-In addition to `&H` for hexadecimal literals and `&O` for octal notation, twinBASIC also provides `&B` for binary notation. For example, `Dim b As Long = &B010110` is valid syntax, and b = 26.
+In addition to `&H` for hexadecimal literals and `&O` for octal notation, twinBASIC also provides `&B` for binary notation. For example, `Dim b As Long = &B010110` is valid syntax, and b = 22.
 
 
 
