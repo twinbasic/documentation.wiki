@@ -372,6 +372,28 @@ Private t As MyUDT
 ```
 You'll now find that both `Len(t)` and `LenB(t)` are 8. **NOTE:** Alignment, not packing alignment, is not set this way-- specifying 16 would not get you a 16-byte structure for `t`. twinBASIC does not currently have an equivalent for `__declspec_align(n)`, but such a feature is planned. This is very, very rare outside kernel mode programming.
 
+## Destructuring assignment support for arrays
+This feature allows you to assign the contents of an array to multiple variables in a single line:
+
+```vb6
+    Dim a As Long, b As Long, c As Long
+    Dim d(2) As Long
+    d(0) = 1
+    d(1) = 2
+    d(2) = 3
+    Array(a, b, c) = d
+    Debug.Print a, b, c
+```
+
+This would print `1   2   3`. You could also assign multiple variables at once like this and get the same result:
+
+```vb6
+    Dim a As Long, b As Long, c As Long
+    Array(a, b, c) = Array(1, 2, 3)
+    Debug.Print a, b, c
+```
+
+
 
 ## Direct access to COM error handling
 You can retrieve the last `HRESULT` to a COM interface call via `Err.LastHResult`; these are usually hidden and mapped to internal errors-- everything in a COM interface normally called a `Sub` is actually an `HRESULT`-returning function.
@@ -465,6 +487,7 @@ The following attributes are also available but haven't been described above:
 * Support for block and inline comments with `/* */` syntax. For example, `Sub Foo(bar As Long /* out */)`
 * `[ TypeHint() ]` attribute allows populating Intellisense with an enum for types other than `Long`.
 * `[ CompileIf(condition)]` method attribute for more advanced control over conditional compilation.
+* `[ DebugOnly ]` for a Sub/Function will exclude calls to it from the build.
 
 Note that you can also use VBx attributes with the new syntax; `[ PredeclaredId ]`, `[ Hidden ]`, etc.
 
