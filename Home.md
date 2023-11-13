@@ -6,22 +6,22 @@
 
 ## CustomControls
 1. [Introduction](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-CustomControls-Introduction)
-2. [Defining a CustomControl](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC---CustomControls---Defining-a-CustomControl)
-3. [Property Sheet & Object Serialization](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC---CustomControls---Property-Sheet-&-Object-Serialization)
-4. [Painting / drawing to your control](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC---CustomControls---Painting---drawing-to-your-control)
-5. [Notes about the form designer](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC---CustomControls---Notes-about-the-form-designer)
+2. [Defining a CustomControl](https://github.com/twinbasic/documentation/wiki/twinBASIC---CustomControls---Defining-a-CustomControl)
+3. [Property Sheet & Object Serialization](https://github.com/twinbasic/documentation/wiki/twinBASIC---CustomControls---Property-Sheet-&-Object-Serialization)
+4. [Painting / drawing to your control](https://github.com/twinbasic/documentation/wiki/twinBASIC---CustomControls---Painting---drawing-to-your-control)
+5. [Notes about the form designer](https://github.com/twinbasic/documentation/wiki/twinBASIC---CustomControls---Notes-about-the-form-designer)
 
 ## Packages
-1. [What's a package?](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-Packages-What's-a-package%3F)
-2. [Creating a TWINPACK package](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-Packages-Creating-a-TWINPACK-package)
-3. [Importing a package from TWINSERV](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-Packages-Importing-a-package-from-TWINSERV)
-4. [Importing a package from a TWINPACK file](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-Packages-Importing-a-package-from-a-TWINPACK-file)
-5. [Updating a package](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-Packages-Updating-a-package)
+1. [What's a package?](https://github.com/twinbasic/documentation/wiki/twinBASIC-Packages-What-is-a-package)
+2. [Creating a TWINPACK package](https://github.com/twinbasic/documentation/wiki/twinBASIC-Packages-Creating-a-TWINPACK-package)
+3. [Importing a package from TWINSERV](https://github.com/twinbasic/documentation/wiki/twinBASIC-Packages-Importing-a-package-from-TWINSERV)
+4. [Importing a package from a TWINPACK file](https://github.com/twinbasic/documentation/wiki/twinBASIC-Packages-Importing-a-package-from-a-TWINPACK-file)
+5. [Updating a package](https://github.com/twinbasic/documentation/wiki/twinBASIC-Packages-Updating-a-package)
 
 ## WebView2
-1. [Getting Started](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-WebView2-Getting-Started)
-2. [Customize the UserDataFolder](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-WebView2-Customize-The-UserDataFolder)
-3. [Information about re-entrancy](https://github.com/WaynePhillipsEA/twinbasic/wiki/twinBASIC-WebView2-Information-about-re-entrancy)
+1. [Getting Started](https://github.com/twinbasic/documentation/wiki/twinBASIC-WebView2-Getting-Started)
+2. [Customize the UserDataFolder](https://github.com/twinbasic/documentation/wiki/twinBASIC-WebView2-Customize-The-UserDataFolder)
+3. [Information about re-entrancy](https://github.com/twinbasic/documentation/wiki/twinBASIC-WebView2-Information-about-re-entrancy)
 
 ## New Language and IDE Features
 1. [Overview of features new to twinBASIC](https://github.com/twinbasic/documentation/wiki/twinBASIC-Features) (compared to VBx)
