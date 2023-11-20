@@ -1,9 +1,9 @@
-This is a guide to the built in compiler constants in twinBASIC. It includes the constants listed for VBA[^1] even if they're not defined, as an undefined compiler constant can always be used, but will be 0.
+This is a guide to the built in compiler constants in twinBASIC. It includes the constants listed for VBA even if they're not defined, as an undefined compiler constant can always be used, but will be 0.
 
 
 ## `Win16`
 
-**Purpose:** Indicates a 16-bit Windows[^1] compatible platform.\
+**Purpose:** Indicates a 16-bit Windows compatible platform.\
 **Value:** Always 0 (False); 16 bit Windows is not supported.
 
 ## `Win32` 
@@ -18,21 +18,21 @@ This is a guide to the built in compiler constants in twinBASIC. It includes the
 
 ## `VBA6`
 
-**Purpose:** Indicates compatibility with VBA6[^1] syntax.\
+**Purpose:** Indicates compatibility with VBA6 syntax.\
 **Value:** Always 1 (True).
 
 ## `VBA7`
 
-**Purpose:** Indicates compatibility with VBA7[^1] syntax.\
+**Purpose:** Indicates compatibility with VBA7 syntax.\
 **Value:** Always 1 (True).
 
 ## `MAC`
-**Purpose:** Indicates running on a MacOS[^2] platform.\
+**Purpose:** Indicates running on a MacOS platform.\
 **Value:** Always 0 (False). Mac is not currently supported, although this will change in the future.
 
 ## `TWINBASIC`
 
-**Purpose:** Indicates compatibility with twinBASIC[^3] syntax.
+**Purpose:** Indicates compatibility with twinBASIC syntax.\
 **Value:** Always 1 (True).
 
 
@@ -91,5 +91,5 @@ Then switching to 64bit mode:\
 
 
 ---
-[^1]: - VB6, VBA, VBA6, and VBA7 are trademarks of the Microsoft Corporation.\
-[^2]: - MacOS is a trademark of the Apple, Inc.
+*VB6, VBA, VBA6, and VBA7 are trademarks of the Microsoft Corporation.*\
+*MacOS is a trademark of Apple, Inc.*
