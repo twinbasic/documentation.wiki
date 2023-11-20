@@ -79,6 +79,9 @@ Or more simply, to determine whether to use `PtrSafe` then `DeclareWide`:
 #End If
 ```
 
+>[!IMPORTANT]
+>Reminder: Compiler Constants are not `Boolean` values, so you shouuldn't use syntax like `#If Not Win64 Then` as the result may not be desired, for instance that example evaluates to `True` when you likely used it or force.
+
 # Appearance
 
 The tB editor has the helpful feature of showing you in real time which compiler constants are active. Code in `#If` blocks will appear grayed out if it will not execute under current settings.
