@@ -25,3 +25,6 @@
 
 ## New Language and IDE Features
 1. [Overview of features new to twinBASIC](https://github.com/twinbasic/documentation/wiki/twinBASIC-Features) (compared to VBx)
+
+## twinBASIC Compiler Constants
+1. [List of available compiler constants](https://github.com/twinbasic/documentation/wiki/twinBASIC-Compiler-Constants)
