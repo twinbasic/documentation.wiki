@@ -1,0 +1,95 @@
+This is a guide to the built in compiler constants in twinBASIC. It includes the constants listed for VBA[^1] even if they're not defined, as an undefined compiler constant can always be used, but will be 0.
+
+
+## `Win16`
+
+**Purpose:** Indicates a 16-bit Windows[^1] compatible platform.\
+**Value:** Always 0 (False); 16 bit Windows is not supported.
+
+## `Win32` 
+
+**Purpose:** Indicates a 32bit compatible Windows platform\
+**Value:** Always 1 (True) on supported Windows platforms, for both 32bit and 64bit.
+
+## `Win64`
+
+**Purpose:** Indicates a 64bit Windows AMD64 platform.\
+**Value:** 0 (False) when the compiler is in 32bit mode, 1 (True) when in 64bit mode.
+
+## `VBA6`
+
+**Purpose:** Indicates compatibility with VBA6[^1] syntax.\
+**Value:** Always 1 (True).
+
+## `VBA7`
+
+**Purpose:** Indicates compatibility with VBA7[^1] syntax.\
+**Value:** Always 1 (True).
+
+## `MAC`
+**Purpose:** Indicates running on a MacOS[^2] platform.\
+**Value:** Always 0 (False). Mac is not currently supported, although this will change in the future.
+
+## `TWINBASIC`
+
+**Purpose:** Indicates compatibility with twinBASIC[^3] syntax.
+**Value:** Always 1 (True).
+
+
+# Usage
+
+Usage of these follows the standard syntax of using a hashtag before the standard `If/Else/ElseIf` conditionals. For example, to differentiate between 32bit and 64bit VBA vs 64bit twinBASIC, 
+
+```
+#If VBA7 Then
+    'We're in either VBA7 or twinBASIC
+    #If Win64 Then
+        'We're in either 64bit VBA7 or 64bit twinBASIC
+        #If TWINBASIC Then
+            'We're in 64bit twinBASIC
+        #Else
+            'We're in 64bit VBA7
+        #End If
+    #Else
+        'We're in either 32bit VBA7 or 32bit twinBASIC
+        #If TWINBASIC Then
+            'We're in 32bit twinBASIC
+        #Else
+            'We're in 32bit VBA7
+        #End If
+    #End If
+#Else
+    'We're in VB6 or VBA6. Win64 will always be False by default. TWINBASIC will always be False by default.
+#End If
+```
+
+Or more simply, to determine whether to use `PtrSafe` then `DeclareWide`:
+
+```
+#If VBA7 Then
+    'PtrSafe declares
+    #If TWINBASIC Then
+        'DeclareWide declares, if desired
+    #End If
+#Else
+    'Declares without PtrSafe
+    #If TWINBASIC Then
+        'DeclareWide declares, if desired
+    #End If
+#End If
+```
+
+# Appearance
+
+The tB editor has the helpful feature of showing you in real time which compiler constants are active. Code in `#If` blocks will appear grayed out if it will not execute under current settings.
+
+For example, in 32bit mode:\
+![image](https://github.com/twinbasic/documentation/assets/7834493/0e4dcea3-091b-4ae9-8a47-59e04ec196be)
+
+Then switching to 64bit mode:\
+![image](https://github.com/twinbasic/documentation/assets/7834493/153aa857-cd8a-4f32-8c3d-96f7bdf9cd17)
+
+
+---
+[^1]: - VB6, VBA, VBA6, and VBA7 are trademarks of the Microsoft Corporation.\
+[^2]: - MacOS is a trademark of the Apple, Inc.
