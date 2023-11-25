@@ -408,6 +408,9 @@ This would print `1   2   3`. You could also assign multiple variables at once l
     Debug.Print a, b, c
 ```
 
+## No artificial limits on array bounds
+In VBx, you're limited to arrays that have a lower bound of 0 or 1. This is an artificial limitation that twinBASIC doesn't impose, you're free to use anything valid for the underlying `SAFEARRAY` type.\
+For instance, you can define an array as `Dim foo(5 To 10)` or `Dim foo(-1 To 1)` -- yes, you can even define negative bounds: a `SAFEARRAY` uses a signed long (same as a VBx/tB `Long`) for determining bounds.
 
 
 ## Direct access to COM error handling
