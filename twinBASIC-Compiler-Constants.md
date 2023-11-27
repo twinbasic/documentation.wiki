@@ -88,10 +88,10 @@ If you wish to treat these as `Boolean`, you can use the `CBool()` function, e.g
 The tB editor has the helpful feature of showing you in real time which compiler constants are active. Code in `#If` blocks will appear grayed out if it will not execute under current settings.
 
 For example, in 32bit mode:\
-![image](https://github.com/twinbasic/documentation/assets/7834493/0e4dcea3-091b-4ae9-8a47-59e04ec196be)
+![image](https://i.imgur.com/oHpCiV1.png)
 
 Then switching to 64bit mode:\
-![image](https://github.com/twinbasic/documentation/assets/7834493/153aa857-cd8a-4f32-8c3d-96f7bdf9cd17)
+![image](https://i.imgur.com/TYizrRW.png)
 
 
 ---
