@@ -63,18 +63,19 @@ Usage of these follows the standard syntax of using a hashtag before the standar
 #End If
 ```
 
-Or more simply, to determine whether to use `PtrSafe` then `DeclareWide`:
+Or more simply, to determine whether to use `PtrSafe` then `DeclareWide` or other tB features:
 
 ```vb6
 #If VBA7 Then
-    'PtrSafe declares
     #If TWINBASIC Then
-        'DeclareWide declares, if desired
+        'PtrSafe DeclareWide declares, if desired, also inline comments and `[ TypeHint() ]`, and function attributes.
+    #Else
+        'PtrSafe declares not using DeclareWide or any new syntax
     #End If
 #Else
     'Declares without PtrSafe
     #If TWINBASIC Then
-        'DeclareWide declares, if desired
+        'DeclareWide, etc
     #End If
 #End If
 ```
