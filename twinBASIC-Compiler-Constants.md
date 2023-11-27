@@ -73,10 +73,7 @@ Or more simply, to determine whether to use `PtrSafe` then `DeclareWide` or othe
         'PtrSafe declares not using DeclareWide or any new syntax
     #End If
 #Else
-    'Declares without PtrSafe
-    #If TWINBASIC Then
-        'DeclareWide, etc
-    #End If
+    'Classic VB6/VBA6 declares without PtrSafe or other new syntax
 #End If
 ```
 
