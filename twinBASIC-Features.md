@@ -512,7 +512,7 @@ Note that you can also use VBx attributes with the new syntax; `[ PredeclaredId 
 # Standard Library Enhancements
 
 ## Unicode support
-Internal functions like `MsgBox` now support Unicode. Additionally, .twin files make this easy to use as the editor supports Unicode as well. So you can paste a Unicode string in the editor, see it appear correctly, then have the same string correctly displayed by tB functions and controls.
+Native functions that take string arguments, such as `MsgBox` and FileSystem functions (e.g. `Open`, `Dir`, `Mkdir`, `Kill`, and `RmDir`) now support Unicode. Additionally, .twin files make this easy to use as the editor supports Unicode as well. So you can paste a Unicode string in the editor, see it appear correctly, then have the same string correctly displayed by tB functions and controls.
 
 
 # GUI components 
