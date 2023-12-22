@@ -1,4 +1,4 @@
-This page is intended to list and briefly describe all new features that twinBASIC brings, and assumes existing familiarity with the principles of programming in the BASIC language. They are categorized with the following sections:
+This page is intended to list and briefly describe all new features that twinBASIC brings compared to VBx, and assumes existing familiarity with the principles of programming in the BASIC language. They are categorized with the following sections:
 
 * [Language Syntax](https://github.com/twinbasic/documentation/wiki/twinbasic-features#language-syntax)
 * [Project Configuration](https://github.com/twinbasic/documentation/wiki/twinbasic-features#project-configuration)
@@ -8,7 +8,7 @@ This page is intended to list and briefly describe all new features that twinBAS
 * [Design Experience](https://github.com/twinbasic/documentation/wiki/twinbasic-features#design-experience)
 
 # Attributes
-Attributes have two major functions; they can act as instructions to compiler to influence how code is generated or to annotate an element (Forms, Modules, Classes, Types, Enums, Declares, Subs/Functions, etc.) In VBx, attributes are present but are not exposed via the code pane and uses cryptic syntax that is hard to use via the source file. Previously in VBx, some attributes like a procedure description, hidden attribute, default member were set via hidden text the editor didn't show you, set via the Procedure Attributes dialog or some other places. In tB, these are all visible in the code editor. The legacy ones from VBx are supported for compatibility, but new attributes utilize the following syntax:\
+Attributes have two major functions; they can act as instructions to compiler to influence how code is generated, or to annotate an element (Forms, Modules, Classes, Types, Enums, Declares, Subs/Functions, etc.) In VBx, attributes are present but are not exposed via the code pane and uses cryptic syntax that is hard to use via the source file. Previously in VBx, some attributes like a procedure description, hidden attribute, and default member were set via hidden text the editor didn't show you, configured via the Procedure Attributes dialog or some other places. In tB, these are all visible in the code editor. The legacy ones from VBx are supported for compatibility, but new attributes utilize the following syntax:\
 `[ Attribute ]` or `[ Attribute(value) ]`\
 Many of the following items will have their associated attributes described, then miscellaneous ones will be described later on.
 
@@ -18,7 +18,7 @@ twinBASIC can compile native 64bit executables in addition to 32bit. The syntax 
 `Public Declare PtrSafe Sub foo Lib "bar" (ByVal hWnd As LongPtr)`
 
 > [!IMPORTANT]
-> There is a lot more required to get most 32bit apps to work properly as 64bit. Only some `Long` variables are to be changed, and this is determined by their C/C++ data types, of which there are many. Examples that need to be `LongPtr` include handles like `HWND, HBITMAP, HICON,` and `HANDLE`; pointers like `void*, PVOID, ULONG_PTR, DWORD_PTR,` and `LPWSTR/PWSTR/LPCWSTR/WCHAR*` when passed as `Long`; and the `SIZE_T` type found in CopyMemory and memory allocatation functions.\
+> There is a lot more required to get most 32bit apps to work properly as 64bit. Only some `Long` variables are to be changed, and this is determined by their C/C++ data types, of which there are many. Examples that need to be `LongPtr` include handles like `HWND, HBITMAP, HICON,` and `HANDLE`; pointers like `void*, PVOID, ULONG_PTR, DWORD_PTR,` and `LPWSTR/PWSTR/LPCWSTR/WCHAR*` when passed as `Long`; and the `SIZE_T` type found in CopyMemory and memory allocation functions.\
 > Additionally, any code working with memory pointers must account for the fact all the types mentioned (and the many more not), as well as v-table entries, are now either 4 or 8 bytes, when most programmers have traditionally hard coded 4 bytes. There are also UDT alignment issues more frequently. This is all very complex and you should seek resources and advice when moving to 64bit (though remember, 32bit is still supported so this isn't a requirement). 
 
 # Language Syntax
@@ -34,7 +34,7 @@ twinBASIC can compile native 64bit executables in addition to 32bit. The syntax 
 ### Defining interfaces
 twinBASIC supports defining COM interfaces using BASIC syntax, rather than needing an type library with IDL and C++. These are only supported in .twin files, not in legacy .bas or .cls files. They must appear *before* the `Class` or `Module` statement, and will always have a project-wide scope. the The generic form for this is as follows:
 
-```vb6
+```vba
 [ InterfaceId ("00000000-0000-0000-0000-000000000000") ]
 *<attributes>*
 Interface <name> Extends <base-interface>
@@ -69,7 +69,7 @@ Available attributes for methods currently include:
 * `[ DispId (number) ]` - Defines a dispatch ID associated with the method.
 
 #### Example 
-```vb6
+```vba
 [ InterfaceId("E7064791-0E4A-425B-8C8F-08802AAFEE61") ]
 [ Description("Defines the IFoo interface") ]
 [ OleAutomation (False) ]
@@ -86,7 +86,7 @@ End Interface
 ### Defining coclasses
 In addition to interfaces, twinBASIC also allows defining coclasses-- creatable classes that implement one or more defined interfaces. Like interfaces, these too must be in .twin files and not legacy .bas/.cls files, and must appear prior to the `Class` or `Module` statement. The generic form is:
 
-```vb6
+```vba
 [ CoClassId ("00000000-0000-0000-0000-000000000000") ]
 *<attributes>*
 CoClass <name>
@@ -104,7 +104,7 @@ The attributes available for coclasses are as follows:
 * `[ Hidden ]` - Hides the coclass from appearing in certain places. 
 
 #### Example
-```vb6
+```vba
 [ CoClassId ("52112FA1-FBE4-11CA-B5DD-0020AFE7292D") ]
 CoClass Foo
    [ Default] Interface IFoo
@@ -118,14 +118,14 @@ Where `IFoo` and `IBar` are interface defined with the `Interface` syntax descri
 
 * If you have an interface multiple others extend from, you can write multiple implementations, or specify one implementation for all. For example: 
 
-    ```vb6
+    ```vba
     IOleWindow_GetWindow() As LongPtr _
       Implements IOleWindow.GetWindow, IShellBrowser.GetWindow, IShellView2.GetWindow
     ```
 
 * `Implements` allowed on interfaces with 'As Any' parameters: In VBx, you'd get an error if you attempted to use any interface containing a member with an `As Any` argument. With twinBASIC, this is allowed if you substitute `As LongPtr` for `As Any`, for example:
 
-    ```vb6
+    ```vba
     Interface IFoo Extends IUnknown
         Sub Bar(ppv As Any)
     End Interface
@@ -151,7 +151,7 @@ You can see that the Honk method is only implemented by the parent class, then c
 * `vbNullPtr` - Allows passing null pointers to UDT members of APIs/interfaces. The equivalent behavior in VBx is to declare them `As Any` and then pass `ByVal 0` at call sites.
 
     **Example**
-    ```vb6
+    ```vba
     Type Foo
        bar As Long
     End Type
@@ -190,7 +190,7 @@ While there's no native language syntax yet (planned), you can call `CreateThrea
 
 In a new Standard EXE project, add a CommandButton and TextBox to your form:
 
-```vb6
+```vba
     Private Declare PtrSafe Function GetCurrentThreadId Lib "kernel32" () As Long
 
     Private Declare PtrSafe Function CreateThread Lib "kernel32" ( _
@@ -230,7 +230,8 @@ Under a single-threaded code, if you called `TestThread` before updating `Text1.
 
 ## Improvements to `AddressOf` 
 `AddressOf` can be now be used on class/form/usercontrol members, including from outside the class by specifying the instance. Also, no need for `FARPROC`-type functions, you can use it like `Ptr = AddressOf Func`. So if you have class `CFoo` with member function `bar`, the following is valid:
-```vb6
+
+```vba
 Dim foo1 As New CFoo
 Dim lpfn As LongPtr = AddressOf foo1.bar
 ```
@@ -245,7 +246,7 @@ twinBASIC supports overloading in two ways:
 ### Overloading by type of argument
 The following Subs are valid together in a module/class/etc:
 
-```vb6
+```vba
 Sub foo(bar As Integer)
 '...
 End Sub
@@ -263,7 +264,7 @@ The compiler will automatically pick which one is called by the data type.
 ### Overloading by number of arguments
 In addition to the above, you could also add the following:
 
-```vb6
+```vba
 Sub Foo(bar1 As Integer)
 '...
 End Sub
@@ -288,7 +289,7 @@ You can now set initial values for variables inline, without needing a line-cont
 ## Generics
 The following is an examples of generics use in tB:
 
-```vb6
+```vba
 Public Function TCast(Of T)(ByRef Expression As T) As T
 Return Expression
 End Function
@@ -314,7 +315,7 @@ The cdecl calling convention is supported both for API declares and methods in y
 
 `Private DeclareWide PtrSafe Function _wtoi64 CDecl Lib "msvcrt" (ByVal psz As String) As LongLong`
  
-```vb6
+```vba
 [ DllExport ]
 Public Function MyExportedFunction CDecl(foo As Long, Bar As Long) As Long
 ```
@@ -330,7 +331,7 @@ The following new statements are available for controlling the procession of loo
 ## `Return` syntax for functions.
 You can now combine assigning a return value and exiting a function into a single statement like many other languages allow. This is accomplished with the `Return` keyword:
 
-```vb6
+```vba
 Private Function Foo() As Long
 Dim i As Long = 1
 If i Then
@@ -339,7 +340,7 @@ End If
 End Function
 ```
 this is the equivalent of
-```vb6
+```vba
 Private Function Foo() As Long
 Dim i As Long = 1
 If i Then
@@ -365,7 +366,7 @@ Similar to the above, for forms/UCs/classes that use `Implements`, you can use `
 
 ## Custom UDT packing
 If you've done extensive work with the Windows API, every so often you'll come across user-defined types that have an extraneous member added called pad, padding, reserved, etc, that doesn't appear in the documentation for that type. This is the result of the UDT applying packing rules different from the default. By default, UDTs have hidden spacing bytes that make their largest sized member appear at a multiple of it's size, and making the entire UDT be a multiple of that size. Consider the following UDT:
-```vb6
+```vba
 Private Type MyUDT
     x As Integer
     y As Long
@@ -376,7 +377,7 @@ Private t As MyUDT
 If you ask for `Len(t)`, you get 8-- the sum of 2x2-byte Integers and 1 4-byte Long. But if you ask for `LenB(t)`, you get 12. This is because the largest size type is 4, so that's the packing alignment number. Each Long must appear at a multiple of 4 bytes, so 2 byte of hidden padding is inserted between x and y. You can see this for yourself by checking `VarPtr(t.y) - VarPtr(t)`. This gives you the starting offset of `y`-- which is 4, not 2 like you'd get if it immediately followed `x`. Finally, with the hidden 2 bytes, we're now up to 10 bytes. But the total UDT size must be a multiple of 4, so 2 more hidden bytes are added on the end.\
 Some API UDTs will look like `MyUDT` is correct, but you'll see it defined in VBx as 2 Longs-- which gets the required 8 bytes, with some special handling for the first member. If you refer back to the original C/C++ header, you'll find, for this situation, something like `#include <pshpack1.h>` or `#pragma pack(push,1)` somewhere before the UDT. This manually alters the packing rule to insert no hidden bytes anywhere.\
 In twinBASIC, instead of two Longs and having to worry about getting the first one right when it's not an Integer, you can use the original definition with:
-```vb6
+```vba
 [ PackingAlignment(1) ]
 Private Type MyUDT
     x As Integer
@@ -390,7 +391,7 @@ You'll now find that both `Len(t)` and `LenB(t)` are 8. **NOTE:** Alignment, not
 ## Destructuring assignment support for arrays
 This feature allows you to assign the contents of an array to multiple variables in a single line:
 
-```vb6
+```vba
     Dim a As Long, b As Long, c As Long
     Dim d(2) As Long
     d(0) = 1
@@ -402,16 +403,11 @@ This feature allows you to assign the contents of an array to multiple variables
 
 This would print `1   2   3`. You could also assign multiple variables at once like this and get the same result:
 
-```vb6
+```vba
     Dim a As Long, b As Long, c As Long
     Array(a, b, c) = Array(1, 2, 3)
     Debug.Print a, b, c
 ```
-
-## No artificial limits on array bounds
-In VBx, you're limited to arrays that have a lower bound of 0 or 1. This is an artificial limitation that twinBASIC doesn't impose, you're free to use anything valid for the underlying `SAFEARRAY` type.\
-For instance, you can define an array as `Dim foo(5 To 10)` or `Dim foo(-1 To 1)` -- yes, you can even define negative bounds: a `SAFEARRAY` uses a signed long (same as a VBx/tB `Long`) for determining bounds.
-
 
 ## Direct access to COM error handling
 You can retrieve the last `HRESULT` to a COM interface call via `Err.LastHResult`; these are usually hidden and mapped to internal errors-- everything in a COM interface normally called a `Sub` is actually an `HRESULT`-returning function.
@@ -421,7 +417,7 @@ More importantly, you can now **set** the `HRESULT` in interface implementations
 ## Module-level definitions not limited to top
 It's now possible to insert module-level code in between methods or properties. Where previously all `Declare` statements, `Enum`, `Type`, etc had to appear prior to the first `Sub/Function/Property`, the following would now be valid:
 
-```vb6
+```vba
 Private Const foo = "foo"
 Sub SomeMethod()
 '...
@@ -454,7 +450,7 @@ A private module or class won't have it's members entered into the type library 
 ## Exported Functions and Variables
 It's possible to export a function or variable from standard modules, including with CDecl, e.g.
 
-```vb
+```vba
 [ DllExport ]
 Public Const MyExportedSymbol As Long = &H00000001
 
