@@ -14,6 +14,19 @@ twinBASIC is the work of Wayne Phillips, who operates the company [Everything Ac
 
 The latest version can be downloaded from the [Releases section](https://github.com/twinbasic/twinbasic/releases) of the [main twinBASIC GitHub repository](https://github.com/twinbasic/twinbasic).
 
+### What is the current status of the project?
+
+twinBASIC is currently late into the **Beta** stage, under development and not yet at a stable 1.0 release. All of the VB6/VBA7 syntax and intrinsic functions have been implemented. All of the basic controls except the OLE control, and about half of the Common Controls, have been implemented. It supports Forms, Classes, and UserControls-- both as compiled OCX/DLL controls and as in-project code (i.e. like .ctl files). However, not all features of these, such as properties, events, and methods, have been completed. Additionally, the `Printer` object, MDI form support, and VBG project group support are not yet implemented. Additionally, there's a fair number of bugs remaining.
+
+However, **tB can already run many existing projects**, even fairly complex and large ones. Many community members have gotten their apps and other open source apps up and running with little to no difficulty, and created new projects from scratch. Check out these examples for a good real world demonstrate of how far along the project is:\
+Krool's [VBCCR](https://github.com/Kr00l/VBCCR) and [VBFlexGrid](https://github.com/Kr00l/VBFLXGRD) controls, Ben Clothier's [TwinBasicSevenZip](https://github.com/bclothier/TwinBasicSevenZip), Carles PV's [Lemmings](https://github.com/fafalone/Lems64), Don Jarrett's [basicNES](https://github.com/fafalone/basicNES) Nintendo emulator, and Jon Johnson's [ucShellBrowse/ucShellTree](https://github.com/fafalone/ShellControls), [FileActivityMon ETW Event Tracer](https://github.com/fafalone/EventTrace), [cTaskDialog](https://github.com/fafalone/cTaskDialog64), and [many more](https://github.com/fafalone).
+
+### What new features does twinBASIC have compared to VB6?
+
+**Many!** It has generics, overloading, multithreading (API-only right now, built in syntax coming soon), inheritance, ability to define interfaces and coclasses in your project using BASIC-style syntax, Unicode support in all controls and the editor (.twin files only), support for modern image formats, numerous enhancements to *Implements*, ability to create standard DLLs and kernel mode drivers, ability to set UDT packing alignment, and dozens of others, all available *right now*, with many more planned in the future.
+
+For a full list of all the new features available right now, see the Wiki article [Overview of features new to twinBASIC](https://github.com/twinbasic/documentation/wiki/twinBASIC-Features).
+
 ### Where can I learn more about twinBASIC, find documentation, and participate in the community?
 
 [twinBASIC Home Page](https://twinbasic.com)
@@ -85,4 +98,21 @@ In addition to the directory you extract the IDE to, twinBASIC creates a folder 
 
 ## Using twinBASIC
 
-...
+### How do I import my VB6 project into twinBASIC?
+
+The easiest way is through the import wizard. When you first start the twinBASIC IDE, you're presented with the New Project dialog- this contains an 'Import from VBP' option:
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/7e1cb69c-6db3-4f3f-aea1-c1fae25938a2)
+
+This is currently the only way to import Forms, UserControls, and Resources. For standard modules and class modules, you can import them individually by right-click the 'Sources' folder in the Project Explorer, and choosing Import file...:
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/60335cfc-3573-489a-90e9-9dbec2b2113c)
+
+>[!NOTE]
+>If you import forms or UserControls through this method, they are currently processed as plain text and will not be recognized by the compiler. This will be fixed in the future. For now, please import these as part of a VBP project.
+
+### Does twinBASIC support addins?
+
+Addins for VB6 and VBA are not supported by the twinBASIC IDE. However,  tB has it's own powerful addin infrastructure based on modern web technologies. See Samples 10 through 16 in the 'Samples' tab of the New Project dialog. 
+
+twinBASIC supports **creating** addins for VBA. It's currently the only tool that supports creating these addins for 64bit Office using a language with 100% compatible syntax. See Sample 4 and Sample 5. 
