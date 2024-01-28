@@ -668,6 +668,8 @@ While the twinBASIC IDE still has a lot of work planned, it already includes a n
 
 * Code folding, with foldable custom-defined regions via `#Region "name" ... #End Region` blocks.
 
+* Fully customizable keyboard shortcuts covering all commands, with ability to save and switch between different sets.
+
 * Sticky-scroll, which keeps context lines at the top showing major sections of code like module, region, method, `With` blocks, etc.
 
 * Indent guides, lines drawn along common indent points to help line things up right.
