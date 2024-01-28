@@ -145,6 +145,52 @@ It's now possible to have simple inheritance among classes. For example, if you 
 
 You can see that the Honk method is only implemented by the parent class, then called from the child class when you click the CodeLens button to run the sub in place from the IDE.
 
+## Static linking of OBJ and LIB files
+
+tB allows you to use properly compiled .lib and .obj files as statically linked libraries, using declares similar to DLLs, only referring a lib/obj file in your Miscellaneous files folder of your project. Once the file is in the project, it's set up with this syntax outside of declares, example from the sqlite sample:
+
+```vba
+#If Win64 Then
+    Import Library "/Miscellaneous/sqlite3_64.obj" As SQLITE3 Link "stdlib", "kernel32"
+#Else
+    Import Library "/Miscellaneous/sqlite3_32.obj" As SQLITE3 Link "stdlib", "kernel32"
+#End If
+
+Generically:
+
+    Import Libary "Relative resource path" As NAMESPACE Link "dependency1", "dependency2", ...
+```
+
+After that, you can use NAMESPACE in place of a DLL name, inside class/module declares:
+
+```vba
+' Compiled sqlite-amalgamation-3440200 (v3.44.2) 
+'   using cmdline (MSVC):  cl /c /Gw /Gy /GS- /DSQLITE_OMIT_SEH sqlite3.c
+#If Win64 Then
+    Import Library "/Miscellaneous/sqlite3_64.obj" As SQLITE3 Link "stdlib", "kernel32"
+#Else
+    Import Library "/Miscellaneous/sqlite3_32.obj" As SQLITE3 Link "stdlib", "kernel32"
+#End If
+
+Module MainModule
+    
+    Declare PtrSafe Function sqlite3_open CDecl Lib SQLITE3 (ByVal filename As String, ByRef ppDb As LongPtr) As Long
+    Declare PtrSafe Function sqlite3_exec CDecl Lib SQLITE3 (ByVal pDb As LongPtr, ByVal sql As String, ByVal exec_callback As LongPtr, ByVal udp As LongPtr, ByRef errmsg As LongPtr) As Long
+...
+```
+
+>[!NOTE]
+>StdCall names will be mangled with argument sizes, e.g. `int myfunc(int x, short y);` would be `myfunc@6`. It therefore may be better to use `CDecl`.
+
+A documentation page will be dedicated to more fully explaining this in the future; for now if you need help with it, visit the tB Discord or Discussions section of the GitHub repository and ask.
+
+## Type Inference
+
+Variables can now be declared `As Any` and their type will be inferred, similar to C++'s `auto`.\
+`Dim x As Any = 5&' would result in x being a `Long`. 
+
+This is only for the `Dim` statement; arguments cannot be `As Any` except in API declarations.
+
 ## New operators
 * Bitshift operators ``<<`` and ``>>`` perform left-shift and right-shift operations on a numeric variable. Note that shifts beyond available size result in 0, not wrapping.   
 
@@ -165,7 +211,7 @@ You can see that the Honk method is only implemented by the parent class, then c
 * Short-circuit conditional operators `OrElse` and `AndAlso`. With the regular `Or` and `And` statements, both sides are evaluated, even when not necessary. With a short circuit operator, if the condition is resolved by the first side, the other side is not evaluated. So if you have:
 `If Condition1 OrElse Condition2 Then`, if Condition1 is `True`, then `Condition2` will not be evaluated, and any code called by it will not run. 
 
-* Short-circuit `If()` operator with syntax identical to the tradition `IIf`. 
+* Short-circuit `If()` operator with syntax identical to the tradition `IIf`. This has the additional benefit of not converting variables into a `Variant` if they're the same type; i.e. `If(condition, Long, Long)` the `Long` variables will never become a `Variant`. 
 
 * New assignment operators: `+= -= /= *= ^= &= <<= >>=`
 
