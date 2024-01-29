@@ -434,6 +434,18 @@ Private t As MyUDT
 ```
 You'll now find that both `Len(t)` and `LenB(t)` are 8. **NOTE:** Alignment, not packing alignment, is not set this way-- specifying 16 would not get you a 16-byte structure for `t`. twinBASIC does not currently have an equivalent for `__declspec_align(n)`, but such a feature is planned. This is very, very rare outside kernel mode programming.
 
+## Block and inline comments
+
+You can now use `/* */` syntax. For example, `Sub Foo(bar As Long /* out */)` or:
+
+```c
+/*
+Everything here is
+a comment until:
+*/
+```
+
+
 ## Destructuring assignment support for arrays
 This feature allows you to assign the contents of an array to multiple variables in a single line:
 
@@ -544,7 +556,7 @@ The following attributes are also available but haven't been described above:
 * Constant function folding. You can specify a `[ ConstantFoldable ]` attribute for functions where when called with non-variable input, will be computed at compile time, rather than runtime. For example, a function to converted string literals to ANSI. The result would never change, so the resulting ANSI string is stored, rather than recomputing every run.
 * `[ Unimplemented ]` attribute for methods allows showing a compiler warning about it being unimplemented wherever it's called. You can upgrade it to error too.
 * `[ SetDllDirectory (True/False) ]` attribute to allow an explicitly loaded DLL to load it's own dependencies from it's load path. Also has the effect of allowing searching the app path for the DLLs in the base app's declare statements. It can be used per-declare or within a module.
-* Support for block and inline comments with `/* */` syntax. For example, `Sub Foo(bar As Long /* out */)`
+* `[ EnumId("GUID") ]` specifies a GUID to be associated with an enum in type libraries.
 * `[ TypeHint() ]` attribute allows populating Intellisense with an enum for types other than `Long`.
 * `[ CompileIf(condition)]` method attribute for more advanced control over conditional compilation.
 * `[ DebugOnly ]` for a Sub/Function will exclude calls to it from the build.
