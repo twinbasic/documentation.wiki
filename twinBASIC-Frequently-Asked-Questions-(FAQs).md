@@ -140,5 +140,5 @@ String table resources are currently treated specially; they're edited in the ID
 
 ![image](https://github.com/twinbasic/documentation/assets/7834493/97cc8655-7a8b-47f3-b52c-eb1ddfce662f)
 
-
-
+>![NOTE]
+>At this time, .res files can only be imported as part of a VBP.
