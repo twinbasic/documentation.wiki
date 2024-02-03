@@ -49,6 +49,8 @@ While open source models are possible in the future, at this time the compiler i
 
 There are 3 editions of twinBASIC: The Community Edition is FREE. A splash screen is placed on compiled 64bit binaries and certain features like advanced optimized compilation and future cross-platform compilation are unavailable, but there are no restrictions on core language features or royalties imposed. To get those features, subscriptions are available for the Professional and Ultimate editions. For more details, including current pricing for Professional and Ultimate editions, [see this page](https://twinbasic.com/preorder.html).
 
+Note that you can change the subscription level at any time and the community edition is always available. There will be no lockout (see [the previous statement regarding escrow](https://github.com/twinbasic/documentation/wiki/twinBASIC-Frequently-Asked-Questions-(FAQs)#is-twinbasic-open-source)) so you will always have the ability to develop, test and compile. 
+
 ### Can I pay a one-time fee for a perpetual license?
 
 Due to the need for continuing income to be able to develop twinBASIC, this is not an option at this time. You can however subscribe on a yearly basis at a discounted rate.
@@ -76,7 +78,7 @@ The best way is to [create an issue](https://github.com/twinbasic/twinbasic/issu
 
 You can also create a post in the #bugs channel of the [twinBASIC Discord server](https://discord.gg/UaW9GgKKuE).
 
-### Is twinBASIC available in other languages?
+### Is the twinBASIC IDE available in other languages?
 
 There's currently no official translations for other languages, but some additional languages are expected soon as many members have expressed interest in this and generously offered to provide translations. 
 
