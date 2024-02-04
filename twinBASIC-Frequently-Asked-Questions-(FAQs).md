@@ -105,6 +105,10 @@ The IDE is quite small, it's currently only 22MB, and that is half due to LLVM l
 
 In addition to the directory you extract the IDE to, twinBASIC creates a folder in `%APPDATA%\Local\twinBASIC` and stores some settings in the Registry under `HKCU\Software\VB and VBA Program Settings\twinBASIC_IDE`.
 
+### Is twinBASIC safe? (Some scanner) says it's malicious.
+
+Anyone who has ever tested their own programs against a wide variety of AV engines knows that unless your exe is 64bit and signed with a high-level certificate (and maybe not even then, until it's manually added to a trust list), false positives in a small number are simply a way of life. twinBASIC executables, like all unknown  apps, may trigger a small number of positives on services like VirusTotal, particularly 32bit apps. These are almost always not from major vendors and/or "AI" based algorithmic detection.
+
 ## Using twinBASIC
 
 ### How do I import my VB6 project into twinBASIC?
