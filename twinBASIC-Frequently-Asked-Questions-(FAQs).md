@@ -53,7 +53,7 @@ Note that you can change the subscription level at any time and the community ed
 
 ### Can I pay a one-time fee for a perpetual license?
 
-Due to the need for continuing income to be able to develop twinBASIC, this is not an option at this time. You can however subscribe on a yearly basis at a discounted rate.
+Due to the need for continuing income to be able to develop twinBASIC, subscriptions are the primary model for premium versions. However, right now for a limited time, a buy-once perpetual license is available in the form of the [VIP Gold Lifetime Licence Initiative](https://twinbasic.com/vip.html). This provides not only a lifetime license to twinBASIC including updates and new versions, but numerous additional benefits available only to people who purchase this license. 
 
 
 ### Can twinBASIC be used to develop commercial products, and what royalties are owed?
