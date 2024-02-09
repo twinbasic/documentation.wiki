@@ -148,3 +148,13 @@ String table resources are currently treated specially; they're edited in the ID
 
 >[!NOTE]
 >At this time, .res files can only be imported as part of a VBP.
+
+### How do I set my own icon for my program?
+
+By default, imported projects use whichever icon (or no icon) was used previously, and newly created projects use the twinBASIC logo. For either, you can of course set a new icon. If you're not already familiar with using resources in twinBASIC, see the FAQ entry right above this one. The icon used for your application in Explorer is the one in the Resources\ICON folder that comes first alphabetically. If you do not have an ICON folder, you can create one by right-click and selecting Add->Add folder.
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/8611d12a-d7a6-48cc-9544-cb27c5299aa5)
+
+In the above picture, MyOwnIcon.ico would be used by Explorer and other apps to represent your .exe, as it comes before twinBASIC.ico alphabetically. 
+
+Note that this is not the icon of your form; icons for forms are set by the "Icon" property in the Properties list.
