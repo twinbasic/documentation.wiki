@@ -9,7 +9,7 @@ This page is intended to list and briefly describe all new features that twinBAS
 
 # Attributes
 Attributes have two major functions; they can act as instructions to compiler to influence how code is generated, or to annotate an element (Forms, Modules, Classes, Types, Enums, Declares, Subs/Functions, etc.) In VBx, attributes are present but are not exposed via the code pane and uses cryptic syntax that is hard to use via the source file. Previously in VBx, some attributes like a procedure description, hidden attribute, and default member were set via hidden text the editor didn't show you, configured via the Procedure Attributes dialog or some other places. In tB, these are all visible in the code editor. The legacy ones from VBx are supported for compatibility, but new attributes utilize the following syntax:\
-`[ Attribute ]` or `[ Attribute(value) ]`\
+`[Attribute]` or `[Attribute(value)]`\
 Many of the following items will have their associated attributes described, then miscellaneous ones will be described later on.
 
 # 64bit Compilation
@@ -35,7 +35,7 @@ twinBASIC can compile native 64bit executables in addition to 32bit. The syntax 
 twinBASIC supports defining COM interfaces using BASIC syntax, rather than needing an type library with IDL and C++. These are only supported in .twin files, not in legacy .bas or .cls files. They must appear *before* the `Class` or `Module` statement, and will always have a project-wide scope. the The generic form for this is as follows:
 
 ```vba
-[ InterfaceId ("00000000-0000-0000-0000-000000000000") ]
+[InterfaceId ("00000000-0000-0000-0000-000000000000")]
 *<attributes>*
 Interface <name> Extends <base-interface>
     *<attributes>*
@@ -48,36 +48,36 @@ End Interface
 Methods can be any of the following: `Sub`, `Function`, `Property Get`, `Property Let`, or `Property Set`, with arguments following the standard syntax, and with the standard attributes available. These cannot be modified with `Public/Private/Friend`. `End <method>` is not used, as these are prototype definitions only. 
 
 Available attributes for interfaces currently include:
-* `[ Description ("text") ]` - Provides a description in information popups, and is exported as a `helpstring` attribute in the type library (if applicable).
+* `[Description("text")]` - Provides a description in information popups, and is exported as a `helpstring` attribute in the type library (if applicable).
 
-* `[ Hidden ]` - Hides the interface from certain Intellisense and other lists.
+* `[Hidden]` - Hides the interface from certain Intellisense and other lists.
 
-* `[ Restricted ]` - Restricts the interface methods from being called in most contexts.
+* `[Restricted]` - Restricts the interface methods from being called in most contexts.
 
-* `[ OleAutomation (True/False) ]` - Controls whether this attribute is applied in the typelibrary. This attribute is set to **True** by default.
+* `[OleAutomation(True/False)]` - Controls whether this attribute is applied in the typelibrary. This attribute is set to **True** by default.
 
-* `[ ComImport ]` - Specifies that an interface is an import from an external COM library, for instance, the Windows shell.
+* `[ComImport]` - Specifies that an interface is an import from an external COM library, for instance, the Windows shell.
 
-* `[COMExtensible (True/False) ]` - Specifies whether new members added at runtime can be called by name through an interface implementing IDispatch. This attribute is set to **False** by default.
+* `[COMExtensible(True/False)]` - Specifies whether new members added at runtime can be called by name through an interface implementing IDispatch. This attribute is set to **False** by default.
 
 Available attributes for methods currently include:
 
-* `[ Description ("text") ]` - See above.
+* `[Description("text")]` - See above.
 
-* `[ PreserveSig ]` - For COM interfaces, normally methods return an HRESULT that the language hides from you. The `[ PreserveSig ]` attribute overrides this behavior and defines the function exactly as you provide. This is neccessary if you need to define it as returning something other than a 4-byte `Long`, or want to handle the result yourself, bypassing the normal runtime error raised if the return value is negative (this is helpful when a negative value indicates an expected, acceptable failure, rather than a true error, like when an enum interface is out of items).
+* `[PreserveSig]` - For COM interfaces, normally methods return an HRESULT that the language hides from you. The `[ PreserveSig ]` attribute overrides this behavior and defines the function exactly as you provide. This is neccessary if you need to define it as returning something other than a 4-byte `Long`, or want to handle the result yourself, bypassing the normal runtime error raised if the return value is negative (this is helpful when a negative value indicates an expected, acceptable failure, rather than a true error, like when an enum interface is out of items).
 
-* `[ DispId (number) ]` - Defines a dispatch ID associated with the method.
+* `[DispId(number)]` - Defines a dispatch ID associated with the method.
 
 #### Example 
 ```vba
-[ InterfaceId("E7064791-0E4A-425B-8C8F-08802AAFEE61") ]
-[ Description("Defines the IFoo interface") ]
-[ OleAutomation (False) ]
+[InterfaceId("E7064791-0E4A-425B-8C8F-08802AAFEE61")]
+[Description("Defines the IFoo interface")]
+[OleAutomation(False)]
 Interface IFoo Extends IUnknown
     Sub MySub(Arg1 As Long)
     Function Clone() As IFoo
-    [ PreserveSig ]
-    Function MyFunc([ TypeHint(MyEnum) ] Arg1 As Variant) As Boolean
+    [PreserveSig]
+    Function MyFunc([TypeHint(MyEnum)] Arg1 As Variant) As Boolean
 End Interface 
 ```
 (Where MyEnum is a standard `Enum ... End Enum` block.
@@ -87,27 +87,27 @@ End Interface
 In addition to interfaces, twinBASIC also allows defining coclasses-- creatable classes that implement one or more defined interfaces. Like interfaces, these too must be in .twin files and not legacy .bas/.cls files, and must appear prior to the `Class` or `Module` statement. The generic form is:
 
 ```vba
-[ CoClassId ("00000000-0000-0000-0000-000000000000") ]
+[CoClassId("00000000-0000-0000-0000-000000000000")]
 *<attributes>*
 CoClass <name>
-    [ Default ] Interface <interface name>
-    *[ Default, Source] Interface <event interface name>*
+    [Default] Interface <interface name>
+    *[Default, Source] Interface <event interface name>*
     *<additional Interface items>*
 End CoClass
 ```
-Each coclass must specify a `[ Default ]` interface, a source interface and additional interfaces are optional. Each represents a contract that the class will provide an implementation of the given interface. Note that at this time, twinBASIC does not yet support defining `dispinterface` interfaces, the usual form of Source interfaces for events.
+Each coclass must specify a `[Default]` interface, a source interface and additional interfaces are optional. Each represents a contract that the class will provide an implementation of the given interface. Note that at this time, twinBASIC does not yet support defining `dispinterface` interfaces, the usual form of Source interfaces for events.
 
 The attributes available for coclasses are as follows:
-* `[ Description ("text") ]` - Provides a description in info popups and other places.
-* `[ ComCreatable (True/False) ]` - Indicates that this coclass can be created with the `New` keyword. This is *True* by default. 
-* `[ AppObject ]` - Indicates the class is part of the global namespace. You should not include this attribute without a full understanding of the meaning.
-* `[ Hidden ]` - Hides the coclass from appearing in certain places. 
+* `[Description("text")]` - Provides a description in info popups and other places.
+* `[ ComCreatable(True/False)]` - Indicates that this coclass can be created with the `New` keyword. This is *True* by default. 
+* `[AppObject]` - Indicates the class is part of the global namespace. You should not include this attribute without a full understanding of the meaning.
+* `[Hidden]` - Hides the coclass from appearing in certain places. 
 
 #### Example
 ```vba
-[ CoClassId ("52112FA1-FBE4-11CA-B5DD-0020AFE7292D") ]
+[CoClassId("52112FA1-FBE4-11CA-B5DD-0020AFE7292D")]
 CoClass Foo
-   [ Default] Interface IFoo
+   [Default] Interface IFoo
    Interface IBar
 End CoClass
 ```
@@ -426,7 +426,7 @@ If you ask for `Len(t)`, you get 8-- the sum of 2x2-byte Integers and 1 4-byte L
 Some API UDTs will look like `MyUDT` is correct, but you'll see it defined in VBx as 2 Longs-- which gets the required 8 bytes, with some special handling for the first member. If you refer back to the original C/C++ header, you'll find, for this situation, something like `#include <pshpack1.h>` or `#pragma pack(push,1)` somewhere before the UDT. This manually alters the packing rule to insert no hidden bytes anywhere.\
 In twinBASIC, instead of two Longs and having to worry about getting the first one right when it's not an Integer, you can use the original definition with:
 ```vba
-[ PackingAlignment(1) ]
+[PackingAlignment(1)]
 Private Type MyUDT
     x As Integer
     y As Long
@@ -511,13 +511,13 @@ A private module or class won't have it's members entered into the type library 
 It's possible to export a function or variable from standard modules, including with CDecl, e.g.
 
 ```vba
-[ DllExport ]
+[DllExport]
 Public Const MyExportedSymbol As Long = &H00000001
 
-[ DllExport ]
+[DllExport]
 Public Function MyExportedFunction(ByVal arg As Long) As Long
 
-[ DllExport ]
+[DllExport]
 Public Function MyCDeclExport CDecl(ByVal arg As Long)
 ```
 
@@ -552,16 +552,16 @@ tB provides the Project: Register DLL after build option so you can disable auto
 # Misc Attributes
 The following attributes are also available but haven't been described above:
 
-* `[ Description("text") ]` attribute for APIs, UDTs , and Consts that are shown in popups when you hover over uses of them and in VBx object browser. Additionally, this attribute can be used for `Module` or `Class` to describe the module/class itself, and if a class represents a creatable control, it will often be used in component lists to describe the control, as it's exported as the `helpstring` attribute at the class level too.
-* `[ RunAfterBuild ]` attribute-- you can specify a function that runs after your exe is built (there's `App.LastBuildPath` to know where it is if you're e.g. signing the exe).
-* Per-class/module and Per-procedure `[ IntegerOverflowChecks(False) ]`, `[ FloatingPointErrorChecks(False) ]` and `[ ArrayBoundsChecks(False) ]` attributes to disable those checks on performance-critical routines while leaving them generally in place.
-* Constant function folding. You can specify a `[ ConstantFoldable ]` attribute for functions where when called with non-variable input, will be computed at compile time, rather than runtime. For example, a function to converted string literals to ANSI. The result would never change, so the resulting ANSI string is stored, rather than recomputing every run.
-* `[ Unimplemented ]` attribute for methods allows showing a compiler warning about it being unimplemented wherever it's called. You can upgrade it to error too.
-* `[ SetDllDirectory (True/False) ]` attribute to allow an explicitly loaded DLL to load it's own dependencies from it's load path. Also has the effect of allowing searching the app path for the DLLs in the base app's declare statements. It can be used per-declare or within a module.
-* `[ EnumId("GUID") ]` specifies a GUID to be associated with an enum in type libraries.
-* `[ TypeHint() ]` attribute allows populating Intellisense with an enum for types other than `Long`.
-* `[ CompileIf(condition)]` method attribute for more advanced control over conditional compilation.
-* `[ DebugOnly ]` for a Sub/Function will exclude calls to it from the build.
+* `[Description("text")]` attribute for APIs, UDTs , and Consts that are shown in popups when you hover over uses of them and in VBx object browser. Additionally, this attribute can be used for `Module` or `Class` to describe the module/class itself, and if a class represents a creatable control, it will often be used in component lists to describe the control, as it's exported as the `helpstring` attribute at the class level too.
+* `[RunAfterBuild]` attribute-- you can specify a function that runs after your exe is built (there's `App.LastBuildPath` to know where it is if you're e.g. signing the exe).
+* Per-class/module and Per-procedure `[IntegerOverflowChecks(False)]`, `[FloatingPointErrorChecks(False)]` and `[ArrayBoundsChecks(False)]` attributes to disable those checks on performance-critical routines while leaving them generally in place.
+* Constant function folding. You can specify a `[ConstantFoldable]` attribute for functions where when called with non-variable input, will be computed at compile time, rather than runtime. For example, a function to converted string literals to ANSI. The result would never change, so the resulting ANSI string is stored, rather than recomputing every run.
+* `[Unimplemented]` attribute for methods allows showing a compiler warning about it being unimplemented wherever it's called. You can upgrade it to error too.
+* `[SetDllDirectory(True/False)]` attribute to allow an explicitly loaded DLL to load it's own dependencies from it's load path. Also has the effect of allowing searching the app path for the DLLs in the base app's declare statements. It can be used per-declare or within a module.
+* `[EnumId("GUID")]` specifies a GUID to be associated with an enum in type libraries.
+* `[TypeHint()]` attribute allows populating Intellisense with an enum for types other than `Long`.
+* `[CompileIf(condition)]` method attribute for more advanced control over conditional compilation.
+* `[DebugOnly]` for a Sub/Function will exclude calls to it from the build.
 
 Note that you can also use VBx attributes with the new syntax; `[ PredeclaredId ]`, `[ Hidden ]`, etc.
 
@@ -569,6 +569,20 @@ Note that you can also use VBx attributes with the new syntax; `[ PredeclaredId 
 
 ## Unicode support
 Native functions that take string arguments, such as `MsgBox` and FileSystem functions (e.g. `Open`, `Dir`, `Mkdir`, `Kill`, and `RmDir`) now support Unicode. Additionally, .twin files make this easy to use as the editor supports Unicode as well. So you can paste a Unicode string in the editor, see it appear correctly, then have the same string correctly displayed by tB functions and controls.
+
+## New Built-in functions:
+
+In addition to the new datatype-related and component name functions already described, the standard builtin `VBA` library functions include:
+
+* `IsArrayInitialized(variable)` - Determines if an array is initialized. Note: A `Variant` declared as empty array with `Array()` will return `True`. 
+* `RGBA(r, g, b, a)` - Like the `RBG()` function, only including the alpha channel.
+* `RBG_R(rgba)`, `RGB_B(rgba)`, `RBG_G(rgba)`, and `RGBA_A(rgba)` - Get the values for individual channels.
+* `TranslateColor(ColorValue, Optional Palette)` - Translates an OLE color value to an RGB color.
+* `ProcessorArchitecture()` - Returns either `vbArchWin32` or `vbArchWin64`, depending on application bitness.
+* `CallByDispId(Object, DispId, CallType, Arguments)` - Similar to `CallByName()`, but uses the dispatch id instead of method name.
+* `RaiseEventByName(Object, Name, Args)` - Invokes an event on class, using arguments specified as a single `Variant` containing an array.
+* `RaiseEventByName2(Object, Name, Arg1, Arg2, ...)` - Invokes an event on class, using arguments specified as a ParamArray.
+
 
 
 # GUI components 
@@ -667,7 +681,7 @@ The full list can be found in your project's Settings page:\
 ![image](https://github.com/twinbasic/documentation/assets/7834493/017bd6f8-4b35-43a9-b6be-84cba69daf64)
 
 ### Adjusting warnings
-Each warning has the ability to set them to ignore or turn them into an error both project-wide via the Settings page, and per-module/class, and per-procedure with `[ IgnoreWarnings(TB___)]`, `[ EnforceWarnings(TB____) ]`, and `[ EnforceErrors(TB____) ]` attributes, where the underscores are replaced with the **full** number, e.g. `[ IgnoreWarnings(TB0001) ]`; the leading zeroes must be included.
+Each warning has the ability to set them to ignore or turn them into an error both project-wide via the Settings page, and per-module/class, and per-procedure with `[IgnoreWarnings(TB___)]`, `[EnforceWarnings(TB____)]`, and `[EnforceErrors(TB____)]` attributes, where the underscores are replaced with the **full** number, e.g. `[IgnoreWarnings(TB0001)]`; the leading zeroes must be included.
 
 ## Run some Subs from the IDE
 
