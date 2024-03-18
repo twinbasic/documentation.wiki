@@ -502,7 +502,19 @@ The following can be used and what they represent will be automatically inserted
 twinBASIC imposes no artificial limitations on those, number of controls on a form, module size, and more.
 
 ## Parameterized class constructors.
-Classes now support a `New` sub with ability to add arguments, called as the class is constructed prior to the `Class_Initialize` event.
+Classes now support a `New` sub with ability to add arguments, called as the class is constructed prior to the `Class_Initialize` event. For example a class can have:
+
+```vba
+[ComCreatable(False)]
+Class MyClass
+Private MyClassVar As Long
+Sub New(Value As Long)
+MyClassVar = Value
+End Sub
+End Class
+```
+
+then created by `Dim mc As MyClass = New MyClass(123)` which sets `MyClassVar` on create. Note: `Sub New()` fires before `Class_Initialize()`, and classes using this must be private or have the `[ComCreatable(False)]` attribute.
 
 ## `Private`/`Public` modifiers for modules and classes
 A private module or class won't have it's members entered into the type library in an ActiveX project.
