@@ -99,7 +99,7 @@ Each coclass must specify a `[Default]` interface, a source interface and additi
 
 The attributes available for coclasses are as follows:
 * `[Description("text")]` - Provides a description in info popups and other places.
-* `[ ComCreatable(True/False)]` - Indicates that this coclass can be created with the `New` keyword. This is *True* by default. 
+* `[ComCreatable(True/False)]` - Indicates that this coclass can be created with the `New` keyword. This is *True* by default. 
 * `[AppObject]` - Indicates the class is part of the global namespace. You should not include this attribute without a full understanding of the meaning.
 * `[Hidden]` - Hides the coclass from appearing in certain places. 
 
@@ -514,7 +514,7 @@ End Sub
 End Class
 ```
 
-then created by `Dim mc As MyClass = New MyClass(123)` which sets `MyClassVar` on create. Note: `Sub New()` fires before `Class_Initialize()`, and classes using this must be private or have the `[ComCreatable(False)]` attribute.
+then created by `Dim mc As MyClass = New MyClass(123)` which sets `MyClassVar` on create. Note: Classes using this must be private, have the `[ComCreatable(False)]` attribute, or also contain `Class_Initialize()`. `Class_Initialize()` will replace `New` in callers of a compiled OCX. Within the project, only `New` will be used if present.
 
 ## `Private`/`Public` modifiers for modules and classes
 A private module or class won't have it's members entered into the type library in an ActiveX project.
