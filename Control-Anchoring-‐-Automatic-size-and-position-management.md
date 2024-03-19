@@ -1,0 +1,30 @@
+One of the new form designer features you see in twinBASIC is the 'Anchors' property:
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/b26da59b-4e98-40b7-b97b-bb3cef4ca1d0)
+
+Clicking the arrow on the left expands it to provide 4 options:
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/d5dff8f5-c5fa-4620-ba11-430d06276b27)
+
+These control whether the position of each point relative to the borders of their parent form are maintained when the form is resized. By default it behaves in the expected manner; the top and left stay the same, and the control is not resized or moved with the form unless you do this manually with code, typically in the `Form_Resize` event. These provide an alternative to handle sizing and moving automatically.
+
+If a control is anchored at all 4 positions, it will be resized in both dimensions along with the form:
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/fddbffa9-2b71-47f5-b925-e67fc66b9e5c)
+
+As you can see, all anchor points were kept a constant distant from the edge, resulting in the control being resized. If you anchored only the Top, Left, and Bottom, it will be resized vertically, but not horizontally:
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/3fa1cf2b-0af5-44ae-ae6a-3c0662f51f57)
+
+Right was not anchored to the edge, so it didn't move with the edge.
+
+If you remove the anchors to the Top and Left (False) but maintain the Right and Bottom anchors (True), the control will move with the Bottom and Right:
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/0aeb25f6-d864-4ebb-a9f5-bbd7b5d242e8)
+
+The control stayed the same size, and because the Right and Bottom were anchored to the edge, they moved with the form, resulting in the whole control moving.
+
+Using these 4 points you can automatically maintain a relative size, position, or both, without having to manually code any of it.
+
+> [!TIP]
+> Reminder, twinBASIC also adds `MinWidth`, `MinHeight`, `MaxWidth`, and `MaxHeight` properties to a Form, so those can also be automatically managed in combination with control anchors.
