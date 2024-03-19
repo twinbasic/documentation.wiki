@@ -6,7 +6,7 @@ Clicking the arrow on the left expands it to provide 4 options:
 
 ![image](https://github.com/twinbasic/documentation/assets/7834493/d5dff8f5-c5fa-4620-ba11-430d06276b27)
 
-These control whether the position of each point relative to the borders of their parent form are maintained when the form is resized. By default it behaves in the expected manner; the top and left stay the same, and the control is not resized or moved with the form unless you do this manually with code, typically in the `Form_Resize` event. These provide an alternative to handle sizing and moving automatically.
+These control whether the position of each point relative to the borders of their parent form or control container are maintained when the form is resized. By default it behaves in the expected manner; the top and left stay the same, and the control is not resized or moved with the form unless you do this manually with code, typically in the `Form_Resize` event. These provide an alternative to handle sizing and moving automatically.
 
 If a control is anchored at all 4 positions, it will be resized in both dimensions along with the form:
 
@@ -24,7 +24,20 @@ If you remove the anchors to the Top and Left (False) but maintain the Right and
 
 The control stayed the same size, and because the Right and Bottom were anchored to the edge, they moved with the form, resulting in the whole control moving.
 
+### Control Containers
+
+The above examples illustrate how this works with controls directly on a Form. But what if they're inside a Frame or other control container? The anchors are relative to their parent, so resizing a Form won't resize or move a control inside a Frame unless the Frame is also anchored in a way that changes its size/position.
+
+For example, if a TextBox is anchored at all 4 points, inside a Frame anchored at all 4 points, then it will resize along with the Frame:
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/4829696d-788b-40ee-bebd-5afa44477460)
+
+If we remove the Bottom anchor from the TextBox, but not the Frame, the Frame will be resize along the bottom, but the TextBox will not:
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/bc9f3756-a14b-4ee7-b819-6822497b640a)
+
+
 Using these 4 points you can automatically maintain a relative size, position, or both, without having to manually code any of it.
 
 > [!TIP]
-> Reminder, twinBASIC also adds `MinWidth`, `MinHeight`, `MaxWidth`, and `MaxHeight` properties to a Form, so those can also be automatically managed in combination with control anchors.
+> Reminder, twinBASIC also adds `MinWidth`, `MinHeight`, `MaxWidth`, and `MaxHeight` properties to a Form, so those can also be automatically managed in combination with control anchors. You may want to set a minimum size so that controls do not disappear.
