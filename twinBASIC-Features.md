@@ -624,7 +624,7 @@ In addition to the above, forms have:
 
 * `DpiScaleX`/`DpiScaleY` properties to retrieve the current values 
 * `.MinWidth`, `.MinHeight`, `.MaxWidth`, and `.MaxHeight` properties so subclassing isn't needed for this 
-* Control anchoring: control x/y/cx/cy can made relative, so they're automatically moved/resized with the Form. For example if you put a TextBox in the bottom right, then check the Right and Bottom anchors (in addition to Top and Left), the bottom right will size with the form on resize. This saves a lot of boiler-plate sizing code. 
+* Control anchoring: control x/y/cx/cy can made relative, so they're automatically moved/resized with the Form. For example if you put a TextBox in the bottom right, then check the Right and Bottom anchors (in addition to Top and Left), the bottom right will size with the form on resize. This saves a lot of boiler-plate sizing code. For more information, see the Wiki entry [Control Anchoring ‐ Automatic size and position management](https://github.com/twinbasic/documentation/wiki/Control-Anchoring-%E2%80%90-Automatic-size-and-position-management).
 * `Form.TopMost` property.
 
 
