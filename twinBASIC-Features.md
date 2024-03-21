@@ -594,7 +594,19 @@ In addition to the new datatype-related and component name functions already des
 * `CallByDispId(Object, DispId, CallType, Arguments)` - Similar to `CallByName()`, but uses the dispatch id instead of method name.
 * `RaiseEventByName(Object, Name, Args)` - Invokes an event on class, using arguments specified as a single `Variant` containing an array.
 * `RaiseEventByName2(Object, Name, Arg1, Arg2, ...)` - Invokes an event on class, using arguments specified as a ParamArray.
+* `PictureToByteArray(StdPicture)` - Converts a picture to a byte array; Globals.LoadPicture supports loading from byte arrays.
+* `CreateGUID()` - Returns a string with a freshly generated GUID.
+* `AllocMem(size)` and `FreeMem` - allocate and free memory from the process heap.
+* `Int3Breakpoint` - Inserts a true breakpoint helpful for attached external debuggers.
 
+### Built in runtime functions from msvbvm60
+
+tB has built in support for some of the most commonly used runtime functions, for compatibility. These all support both 32 and 64bit.
+
+* Memory functions: `GetMem1`, `GetMem2`, `GetMem4`, `GetMem8`, `PutMem1`, `PutMem2`, `PutMem4`, `PutMem8` with new additions `GetMemPtr` and `PutMemPtr` pegged to the current pointer size.
+* `vbaObjSet`, `vbaObjSetAddref`, and `vbaObjAddref` for manipulating object assignments through pointers.
+* `vbaCopyBytes` and `vbaCopyBytesZero`
+* `__vbaAryMove` and `__vbaRefVarAry` (currently only with a `Declare` statement).
 
 
 # GUI components 
