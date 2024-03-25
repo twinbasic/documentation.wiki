@@ -1,4 +1,4 @@
-#Anchoring
+# Anchoring
 
 One of the new form designer features you see in twinBASIC is the 'Anchors' property:
 
