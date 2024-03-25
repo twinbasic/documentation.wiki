@@ -1,3 +1,5 @@
+#Anchoring
+
 One of the new form designer features you see in twinBASIC is the 'Anchors' property:
 
 ![image](https://github.com/twinbasic/documentation/assets/7834493/b26da59b-4e98-40b7-b97b-bb3cef4ca1d0)
@@ -41,3 +43,28 @@ Using these 4 points you can automatically maintain a relative size, position, o
 
 > [!TIP]
 > Reminder, twinBASIC also adds `MinWidth`, `MinHeight`, `MaxWidth`, and `MaxHeight` properties to a Form, so those can also be automatically managed in combination with control anchors. You may want to set a minimum size so that controls do not disappear.
+
+# Docking
+
+Similar to anchoring but slightly different, tB also offers a 'Dock' property:
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/4c8b881e-1216-4819-a558-d2ce20f47fcd)
+
+You might already be familiar with how a StatusBar control locks itself to the bottom of a form; that's the kind of positioning this property controls. A control can be docked on any side, and it will stay sized to the full width or height, and move with, that side of the Form or parent container. For example, a CommandButton with `vbDockBottom`:
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/599a66ad-31d5-449f-bbf5-00963fe9aa2a)
+
+Besides the four sides, there's a final option: `vbDockFill`. This will have the control fill its entire parent area. This is most useful when used with a container such as a PictureBox or Frame control-- it will fill only that container when its a child of it, not the whole form.
+
+`vbDockFill` will exclude other docked controls, so you could for instance have one control with `vbDockRight` and another with `vbDockFill` that covers the rest of the Form or container while the first control stays in position on the right.
+
+### Multiple Controls
+
+As the end of the last section suggests, it's possible to dock more than one control to the same location, such as a CommandButton and TextBox docked to the bottom. The following example also shows a PictureBox control with the `vbDockRight` + `vbDockFill` example from above:
+
+![image](https://github.com/twinbasic/documentation/assets/7834493/80185a8d-2952-415f-bc02-ec3ddea89568)
+
+> [!TIP]
+> The order of two (or more) controls docked in the same position is determined by which was set first. Currently they can't be dragged to rearranged, but you can set the Dock property back to none, and re-do them in the desired order.
+
+
