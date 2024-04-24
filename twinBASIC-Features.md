@@ -519,6 +519,9 @@ then created by `Dim mc As MyClass = New MyClass(123)` which sets `MyClassVar` o
 ## `Private`/`Public` modifiers for modules and classes
 A private module or class won't have it's members entered into the type library in an ActiveX project.
 
+## `ReadOnly` variables
+In a class, module-level variables can be declared as `ReadOnly`, e.g. `Private ReadOnly mStartDate As Date`. This allows more complex constant assignments: you can use a function return to set it inline, `Private ReadOnly mStartDate As Date = Now()`, or `ReadOnly` constants can be set in `Class_Initialize` or `Sub New(...)` (see parameterized class constructors above), but everywhere else, they can only be read, not changed.
+
 ## Exported Functions and Variables
 It's possible to export a function or variable from standard modules, including with CDecl, e.g.
 
