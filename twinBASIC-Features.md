@@ -602,14 +602,15 @@ In addition to the new datatype-related and component name functions already des
 * `AllocMem(size)` and `FreeMem` - allocate and free memory from the process heap.
 * `Int3Breakpoint` - Inserts a true breakpoint helpful for attached external debuggers.
 
-### Built in runtime functions from msvbvm60
+### Built in runtime functions and redirects from msvbvm60.dll
 
-tB has built in support for some of the most commonly used runtime functions, for compatibility. These all support both 32 and 64bit.
+tB has built in support for some of the most commonly used runtime functions, for compatibility. These all support both 32 and 64bit. Unless otherwise noted, all of these function in two ways: First, built in native versions that are always present (unless you remove the basic compiler packages), with the most common arrangements of arguments. These don't require a `Declare` statement. If you *do* provide a `Declare` version, tB will allow whatever arrangements of arguments you specify (e.g. `As Any` instead of `As LongPtr`), mapped to an alias if provided.
 
 * Memory functions: `GetMem1`, `GetMem2`, `GetMem4`, `GetMem8`, `PutMem1`, `PutMem2`, `PutMem4`, `PutMem8` with new additions `GetMemPtr` and `PutMemPtr` pegged to the current pointer size.
 * `vbaObjSet`, `vbaObjSetAddref`, and `vbaObjAddref` for manipulating object assignments through pointers.
 * `vbaCopyBytes` and `vbaCopyBytesZero`
 * `__vbaAryMove` and `__vbaRefVarAry` (currently only with a `Declare` statement).
+* tB also has an instrinsic `VarPtr` but will still redirect calls via a declare statement, e.g. aliases used for arrays.
 
 
 # GUI components 
