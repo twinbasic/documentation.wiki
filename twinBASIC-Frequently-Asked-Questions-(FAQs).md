@@ -25,7 +25,7 @@ Krool's [VBCCR](https://github.com/Kr00l/VBCCR) and [VBFlexGrid](https://github.
 
 ### Is there an estimated timeline for when expected features will become available?
 
-Yes, see the twinBASIC Roadmap in the Issues section for the latest update to the timeline. This roadmap only covers major components; smaller features are implemented in a less formal manner, usually when the related part of the codebase is being worked on.
+Yes, see the [twinBASIC Roadmap](https://github.com/twinbasic/twinbasic/issues/335) in the Issues section for the latest update to the timeline. This roadmap only covers major components; smaller features are implemented in a less formal manner, usually when the related part of the codebase is being worked on.
 
 ### What new features does twinBASIC have compared to VB6?
 
