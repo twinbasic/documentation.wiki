@@ -1,5 +1,7 @@
 # twinBASIC Frequently Asked Questions
 
+### [General](#general) = [Installation](#installation) - [Using twinBASIC](#using-twinbasic)
+
 ## General
 
 ### What is twinBASIC?
