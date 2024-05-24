@@ -587,7 +587,9 @@ Native functions that take string arguments, such as `MsgBox` and FileSystem fun
 
 ### Encoding options for file i/o
 
-The `Open` statement not only supports Unicode, but now allows you to specify a wide range of encoding options, for example:
+The `Open` statement supports Unicode through the use of a new `Encoding` keyword and variable, and in addition allows you to specify a wide range of encoding options in addition to standard Unicode options.
+
+Usage example:
 
 ```vba
 Open "C:\MyFile.txt" For Input Encoding utf-8 As #1
