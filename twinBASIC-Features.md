@@ -368,6 +368,21 @@ The cdecl calling convention is supported both for API declares and methods in y
 Public Function MyExportedFunction CDecl(foo As Long, Bar As Long) As Long
 ```
 
+### `[PreserveSig]`
+The `[PreserveSig]` attribute was described earlier for COM methods, but it can also be used on API declares. For APIs, the default is `True`. So therefore, you can specify `False` in order to rewrite the last parameter as a return. Example:
+
+```vba
+Public Declare PtrSafe Function SHGetDesktopFolder Lib "shell32" (ppshf As IShellFolder) As Long
+```
+
+can be rewritten as
+
+```vba
+[PreserveSig(False)] 
+Public Declare PtrSafe Function SHGetDesktopFolder Lib "shell32" () As IShellFolder`
+```
+
+
 ## Loop control
 The following new statements are available for controlling the procession of loops:
 
