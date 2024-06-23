@@ -284,6 +284,76 @@ Dim foo1 As New CFoo
 Dim lpfn As LongPtr = AddressOf foo1.bar
 ```
 
+## Enhanced pointer functionality
+
+The `CType(Of <type>)` operator specifies an explicit intent to cast one type to another. This can be used for casting `LongPtr` (or `Long` on 32bit/`LongLong` on 64bit) to a custom user-defined type, with or without making a copy of it, depending on the usage. This allows not just for casting directly without a `CopyMemory` call, but also, setting the members of a UDT represented only by a pointer, without copying memory back and forth.
+
+Consider the following UDTs:
+
+```vba
+Private Type foo
+    a As Long
+    b As Long
+    pfizz As LongPtr 'A pointer to a variable of type fizz
+End Type
+Private Type bar
+    pfoo As LongPtr 'A pointer to a variable of type foo
+End Type
+Private Type fizz
+    c As Long
+End Type
+```
+
+The following codes examples work to manipulate the pointers:
+
+```vba
+Sub call1()
+    Dim f As foo
+    test1 VarPtr(f)
+    Debug.Print f.a, f.b
+End Sub
+Sub test1(ByVal ptr As LongPtr)
+    With CType(Of foo)(ptr)
+        .a = 1
+        .b = 2
+    End With
+End Sub
+```
+
+This will print `1  2`.
+
+```vba
+Sub call2()
+    Dim f As foo, b As bar
+    b.pfoo = VarPtr(f)
+    test2 b
+    Debug.Print f.a, f.b
+End Sub
+Sub test2(b As bar)
+    With CType(Of foo)(b.pfoo)
+        .a = 3
+        .b = 4
+    End With
+End Sub
+```
+This will print `3  4`
+
+```vba
+Sub call3()
+    Dim f As foo, b As bar, z As fizz
+    f.pfizz = VarPtr(z)
+    b.pfoo = VarPtr(f)
+    test3 b
+    Debug.Print z.c
+End Sub
+Sub test3(b As bar)
+    CType(Of fizz)(CType(Of foo)(b.pfoo).pfizz).c = 4
+End Sub
+```
+
+Free standing use and nesting is also allowed; the above will print `4`. While the examples here are local code only, this is particularly useful for APIs, where you're forced to work with pointers extensively.
+
+
 ## `Len/LenB(Of <type>)` Support
 The classic `Len` and `LenB` functions can now be used to directly get the length/size of a type, both intrinsic and user-defined, without needing have declared a variable of that type. For instance, to know the pointer size, you can use `LenB(Of LongPtr)`. 
 
@@ -592,6 +662,7 @@ The following attributes are also available but haven't been described above:
 * `[TypeHint()]` attribute allows populating Intellisense with an enum for types other than `Long`.
 * `[CompileIf(condition)]` method attribute for more advanced control over conditional compilation.
 * `[DebugOnly]` for a Sub/Function will exclude calls to it from the build.
+* `[DllStackCheck(False)]` attribute for DLL Declares giving minor codegen size reduction on 32-bit API calls.
 
 Note that you can also use VBx attributes with the new syntax; `[ PredeclaredId ]`, `[ Hidden ]`, etc.
 
@@ -704,6 +775,10 @@ Additionally, the original OCX controls provided by Microsoft will work fine; ho
 
 * `PictureDpiScaling` property for forms, usercontrols and pictureboxes: PictureDpiScaling property allows you to turn off DPI scaling of images so that they display at 1:1 rather than allowing the OS to stretch them.  The idea being you may want to choose a different bitmap manually, rather than apply the somewhat limited OS-stretching.
 
+* `Label.VerticalAlignment` property: Defaults to Top.
+
+* `Label.LineSpacing` property (in twips, default is 0)
+
 
 # Design Experience and Compiler Features
 
@@ -743,6 +818,30 @@ The full list can be found in your project's Settings page:\
 
 ### Adjusting warnings
 Each warning has the ability to set them to ignore or turn them into an error both project-wide via the Settings page, and per-module/class, and per-procedure with `[IgnoreWarnings(TB___)]`, `[EnforceWarnings(TB____)]`, and `[EnforceErrors(TB____)]` attributes, where the underscores are replaced with the **full** number, e.g. `[IgnoreWarnings(TB0001)]`; the leading zeroes must be included.
+
+### Strict mode
+
+twinBASIC has added the following warning messages to support something similar to .NET's Strict Mode, where certain implicit conversions are not allowed and must be made explicit. By default, these are all set to be ignored, and must be enabled in the "Compiler Warnings" section of Project Settings or per-module/procedure with `[EnforceWarnings()]`. All of these can be configured individually and ignored for procedure/module scope with `[IgnoreWarnings()]`
+
+**TB0018: Impicit narrowing conversion**\
+Such as converting a Long to Integer; if you have `Dim i As Integer, l As Long` then `i = l` will trigger the warning, and `i = CInt(l)` would be required to avoid it.
+
+**TB0019: Implicit enumeration conversion**\
+When assigning a member of one Enum to a variabled typed as another, such as `Dim day As VbDayOfWeek: day = vbBlack`. The `CType(Of <type>)` operator whose use in pointers was described in the previous section is also used to specify an explicit type conversion in this case; the warning would not be triggered by `day = CType(Of VbDayOfWeek)(vbBlack)`.
+
+**TB0020: Suspicious interface conversion**\
+If a declared coclass doesn't explicitly name an interface as supported, converting to it will trigger this warning, e.g.
+
+```vba
+Dim myPic As StdPicture
+Dim myFont As StdFont
+Set myFont = myPic
+```
+
+You'd use `Set myFont = CType(OfStdFont)(myPic)` to avoid this warning.
+
+**TB0021: Implicit enumeration conversion to/from numeric**
+Triggered by assigning a numeric literal to a variabled typed as an Enum, such as `Dim day As VbDayOfWeek: day = 1`. To avoid it you'd use `day = CType(Of VbDayOfWeek)(1)`.
 
 ## Run some Subs from the IDE
 
@@ -789,6 +888,13 @@ While the twinBASIC IDE still has a lot of work planned, it already includes a n
 
 ![image](https://github.com/twinbasic/documentation/assets/7834493/014a1d28-30af-4a4d-8b9b-83ab6084f00a)\
 [Full size](https://www.twinbasic.com/images/fafaloneIDEscreenshot1.png)
+
+* New code structure based Project Explorer:\
+![image](https://github.com/twinbasic/documentation/assets/7834493/9a5c50d5-a9f8-44a7-96f7-ae84548bd7ef)
+
+The classic file-based view is still used by default, you can activate the new view with a toggle button:\
+![image](https://github.com/twinbasic/documentation/assets/7834493/b000d3aa-3689-4d94-88e3-bca44f8b7de6)
+
 
 ## Package Server
 
