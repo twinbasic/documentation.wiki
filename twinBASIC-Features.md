@@ -554,6 +554,18 @@ This would print `1   2   3`. You could also assign multiple variables at once l
     Debug.Print a, b, c
 ```
 
+You can now also do assignments like this:
+
+```vba
+        Dim a As Long = 9
+        Dim b As Long = 7
+        Dim c() As Long = Array(a, b)
+        Debug.Print c(1), UBound(c)
+```
+
+Which prints `7    1`.
+
+
 ## Direct access to COM error handling
 You can retrieve the last `HRESULT` to a COM interface call via `Err.LastHResult`; these are usually hidden and mapped to internal errors-- everything in a COM interface normally called a `Sub` is actually an `HRESULT`-returning function.
 
