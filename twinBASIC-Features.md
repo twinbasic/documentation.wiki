@@ -206,7 +206,7 @@ Public Function InlineInterlockedIncrement CDecl Naked(Addend As Long) As Long
 #End If
 End Function
 ```
-(Note: The `CDecl` notation is optional; you can write x86 assembly using `_stdcall`.)
+(Note: The `CDecl` calling convention is optional; you can write x86 assembly using `_stdcall` and simply omit the notation.)
 
 ## Type Inference
 
