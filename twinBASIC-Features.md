@@ -661,7 +661,8 @@ This is primary used to create Standard DLLs (see next section), but this functi
 
 # Project Configuration
 ## Built in support for making Standard DLLs
-While it was possible to accomplish this via hacks previously, tB offers it as a built in project type. You can choose this project type at startup, then you simply need to mark functions with `[ DllExport ]` when you want them exported. The name will be used as-is, it will not be mangled. The `CDecl` calling convention is supported with the normal syntax, e.g. `Public Function foo CDecl(bar As Long) As Long`. 
+While it was possible to accomplish this via hacks previously, tB offers it as a built in project type. You can choose this project type at startup, then you simply need to mark functions with `[DllExport]` when you want them exported. The name will be used as-is, it will not be mangled. The `CDecl` calling convention is supported with the normal syntax, e.g. `Public Function foo CDecl(bar As Long) As Long`.\
+Standard DLLs in twinBASIC can still specify a startup point; each export will then check if this code has run yet, and if not, run it.
 
 ## Built in support for making Console Applications
 This project type allows making a true console project rather than a GUI project.  Helpfully, it will also add a default `Console` class for reading/writing console IO and provided debug console.
