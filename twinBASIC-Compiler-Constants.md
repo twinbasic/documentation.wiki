@@ -35,6 +35,11 @@ This is a guide to the built in compiler constants in twinBASIC. It includes the
 **Purpose:** Indicates compatibility with twinBASIC syntax.\
 **Value:** Always 1 (True).
 
+## `TWINBASIC_BUILD`
+
+**Purpose:** Provides a `Long` value giving the current twinBASIC Build Number.\
+**Value:** Currently this is the same as the "BETA" number, e.g. for Beta 610 it will have a value of 610.
+
 
 # Usage
 
