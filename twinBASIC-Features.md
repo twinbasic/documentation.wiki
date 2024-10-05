@@ -512,6 +512,28 @@ The cdecl calling convention is supported both for API declares and methods in y
 Public Function MyExportedFunction CDecl(foo As Long, Bar As Long) As Long
 ```
 
+### Variadic Arguments support
+With `cdecl` calling convention fully supported, twinBASIC can also handle variadic functions. In C/C++, those functions contain an ellipsis `...` as part of their arguments. This is represented in tB As `{ByRef | ByVal} ParamArray ... As Any()`. Note that `ByRef` or `ByVal` must be explicitly marked; implicit `ByRef` is not allowed.
+
+Using the [given C/C++ prototype](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-wsprintfw):
+```cpp
+int WINAPIV wsprintfW(
+  [out] LPWSTR  unnamedParam1,
+  [in]  LPCWSTR unnamedParam2,
+        ...     
+);
+```
+
+The twinBASIC declaration and function using it can be written as shown:
+```
+Private DeclareWide PtrSafe Function wsprintfW CDecl Lib "user32" (ByVal buf As String, ByVal format As String, ByVal ParamArray args As Any()) As Long
+    
+Private Sub Test()
+  Dim buf As String = Space(1024)
+  wsprintfW(buf, "%d %d %d", 1, 2, 3)
+  MsgBox buf
+End Sub
+```
 ### `[PreserveSig]`
 The `[PreserveSig]` attribute was described earlier for COM methods, but it can also be used on API declares. For APIs, the default is `True`. So therefore, you can specify `False` in order to rewrite the last parameter as a return. Example:
 
