@@ -145,6 +145,56 @@ It's now possible to have simple inheritance among classes. For example, if you 
 
 You can see that the Honk method is only implemented by the parent class, then called from the child class when you click the CodeLens button to run the sub in place from the IDE.
 
+## Delegate types for Call By Pointer
+
+There is native support for calling a function by pointer, by way of `Delegate` syntax. A delegate in twinBASIC is a function pointer type that's compatible with LongPtr. `AddressOf` returns a delegate type, that's also backwards compatible with `LongPtr`.
+
+The syntax looks like this:
+
+```vba
+    Private Delegate Function Delegate1 (ByVal A As Long, ByVal B As Long) As Long
+    
+    Private Sub Command1_Click()
+        Dim myDelegate As Delegate1 = AddressOf Addition
+        MsgBox "Answer: " & myDelegate(5, 6)
+    End Sub
+    
+    Public Function Addition(ByVal A As Long, ByVal B As Long) As Long
+        Return A + B
+    End Function
+```
+
+The delegate type can also be used in interface/API declarations and as members of a User-defined type, for example, the `ChooseColor` API:
+
+```vba
+Public Delegate Function CCHookProc (ByVal hwnd As LongPtr, ByVal uMsg As Long, ByVal wParam As LongPtr, ByVal lParam As LongPtr) As LongPtr
+Public Type CHOOSECOLOR
+    lStructSize As Long
+    hwndOwner As LongPtr
+    hInstance As LongPtr
+    rgbResult As Long
+    lpCustColors As LongPtr
+    Flags As ChooseColorFlags
+    lCustData As LongPtr
+    lpfnHook As CCHookProc 'Delegate function pointer type instead of LongPtr
+    lpTemplateName As LongPtr
+End Type
+```
+
+If you already have code assigning a `Long`/`LongPtr` to the `lpfnHook` member, it will continue to work normally, but now you can also have the type safety benefits of setting it to a method matching the Delegate:
+
+```vba
+Dim tCC As CHOOSECOLOR
+tCC.lpfnHook = AddressOf ChooseColorHookProc
+
+...
+
+Public Function ChooseColorHookProc(ByVal hwnd As LongPtr, ByVal uMsg As Long, ByVal wParam As LongPtr, ByVal lParam As LongPtr) As LongPtr
+
+End Function
+```
+
+
 ## Static linking of OBJ and LIB files
 
 tB allows you to use properly compiled .lib and .obj files as statically linked libraries, using declares similar to DLLs, only referring a lib/obj file in your Miscellaneous files folder of your project. Once the file is in the project, it's set up with this syntax outside of declares, example from the sqlite sample:
