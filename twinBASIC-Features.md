@@ -512,6 +512,46 @@ The cdecl calling convention is supported both for API declares and methods in y
 Public Function MyExportedFunction CDecl(foo As Long, Bar As Long) As Long
 ```
 
+Support for callbacks using `CDecl` is also available. You would pass a delegate that includes `CDecl` as the definition in the prototype. Here is an example code that performs a quicksort using the [`qsort` function](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-wsprintfw):
+
+```vba
+Private Delegate Function LongComparator CDecl ( _
+    ByRef a As Long, _
+    ByRef b As Long _
+) As Long
+
+Private Declare PtrSafe Sub qsort CDecl _
+Lib "msvcrt" ( _
+    ByRef pFirst As Any, _
+    ByVal lNumber As Long, _
+    ByVal lSize As Long, _
+    ByVal pfnComparator As LongComparator _
+)
+
+Public Sub CallMe()
+    Dim z() As Long
+    Dim i As Long
+    Dim s As String
+    
+    ReDim z(10) As Long
+    For i = 0 To UBound(z)
+        z(i) = Int(Rnd * 1000)
+    Next i
+    qsort z(0), UBound(z) + 1, LenB(z(0)), AddressOf Comparator
+    For i = 0 To UBound(z)
+        s = s & CStr(z(i)) & vbNewLine
+    Next i
+    MsgBox s
+End Sub
+
+Private Function Comparator CDecl( _
+    ByRef a As Long, _
+    ByRef b As Long _
+) As Long
+    Comparator = a - b
+End Function
+```
+
 ### Variadic Arguments support
 With `cdecl` calling convention fully supported, twinBASIC can also handle variadic functions. In C/C++, those functions contain an ellipsis `...` as part of their arguments. This is represented in tB As `{ByRef | ByVal} ParamArray ... As Any()`. Note that `ByRef` or `ByVal` must be explicitly marked; implicit `ByRef` is not allowed.
 
@@ -526,7 +566,12 @@ int WINAPIV wsprintfW(
 
 The twinBASIC declaration and function using it can be written as shown:
 ```
-Private DeclareWide PtrSafe Function wsprintfW CDecl Lib "user32" (ByVal buf As String, ByVal format As String, ByVal ParamArray args As Any()) As Long
+Private DeclareWide PtrSafe Function wsprintfW CDecl _
+Lib "user32" ( _
+  ByVal buf As String, _
+  ByVal format As String, _
+  ByVal ParamArray args As Any() _
+) As Long
     
 Private Sub Test()
   Dim buf As String = Space(1024)
@@ -534,6 +579,7 @@ Private Sub Test()
   MsgBox buf
 End Sub
 ```
+
 ### `[PreserveSig]`
 The `[PreserveSig]` attribute was described earlier for COM methods, but it can also be used on API declares. For APIs, the default is `True`. So therefore, you can specify `False` in order to rewrite the last parameter as a return. Example:
 
