@@ -934,6 +934,10 @@ Additionally, the original OCX controls provided by Microsoft will work fine; ho
 
 * `Label.LineSpacing` property (in twips, default is 0)
 
+* `Label.Angle` property (in degrees, rotates the label text)
+
+* `Label.BorderCustom` property (has suboptions to set size, padding and color of borders independently for each side). 
+
 
 # Design Experience and Compiler Features
 
