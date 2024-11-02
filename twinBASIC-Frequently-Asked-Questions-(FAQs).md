@@ -178,7 +178,7 @@ For other standard types, you must use the # (pound sign) followed their number.
 
 ### How do I set my own icon for my program?
 
-By default, imported projects use whichever icon (or no icon) was used previously, and newly created projects use the twinBASIC logo. For either, you can of course set a new icon. If you're not already familiar with using resources in twinBASIC, see the FAQ entry right above this one. The icon used for your application in Explorer is the one in the Resources\ICON folder that comes first alphabetically. If you do not have an ICON folder, you can create one by right-click and selecting Add->Add folder.
+By default newly created projects use the twinBASIC logo. Imported projects currently don't set an icon (in the future, the one set in VB6 will be used). You can of course set or change the icon: this is accomplished through the Resources folder. If you're not already familiar with using resources in twinBASIC, see the FAQ entry right above this one. The icon used for your application in Explorer is the one in the Resources\ICON folder that comes first alphabetically. If you do not have an ICON folder in your project, you can create one by right-clicking the Resources folder and selecting Add->Add folder.
 
 ![image](https://github.com/twinbasic/documentation/assets/7834493/8611d12a-d7a6-48cc-9544-cb27c5299aa5)
 
