@@ -178,10 +178,16 @@ For other standard types, you must use the # (pound sign) followed their number.
 
 ### How do I set my own icon for my program?
 
-By default newly created projects use the twinBASIC logo. Imported projects currently don't set an icon (in the future, the one set in VB6 will be used). You can of course set or change the icon: this is accomplished through the Resources folder. If you're not already familiar with using resources in twinBASIC, see the FAQ entry right above this one. The icon used for your application in Explorer is the one in the Resources\ICON folder that comes first alphabetically. If you do not have an ICON folder in your project, you can create one by right-clicking the Resources folder and selecting Add->Add folder.
+By default newly created projects use the twinBASIC logo.\
+Imported projects use the icon of the Form chosen in Settings. This can be modified or set for all projects in the same way: in the Settings dialog for your project, there is an "Icon Form" option from which you can select which Form's icon will be used for your exe.
+
+If you don't set that option, or your project contains no Forms, the icon can be managed manually through the Resources folder.\
+If you're not already familiar with using resources in twinBASIC, see the FAQ entry right above this one. In this scenario, the icon used for your application in Explorer is the one in the Resources\ICON folder that comes first alphabetically. If you do not have an ICON folder in your project, you can create one by right-clicking the Resources folder and selecting Add->Add folder.
 
 ![image](https://github.com/twinbasic/documentation/assets/7834493/8611d12a-d7a6-48cc-9544-cb27c5299aa5)
 
 In the above picture, MyOwnIcon.ico would be used by Explorer and other apps to represent your .exe, as it comes before twinBASIC.ico alphabetically. 
 
-Note that this is not the icon of your form; icons for forms are set by the "Icon" property in the Properties list.
+Note that this will not be set as the icon of any form; icons for forms are set by the "Icon" property in the Properties list.
+
+You may set both the Icon Form option and include additional ICON resources. In this scenario, the Icon Form will take precedence- it will be inserted as #1, making it the first possible entry and therefore being used by Explorer. Do not use #1 for any of your additional icons in Resources in this scenario, the results may be unpredictable.
