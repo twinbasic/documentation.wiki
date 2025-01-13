@@ -908,6 +908,11 @@ All tB-implemented controls support Unicode, both in the code editor and when di
 
 **Important:** If you subclass controls, note that this means you will receive the Unicode (W) version of window messages, e.g. ListViews will send `LVN_GETDISPINFOW (LVN_FIRST - 77)` instead of `LVN_GETDISPINFOA (LVN_FIRST - 50)`. 
 
+## UserControl Enhancements
+
+UserControls now have the new property PreKeyTargetHwnd and new events PreKeyDown/PreKeyUp with PreKeyWParam/LParam properties for accessing raw message data. These work with all child windows, including ones created by `CreateWindowEx`. This allows handling tab, arrow, etc without needing to hook `IOleInPlaceActiveObject`.
+
+
 ## Control Modernization
 
 tB will eventually replace all built in controls that you're used to, for now the ones available are: CommandButton, TextBox, ComboBox, CheckBox, OptionButton, Label, Frame, PictureBox, Line, Shape, VScrollBar, HScrollBar, Timer, DriveListBox, DirListBox, FileListBox, Image, and Data from the basic set; then, ListView, TreeView, ProgressBar, DTPicker, MonthView, Slider, and UpDown from the Common Controls.
