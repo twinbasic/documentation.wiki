@@ -1,4 +1,4 @@
-This is a guide to the built in compiler constants in twinBASIC. It includes the constants listed for VBA even if they're not defined, as an undefined compiler constant can always be used, but will be 0.
+This is a guide to the built in compiler constants in twinBASIC. It includes the constants listed for VBA in its documentation even if they're not defined, as an undefined compiler constant can always be used, but will be 0.
 
 
 ## `Win16`
@@ -88,7 +88,7 @@ If you wish to treat these as `Boolean`, you can use the `CBool()` function, e.g
 
 # Appearance
 
-The tB editor has the helpful feature of showing you in real time which compiler constants are active. Code in `#If` blocks will appear grayed out if it will not execute under current settings.
+The tB editor has the helpful feature of showing you in real time which compiler constants are active. Code in `#If` blocks is inactive and will appear grayed out if it will not execute under current settings. Note that unlike VBx, inactive code is not evaluated for errors.
 
 For example, in 32bit mode:\
 ![image](https://i.imgur.com/oHpCiV1.png)
