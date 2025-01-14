@@ -910,7 +910,7 @@ All tB-implemented controls support Unicode, both in the code editor and when di
 
 ## UserControl Enhancements
 
-UserControls now have the new property PreKeyTargetHwnd and new events PreKeyDown/PreKeyUp with PreKeyWParam/LParam properties for accessing raw message data. These work with all child windows, including ones created by `CreateWindowEx`. This allows handling tab, arrow, etc without needing to hook `IOleInPlaceActiveObject`.
+The UserControl object now provides the new Boolean property `PreKeyEvents` that enables corresponding new events `PreKeyDown` and `PreKeyUp`. These allow handling special keys like tab, arrows, etc without OS or COM hooks (for example, based on the `IOleInPlaceActiveObject` interface). These work with all child windows inside the UserControl, including ones created by `CreateWindowEx`. You can also access raw message data in the `PreKeyDown`/`PreKeyUpevents` event handlers with the new `PreKeyWParam`/`PreKeyLParam` and `PreKeyTargetHwnd` UserControl properties.
 
 
 ## Control Modernization
