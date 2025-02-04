@@ -168,7 +168,8 @@ CURSOR\
 ICON\
 MANIFEST\
 RCDATA\
-STRING
+STRING\
+MESSAGETABLE
 
 For other standard types, you must use the # (pound sign) followed their number. For example, for DIALOG (RT_DIALOG) resources, do not name the folder dialog, it must be named `#5`. ANICURSOR would be named `#21`. And so on, for the [standard types](https://learn.microsoft.com/en-us/windows/win32/menurc/resource-types) with `RT_` constants. For any others, you can use any name you want, e.g. UIFILE can just be named UIFILE. 
 
