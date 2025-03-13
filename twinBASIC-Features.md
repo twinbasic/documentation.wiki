@@ -150,7 +150,7 @@ You can see that the Honk method is only implemented by the parent class, then c
 There is native support for calling a function by pointer, by way of `Delegate` syntax. A delegate in twinBASIC is a function pointer type that's compatible with LongPtr. `AddressOf` returns a delegate type, that's also backwards compatible with `LongPtr`.
 
 The syntax looks like this:
-
+7
 ```vba
     Private Delegate Function Delegate1 (ByVal A As Long, ByVal B As Long) As Long
     
@@ -477,6 +477,16 @@ You can now set initial values for variables inline, without needing a line-cont
 
 `Dim arr As Variant = Array(1, 2, 3)`
 
+`Dim strArr(2) As String = Array("a", "b", "c")`
+
+## Inline variable declaration for `For`
+You now no longer need a separate `Dim` statement for counter variables:
+```vba
+For i As Long = 0 To 10
+    ...
+Next
+```
+is now valid syntax. You can use any type, not just `Long`.
 
 ## Generics
 The following is an examples of generics use in tB:
@@ -565,7 +575,7 @@ int WINAPIV wsprintfW(
 ```
 
 The twinBASIC declaration and function using it can be written as shown:
-```
+```vba
 Private DeclareWide PtrSafe Function wsprintfW CDecl _
 Lib "user32" ( _
   ByVal buf As String, _
