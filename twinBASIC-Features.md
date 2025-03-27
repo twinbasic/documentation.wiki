@@ -1,4 +1,4 @@
-This page is intended to list and briefly describe all new features that twinBASIC brings compared to VBx, and assumes existing familiarity with the principles of programming in the BASIC language. They are categorized with the following sections:
+This page is intended to list and briefly describe all new features that twinBASIC brings compared to VBx, and assumes existing familiarity with the principles of programming in the BASIC language. They are categorized into the following sections:
 
 * [Language Syntax](https://github.com/twinbasic/documentation/wiki/twinbasic-features#language-syntax)
 * [Project Configuration](https://github.com/twinbasic/documentation/wiki/twinbasic-features#project-configuration)
@@ -795,18 +795,20 @@ Standard DLLs in twinBASIC can still specify a startup point; each export will t
 ## Built in support for making Console Applications
 This project type allows making a true console project rather than a GUI project.  Helpfully, it will also add a default `Console` class for reading/writing console IO and provided debug console.
 
+## Built in support for easily making services.
+tB has a services package (WinServicesLib) that makes creating full featured true services a breeze. It simplifies use of MESSAGETABLE resources, multiple services per exe, named pipes for IPC, and more. See samples 21-22.
+
 ## Built in support for making Kernel-Mode Drivers.
-*(Expert use only)* Kernel mode drivers can only access a very limited subset of the API, and can't call usermode DLLs like a runtime. So it would typically require elaborate hacks and dramatically limit what you could do in prior BASIC products, if possible at all. And of course, there's no WOW64 layer for kernel mode, so tB is the first BASIC product to support making drivers for 64bit Windows. This is controlled by the 'Project: Native subsystem' option, as well as the following two features.
+Kernel mode drivers can only access a very limited subset of the API, and can't call usermode DLLs like a runtime. So it would typically require elaborate hacks and dramatically limit what you could do in prior BASIC products, if possible at all. And of course, there's no WOW64 layer for kernel mode, so tB is the first BASIC product to support making drivers for 64bit Windows. This is controlled by the 'Project: Native subsystem' option, as well as the following two features.
 
 ## Built in support for overriding entry point.
-*(Expert use only)* BASIC applications typically have a hidden entry point that is the first to run, before `Sub Main` or the startup form's `Form_Load`. This sets up features of the app like initializing COM. twinBASIC supports overriding this and setting one of your own procedures as the true entry point. This is mostly useful for kernel mode projects, which must have a specific kind of entry point and can't call the normal APIs in the default. But there are other reasons you might want to use this option, but be warned: Many things will break in a normal application if you don't do the initialization procedures yourself or understand precisely what you can't use. 
+BASIC applications typically have a hidden entry point that is the first to run, before `Sub Main` or the startup form's `Form_Load`. This sets up features of the app like initializing COM. twinBASIC supports overriding this and setting one of your own procedures as the true entry point. This is mostly useful for kernel mode projects, which must have a specific kind of entry point and can't call the normal APIs in the default. But there are other reasons you might want to use this option, but be warned: Many things will break in a normal application if you don't do the initialization procedures yourself or understand precisely what you can't use. 
 
 ## Place API declares in the IAT
-tB has the option to put all API declares in the import table rather than call them at runtime via `LoadLibrary/GetProcAddress` like VBx (which puts TLB-declared APIs in the import table; tB replicates this too but further provides an option for in-project declares).
+tB has the option to put all API declares in the import address table rather than call them at runtime via `LoadLibrary/GetProcAddress` like VBx (which puts TLB-declared APIs in the import table; tB replicates this too but further provides an option for in-project declares).
 
 This has a small performance advantage in that it's loaded  and bound at startup rather than on the first call, but the primary use is for kernel mode, which cannot call `LoadLibrary` and other user mode APIs to use late binding.
 
-## Built in support to mark projects DEP-aware and `LARGEADDRESSAWARE`.
 
 ## Register ActiveX builds to `HKEY_LOCAL_MACHINE` or `HKEY_CURRENT_USER` option.
 While modern applications use `HKEY_CURRENT_USER`, for VBx compatibility components must be registered to `HKEY_LOCAL_MACHINE`. Note that this requires running as admin when registering.
@@ -828,8 +830,10 @@ The following attributes are also available but haven't been described above:
 * `[CompileIf(condition)]` method attribute for more advanced control over conditional compilation.
 * `[DebugOnly]` for a Sub/Function will exclude calls to it from the build.
 * `[DllStackCheck(False)]` attribute for DLL Declares giving minor codegen size reduction on 32-bit API calls.
+* `[Debuggable(False)]` attribute turns of breakpoints and stepping for the method or module.
+* `[PopulateFrom()]` to populate enums via JSON
 
-Note that you can also use VBx attributes with the new syntax; `[ PredeclaredId ]`, `[ Hidden ]`, etc.
+Note that you can also use VBx attributes with the new syntax; `[PredeclaredId]`, `[Hidden]`, `[Restricted]` \etc.
 
 # Standard Library Enhancements
 
@@ -838,7 +842,7 @@ Native functions that take string arguments, such as `MsgBox` and FileSystem fun
 
 ### Encoding options for file i/o
 
-The `Open` statement supports Unicode through the use of a new `Encoding` keyword and variable, and in addition allows you to specify a wide range of encoding options in addition to standard Unicode options.
+The `Open` statement supports Unicode through the use of a new `Encoding` keyword and variable, and allows you to specify a wide range of encoding options in addition to standard Unicode options.
 
 Usage example:
 
@@ -848,7 +852,7 @@ Open "C:\MyFile.txt" For Input Encoding utf-8 As #1
 
 The full list of encoding options currently defined (and don't worry, these will come up in Intellisense) is: `default_system_ansi`, `utf_7`, `utf_7_bom`, `utf_8`, `utf_8_bom`, `utf_16`, `utf_16_bom`, `us_ascii`, `koi8_u`, `koi8_r`, `big5`, `iso_8859_1_latin1`, `iso_8859_2_latin2`, `iso_8859_3_latin3`, `iso_8859_4_latin4`, `iso_8859_5_cyrillic`, `iso_8859_6_arabic`, `iso_8859_7_greek`, `iso_8859_8_hebrew`, `iso_8859_9_latin5_turkish`, `iso_8859_10_latin6_nordic`, `iso_8859_11_thai`, `iso_8859_13_latin8_baltic`, `iso_8859_14_latin8_celtic`, `iso_8859_15_latin9_euro`, `iso_8859_16_latin10_balkan`, `windows_1250_central_europe`, `windows_1251_cyrillic`, `windows_1252_western`, `windows_1253_greek`, `windows_1254_turkish`, `windows_1255_hebrew`, `windows_1256_arabic`, `windows_1257_baltic`, `windows_1258_vietnamese`, `ibm_850_western_europe`, `ibm_852_central_and_eastern_europe`, `ibm_855_cyrillic`, `ibm_856_hebrew`, `ibm_857_turkish`, `ibm_858_western_europe`, `ibm_860_portuguese`, `ibm_861_icelandic`, `ibm_862_hebrew`, `ibm_863_canadian`, `ibm_865_danish`, `ibm_866_cyrillic`, `ibm_869_greek`, `ibm_932_japanese`, and `ibm_949_korean`.
 
-
+Others with a similar format should be accepted depending on system support.
 
 ## New Built-in functions:
 
@@ -866,6 +870,9 @@ In addition to the new datatype-related and component name functions already des
 * `CreateGUID()` - Returns a string with a freshly generated GUID.
 * `AllocMem(size)` and `FreeMem` - allocate and free memory from the process heap.
 * `Int3Breakpoint` - Inserts a true breakpoint helpful for attached external debuggers.
+* `GetDeclaredTypeProgId(Of T)` / `GetDeclaredTypeClsid(Of T)` generics for getting strings of ProgID/CLSID.
+* `GetDeclaredMinEnumValue(Of T)` / `GetDeclaredMaxEnumValue(Of T)` generics
+* Some `Interlocked*` functions
 
 ### Built in runtime functions and redirects from msvbvm60.dll
 
@@ -974,6 +981,22 @@ Bugs result from using Strings and Variants after they have been freed. It may n
 
 Previously, it had shown the same text for every column-- but only under certain circumstances, leading to the issue being overlooking for a long time. 
 
+## Additional compiler options
+
+- Projects can be marked `LARGEADDRESSAWARE`.
+
+- A manual base address can be specified
+
+- Option to strip PE relocation symbols 
+
+### Exploit mitigation
+
+You can enable the following:
+
+Data execution prevention (DEP)
+
+Address-space layout randomization (ASLR)
+
 ## Compiler Warnings
 
 twinBASIC provides compiler warnings during design time for common bad practices or likely oversights, including:
@@ -1027,6 +1050,8 @@ Methods eligible to run with CodeLens (when enabled), have a bar above them that
 ## Modern IDE features
 
 While the twinBASIC IDE still has a lot of work planned, it already includes a number of features that make life much easier found in other modern IDE, but not the ancient VBx IDEs, including:
+
+* Fully theme-able, with Dark (default), Light, and Classic (Light) built in, and an easy inheritance-based system to add your own themes via CSS files.
 
 * Code folding, with foldable custom-defined regions via `#Region "name" ... #End Region` blocks.
 
