@@ -70,7 +70,7 @@ Currently, all basic controls have reimplementations in twinBASIC that support U
 
 ### So some of my projects won't work?
 
-Most projects do not use these reverse engineered internals, but some do: most commonly, for self-subclassing and callbacks inside Forms/Classes/UserControls; and also for multithreading and inline assembly. These routines have native support in twinBASIC without requiring internals hacks, so replacing these small parts of a few programs is very simple: `AddressOf` is supported on class members, so you can use regular subclassing and callback methods as you would if they were in a .bas module. `CreateThread` can be called without any special steps. And tB supports statically linked .obj files allowing incorporation of code from other languages, and further support is planned in the future.
+Most projects do not use these reverse engineered internals, but some do: most commonly, for self-subclassing and callbacks inside Forms/Classes/UserControls; and also for multithreading and inline assembly. These routines have native support in twinBASIC without requiring internals hacks, so replacing these small parts of a few programs is very simple: `AddressOf` is supported on class members, so you can use regular subclassing and callback methods as you would if they were in a .bas module. `CreateThread` can be called without any special steps. And tB supports statically linked .obj files allowing incorporation of code from other languages, inline assembly in the form of `Emit()`/`EmitAny()` to insert instructions, and further support is planned in the future.
 
 Additionally, twinBASIC redirects the most common msvbvm60.dll (also msvbvm50.dll/vbe6.dll/vbe7.dll) functions used as `Declare` statements by users, all of which also work in x64, if you add the `PtrSafe` keyword like any other DLL definition. The following functions currently have redirects: `VarPtr, GetMem1, GetMem2, GetMem4, GetMem8, PutMem1, PutMem2, PutMem4, PutMem8, __vbaObjSet, __vbaObjSetAddRef, __vbaObjAddRef, __vbaCastObj, __vbaCopyBytes, __vbaCopyBytesZero, __vbaRefVarAry`, and `__vbaAryMove`. You may continue to use these with `Declare` statements to support the particular signatures you prefer. Further, declares for olepro32.dll are redirected to identical functions in oleaut32.dll, as olepro32 was deprecated by NT4 and doesn't have a 64bit version.
 
@@ -84,7 +84,9 @@ You can also create a post in the #bugs channel of the [twinBASIC Discord server
 
 ### Is the twinBASIC IDE available in other languages?
 
-There's currently no official translations for other languages, but some additional languages are expected soon as many members have expressed interest in this and generously offered to provide translations. 
+The IDE currently has basic support for localizing all of the front end UI, with translations supplied by members of the community. These can be obtained from [#langpacks on the tB Discord server](https://discord.com/channels/927638153546829845/1329533568376115282), there's currently around 10 including French, German, Italian, Russian, Chinese (Simplified), Chinese (Traditional), Swedish, Hungarian, Greek, Catalan, and Indonesian (Bahasa). Others may have been posted since this was written; check the channel.
+
+Internal text such as the hover information does not yet support localization, but this is planned for the future.
 
 ## Installation
 
@@ -111,7 +113,7 @@ tB does not require a full installation process, you need only extract the ZIP f
 
 ### How big is the twinBASIC installation?
 
-The IDE is quite small, it's currently only 22MB, and that is half due to LLVM libraries.
+The IDE is quite small, it's currently only a 25MB download, about 80MB extracted, and that is half due to LLVM libraries.
 
 ### Where is twinBASIC IDE data stored?
 
@@ -129,7 +131,7 @@ The easiest way is through the import wizard. When you first start the twinBASIC
 
 ![image](https://github.com/twinbasic/documentation/assets/7834493/7e1cb69c-6db3-4f3f-aea1-c1fae25938a2)
 
-This is currently the only way to import Forms, UserControls, and Resources. For standard modules and class modules, you can import them individually by right-clicking the 'Sources' folder in the Project Explorer, and choosing Import file:
+This is currently the only way to import Forms, UserControls, and .res Resource files. For standard modules and class modules, you can import them individually by right-clicking the 'Sources' folder in the Project Explorer, and choosing Import file:
 
 ![image](https://github.com/twinbasic/documentation/assets/7834493/60335cfc-3573-489a-90e9-9dbec2b2113c)
 
