@@ -1099,7 +1099,7 @@ The classic file-based view is still used by default, you can activate the new v
 
 Code can be grouped as a package, and published to an online server. You can have Private packages, visible only to you, or Public packages, visible to everyone.
 
-![image](https://github.com/twinbasic/documentation/assets/7834493/fcc084dc-cfa5-4d42-9a78-167db24a686f)
+![image](https://github.com/user-attachments/assets/5951dab6-738e-4b63-83c4-3331ec6d36b9)
 
 For more information, see the following Wiki entries:
 
