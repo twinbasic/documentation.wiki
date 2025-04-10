@@ -1,14 +1,14 @@
 ### Creating a TWINPACK package
 
-To create a new TWINPACK package, navigate to the twinBASIC activity panel and choose the option labelled 'Package':
+To create a new TWINPACK package, navigate to the twinBASIC New Project dialog, and under the 'Samples' tab, choose the option labelled 'Package':
 
-<img src="https://twinbasic.com/images/wiki/packCreatePackage1.png" alt="Create Package" width="55%">
+![image](https://github.com/user-attachments/assets/6ad7a172-0e1b-4276-ac89-042681552507)
 <br>
 <br>
 
-Once you've created the project, you should find the extra 'TWINBASIC PACKAGE MANAGER' panel in the main Explorer activity panel:
+Once you've created the project, you should find the extra 'PACKAGE PUBLISHING' panel as a popup:
 
-<img src="https://twinbasic.com/images/wiki/packCreatePackage2.png" alt="Create Package" width="45%">
+![image](https://github.com/user-attachments/assets/9eeffbcf-d73e-4a92-bce5-811ed60aba98)
 <br>
 <br>
 
@@ -27,11 +27,12 @@ You can now create components (Class, Module, Interface) in your project as norm
 
 ### OPTION 1 - Finalize the package into a TWINPACK file
 
-Use this option if you want to just create a local TWINPACK file that you can use in other projects.  For this, the build process is the same as any ordinary twinBASIC build... just hit the Build button in the TWINBASIC panel:
+Use this option if you want to just create a local TWINPACK file that you can use in other projects.  For this, the build process is the same as any ordinary twinBASIC build... just hit the Build button in the TWINBASIC toolbar:
 
-<img src="https://twinbasic.com/images/wiki/packCreateTWINPACK.png" alt="Create Package" width="95%">
+![image](https://github.com/user-attachments/assets/4d90f313-35d5-426d-8fc3-852ca03382fa)
 <br>
 <br>
+![image](https://github.com/user-attachments/assets/8d74d820-9907-4e76-ac42-71d0233187f1)
 
 You'll see the build output notification in the `DEBUG CONSOLE`, as seen above.
 
