@@ -5,21 +5,26 @@ To import a package directly from a TWINPACK file (instead of using TWINSERV), f
 - open the project from which you want to use a package
 - open the `Settings` file within it
 - navigate to the References section
-- select the 'TWINPACK PACKAGES' button
+- select the 'Available Packages' button
+![image](https://github.com/user-attachments/assets/d9f1e4d9-1805-47e5-93aa-251151b4e914)
+
 - press the 'Import from file...' button:
-<img src="https://twinbasic.com/images/wiki/packImportFromTWINPACK.png" alt="Create Package" width="45%">
-<br>
-<br>
+
+![image](https://github.com/user-attachments/assets/e35d5955-9e70-4d6e-abd7-748558da75ba)
+
+
 
 - choose the TWINPACK file you want to import, and then it should appear in the references list (ticked):
-<img src="https://twinbasic.com/images/wiki/packImportFromPackageManagerService_Explorer.png" alt="Create Package" width="65%">
+
+![image](https://github.com/user-attachments/assets/4e4b8e4d-2a1c-42e5-8f4b-5a9b3f523ee8)
+
 <br>
 <br>
 
-- close and save the `Settings` file to restart the compiler
+- Save the `Settings` and if needed restart the compiler
 
-Now you're ready to use the package!  In the example shown above I added a reference to the TwinLib64 package, and I can now confirm that I can access components from the TwinLib64 package in my code:
+Now you're ready to use the package!  In the example shown above I added a reference to the CSharpishStringFormater package, and I can now confirm that I can access components from the package in my code:
 
-<img src="https://twinbasic.com/images/wiki/packPackageExampleUsage1.png" alt="Create Package" width="40%">
+![image](https://github.com/user-attachments/assets/e9a3fd21-8e6a-4485-b52c-0c041600826b)
 <br>
 <br>
