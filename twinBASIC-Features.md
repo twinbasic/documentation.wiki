@@ -960,6 +960,18 @@ Additionally, the original OCX controls provided by Microsoft will work fine; ho
 
 * `Label.BorderCustom` property (has suboptions to set size, padding and color of borders independently for each side). 
 
+## New Controls
+
+### QR Code Control
+![image](https://github.com/user-attachments/assets/54ed49d8-b434-45e3-9e63-a1fe75cdf814)
+
+Easily display custom QR codes with a native control.
+
+### Multiframe Control
+![image-15](https://github.com/user-attachments/assets/4ad9c774-b31d-47d3-9963-6d99ac4f37bb)
+
+This control allows you to create a number of frames within it with their size specified as a percentage, such that as the control is resized the frames within expand proportionally. For details and a video demonstration, Mike Wolfe's twinBASIC Weekly Update [covered it when released](https://nolongerset.com/twinbasic-update-april-29-2025/#experimental-multi-frame-control).
+
 
 # Design Experience and Compiler Features
 
