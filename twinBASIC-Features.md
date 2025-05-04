@@ -970,7 +970,8 @@ Easily display custom QR codes with a native control.
 ### Multiframe Control
 ![image-15](https://github.com/user-attachments/assets/4ad9c774-b31d-47d3-9963-6d99ac4f37bb)
 
-This control allows you to create a number of frames within it with their size specified as a percentage, such that as the control is resized the frames within expand proportionally. For details and a video demonstration, Mike Wolfe's twinBASIC Weekly Update [covered it when released](https://nolongerset.com/twinbasic-update-april-29-2025/#experimental-multi-frame-control).
+This control allows you to create a number of frames within it with their size specified as a percentage, such that as the control is resized the frames within expand proportionally. For details and a video demonstration, Mike Wolfe's twinBASIC Weekly Update [covered it when released](https://nolongerset.com/twinbasic-update-april-29-2025/#experimental-multi-frame-control).\
+Combined with anchors and docking, this allows designing highly functional and complex layouts visually, without writing any code to handling resizing.
 
 
 # Design Experience and Compiler Features
