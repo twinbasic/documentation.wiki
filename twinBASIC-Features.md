@@ -479,6 +479,8 @@ You can now set initial values for variables inline, without needing a line-cont
 
 `Dim strArr(2) As String = Array("a", "b", "c")`
 
+`Dim cMC As cMyClass = New cMyClass(customConstructorArgs)`
+
 ## Inline variable declaration for `For`
 You now no longer need a separate `Dim` statement for counter variables:
 ```vba
@@ -1009,6 +1011,11 @@ You can enable the following:
 Data execution prevention (DEP)
 
 Address-space layout randomization (ASLR)
+
+## Debug Trace Logger
+New to the debugging experience is a powerful trace logging feature that can automatically create detailed logs to either the debug console or a file. Messages can be output to the new system with `Debug.TracePrint`. The logger works both when running from the IDE and in compiled executables.
+
+![image](https://github.com/user-attachments/assets/4fc2bf99-2bec-4943-837d-21038d791574)
 
 ## Compiler Warnings
 
