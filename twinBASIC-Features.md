@@ -508,11 +508,7 @@ Class List(Of T)
     Private src() As T
     Private c As Long
     Sub New(p() As T)
-        For i As Long = 0 To UBound(p)
-            ReDim Preserve src(c)
-            src(c) = p(i)
-            c += 1
-        Next
+        src = p
     End Sub
     [DefaultMember]
     Function GetAt(ByVal idx As Long) As T
