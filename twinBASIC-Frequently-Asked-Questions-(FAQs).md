@@ -4,36 +4,56 @@
 
 ## General
 
-### What is twinBASIC?
+<details open>
 
-twinBASIC is a new BASIC language and development environment (IDE) aiming to be 100% backwards compatible with VB6. 
+<summary><h3>What is twinBASIC?</h3></summary>
 
-### Who is behind twinBASIC?
+twinBASIC is a new BASIC language and development environment (IDE) aiming to be 100% backwards compatible with VB6/VBA. 
+
+</details>
+<details open>
+
+<summary><h3>Who is behind twinBASIC?</h3></summary>
 
 twinBASIC is the work of Wayne Phillips, who operates the company [Everything Access](https://www.everythingaccess.com/), a well established provider of professional tools and services for Microsoft Access and VBA generally, including the popular vbWatchdog software.
 
-### Where can I get twinBASIC?
+</details>
+<details open>
+
+<summary><h3>Where can I get twinBASIC?</h3></summary>
 
 The latest version can be downloaded from the [Releases section](https://github.com/twinbasic/twinbasic/releases) of the [main twinBASIC GitHub repository](https://github.com/twinbasic/twinbasic).
 
-### What is the current status of the project?
+</details>
+<details>
+
+<summary><h3>What is the current status of the project?</h3></summary>
 
 twinBASIC is currently late into the **Beta** stage, under development and not yet at a stable 1.0 release. All of the VB6/VBA7 syntax and intrinsic functions have been implemented. All of the basic controls except the OLE control, and about half of the Common Controls, have been implemented. It supports Forms, Classes, and UserControls-- both as compiled OCX/DLL controls and as in-project code (i.e. like .ctl files). However, not all features of these, such as properties, events, and methods, have been completed. Additionally, ActiveX EXEs and VBG project group support are not yet implemented, and there's a fair number of bugs remaining.
 
 However, **tB can already run many existing projects**, even fairly complex and large ones. Many community members have managed to get their apps and other open source apps up and running with little to no difficulty, and created new projects from scratch. Check out these examples for a good real world demonstrate of how far along the project is:\
 Krool's [VBCCR](https://github.com/Kr00l/VBCCR) and [VBFlexGrid](https://github.com/Kr00l/VBFLXGRD) controls, Ben Clothier's [TwinBasicSevenZip](https://github.com/bclothier/TwinBasicSevenZip), Carles PV's [Lemmings](https://github.com/fafalone/Lems64), Don Jarrett's [basicNES](https://github.com/fafalone/basicNES) Nintendo emulator, and Jon Johnson's [ucShellBrowse/ucShellTree](https://github.com/fafalone/ShellControls), [FileActivityMon ETW Event Tracer](https://github.com/fafalone/EventTrace), [cTaskDialog](https://github.com/fafalone/cTaskDialog64), and [many more](https://github.com/fafalone).
 
-### Is there an estimated timeline for when expected features will become available?
+</details>
+<details>
+
+<summary><h3>Is there an estimated timeline for when expected features will become available?</h3></summary>
 
 Yes, see the [twinBASIC Roadmap](https://github.com/twinbasic/twinbasic/issues/335) in the Issues section for the latest update to the timeline. This roadmap only covers major components; smaller features are implemented in a less formal manner, usually when the related part of the codebase is being worked on.
 
-### What new features does twinBASIC have compared to VB6?
+</details>
+<details>
+
+<summary><h3>What new features does twinBASIC have compared to VB6?</h3></summary>
 
 **Many!** It has 64bit compilation (using VBA7x64 compatible syntax), generics, overloading, multithreading (API-only right now, built in syntax coming soon), inheritance, ability to define interfaces and coclasses in your project using BASIC-style syntax, Unicode support in all controls and the editor (.twin files only), support for modern image formats, numerous enhancements to *Implements*, ability to create standard DLLs and kernel mode drivers, ability to set UDT packing alignment, and dozens of others, all available *right now*, with many more planned in the future.
 
 For a full list of all the new features available right now, see the Wiki article [Overview of features new to twinBASIC](https://github.com/twinbasic/documentation/wiki/twinBASIC-Features).
 
-### Where can I learn more about twinBASIC, find documentation, and participate in the community?
+</details>
+<details>
+
+<summary><h3>Where can I learn more about twinBASIC, find documentation, and participate in the community?</h3></summary>
 
 [twinBASIC Home Page](https://twinbasic.com)
 
@@ -43,32 +63,50 @@ twinBASIC GitHub: [Main section](https://github.com/twinbasic/twinbasic) | [Issu
 
 [twinBASIC Forum on VBForums](https://www.vbforums.com/forumdisplay.php?108-TwinBASIC)
 
-### Is twinBASIC Open Source?
+</details>
+<details>
+
+<summary><h3>Is twinBASIC Open Source?</h3></summary>
 
 While open source models are possible in the future, at this time the compiler is not. There are plans in the works to open source the IDE. To address some of the major concerns this presents, once tB hits it first major release, the source code will be placed in escrow, to be released to the community in the event the author disappears or is unable to continue working on it due to death or serious illness/injury. 
 
-### How much does twinBASIC cost? 
+</details>
+<details>
+
+<summary><h3>How much does twinBASIC cost?</h3></summary>
 
 There are 3 editions of twinBASIC: The Community Edition is FREE. A splash screen is placed on compiled 64bit binaries and certain features like advanced optimized compilation and future cross-platform compilation are unavailable, but there are no restrictions on core language features or royalties imposed. To get those features, subscriptions are available for the Professional and Ultimate editions. For more details, including current pricing for Professional and Ultimate editions, [see this page](https://twinbasic.com/preorder.html).
 
 Note that you can change the subscription level at any time and the community edition is always available. There will be no lockout (see [the previous statement regarding escrow](https://github.com/twinbasic/documentation/wiki/twinBASIC-Frequently-Asked-Questions-(FAQs)#is-twinbasic-open-source)) so you will always have the ability to develop, test and compile. 
 
-### Can I pay a one-time fee for a perpetual license?
+</details>
+<details>
+
+<summary><h3>Can I pay a one-time fee for a perpetual license?</h3></summary>
 
 Due to the need for continuing income to be able to develop twinBASIC, subscriptions are the primary model for premium versions, which [are available](https://twinbasic.com/preorder.html) on a month-to-month or yearly basis. However, right now for a limited time, a buy-once perpetual license is available in the form of the [VIP Gold Lifetime Licence Initiative](https://twinbasic.com/vip.html). This provides not only a lifetime license to twinBASIC including updates and new versions, but numerous additional benefits available only to people who purchase this license. 
 
 
-### Can twinBASIC be used to develop commercial products, and what royalties are owed?
+</details>
+<details>
+
+<summary><h3>Can twinBASIC be used to develop commercial products, and what royalties are owed?</h3></summary>
 
 There are no restrictions on any edition of twinBASIC; they can all be used to develop commercial products, on a ROYALTY FREE basis. Nothing is owed for selling programs or other products created with twinBASIC. The twinBASIC software itself, however, may not be redistributed without appropriate license.
 
-### What does '100% backwards compatible' mean, technically?
+</details>
+<details>
+
+<summary><h3>What does '100% backwards compatible' mean, technically?</h3></summary>
 
 Backwards compatibility refers to matching all publicly documented syntax, included controls, component and control behavior, and control appearance. It does not include undocumented, proprietary internal implementation details. So for example all language keywords, functions, and methods are present and should give the same results, and Forms/Classes/UserControls should implement all the same publicly documented interfaces, but twinBASIC exe files are not internally structured in the same way, and there isn't compatibility with the undocumented VB project info structures in the exe, whose contents have been reverse engineered over the years by the community. 
 
 Currently, all basic controls have reimplementations in twinBASIC that support Unicode and 64bit compilation except the OLE control; and a number of the primary Common Controls have also been reimplemented. Eventually, all controls shipped with VB6 Enterprise Edition will be reimplemented. Until that time, the original controls will still work in 32bit builds, and community members provide some alternatives, for example Krool's VBCCR controls and VBFlexGrid control all work and have 64bit-compatible twinBASIC versions.
 
-### So some of my projects won't work?
+</details>
+<details>
+
+<summary><h3>So some of my projects won't work?</h3></summary>
 
 Most projects do not use these reverse engineered internals, but some do: most commonly, for self-subclassing and callbacks inside Forms/Classes/UserControls; and also for multithreading and inline assembly. These routines have native support in twinBASIC without requiring internals hacks, so replacing these small parts of a few programs is very simple: `AddressOf` is supported on class members, so you can use regular subclassing and callback methods as you would if they were in a .bas module. `CreateThread` can be called without any special steps. And tB supports statically linked .obj files allowing incorporation of code from other languages, inline assembly in the form of `Emit()`/`EmitAny()` to insert instructions, and further support is planned in the future.
 
@@ -76,21 +114,31 @@ Additionally, twinBASIC redirects the most common msvbvm60.dll (also msvbvm50.dl
 
 Other than those special cases, it's exceedingly rare for projects to depend on reverse engineered internals. So the vast majority of projects run with zero modification. 
 
-### How do I report bugs or other problems?
+</details>
+<details>
+
+<summary><h3>How do I report bugs or other problems?</h3></summary>
 
 The best way is to [create an issue](https://github.com/twinbasic/twinbasic/issues) in the twinBASIC GitHub repository.
 
 You can also create a post in the #bugs channel of the [twinBASIC Discord server](https://discord.gg/UaW9GgKKuE).
 
-### Is the twinBASIC IDE available in other languages?
+</details>
+<details>
 
-The IDE currently has basic support for localizing all of the front end UI, with translations supplied by members of the community. These can be obtained from [#langpacks on the tB Discord server](https://discord.com/channels/927638153546829845/1329533568376115282), there's currently around 10 including French, German, Italian, Russian, Chinese (Simplified), Chinese (Traditional), Swedish, Hungarian, Greek, Catalan, and Indonesian (Bahasa). Others may have been posted since this was written; check the channel.
+<summary><h3>Is the twinBASIC IDE available in other languages?</h3></summary>
+
+The IDE currently has basic support for localizing all of the front end UI, with translations supplied by members of the community. These can be obtained from [#langpacks on the tB Discord server](https://discord.com/channels/927638153546829845/1329533568376115282), there's currently around 10 including French, German, Italian, Portuguese, Russian, Chinese (Simplified), Chinese (Traditional), Japanese, Swedish, Hungarian, Greek, Catalan, Indonesian (Bahasa), and Malayalam. Others may have been posted since this was written; check the channel.
 
 Internal text such as the hover information does not yet support localization, but this is planned for the future.
 
-## Installation
+</details>
 
-### What are the requirements for twinBASIC?
+## Installation
+ 
+<details>
+
+<summary><h3>What are the requirements for twinBASIC?</h3></summary>
 
 The twinBASIC IDE is supported on Windows 7 through Windows 11. The installation is portable; you need only to extract the downloaded zip file then run; there's no installer. 
 
@@ -99,11 +147,17 @@ WebView2 is required. This is normally preinstalled on newer versions of Windows
 ![image](https://github.com/twinbasic/documentation/assets/7834493/94490c87-fafe-4d5b-ae39-d3cedba1c21d)
 
 
-### twinBASIC won't run; says there's an invalid entry point.
+</details>
+<details>
+
+<summary><h3>twinBASIC won't run; says there's an invalid entry point.</h3></summary>
 
 This issue is sometimes encountered on Windows 7. To be used on Windows 7, the OS must be fully updated; this error results from one or more missing updates. Run Windows Update to make sure you have all recent updates installed. If you still have problems, you can drop by the Discord or submit an issue on GitHub (see [`How do I report bugs or other problems?`](https://github.com/twinbasic/documentation/wiki/twinBASIC-Frequently-Asked-Questions-(FAQs)#how-do-i-report-bugs-or-other-problems))
 
-### How do I install twinBASIC?
+</details>
+<details>
+
+<summary><h3>How do I install twinBASIC?</h3></summary>
 
 tB does not require a full installation process, you need only extract the ZIP file. Download the latest version from the [Releases page](https://github.com/twinbasic/twinbasic/releases), named `twinBASIC_IDE_BETA_xxx.zip` (where xxx is a version number; click on 'Assets' to expand the file list if it's not already visible), and extract the contents of the zip to a folder of your choice. It will run from this folder; some settings will be placed in AppData.  
 
@@ -111,21 +165,34 @@ tB does not require a full installation process, you need only extract the ZIP f
 > It's highly recommended that you either install each new version to a new folder, or first delete all existing files in the destination folder. Unusual bugs have been traced to simply attempting to overwrite old installations with new ones.
 
 
-### How big is the twinBASIC installation?
+</details>
+<details>
+
+<summary><h3>How big is the twinBASIC installation?</h3></summary>
 
 The IDE is quite small, it's currently only a 25MB download, about 80MB extracted, and that is half due to LLVM libraries.
 
-### Where is twinBASIC IDE data stored?
+</details>
+<details>
+
+<summary><h3>Where is twinBASIC IDE data stored?</h3></summary>
 
 In addition to the directory you extract the IDE to, twinBASIC creates a folder in `%APPDATA%\Local\twinBASIC` and stores some settings in the Registry under `HKCU\Software\VB and VBA Program Settings\twinBASIC_IDE`.
 
-### Is twinBASIC safe? (Some scanner) says it's malicious.
+</details>
+<details>
+
+<summary><h3>Is twinBASIC safe? (Some scanner) says it's malicious.</h3></summary>
 
 Anyone who has ever tested their own programs against a wide variety of AV engines knows that unless your exe is 64bit and signed with a high-level certificate (and maybe not even then, until it's manually added to a trust list), false positives in a small number are simply a way of life. twinBASIC's IDE and compiler executables, like all apps in its position, may trigger a small number of positives on services like VirusTotal, particularly 32bit apps. These are almost always not from major vendors and/or "AI" based algorithmic detection.
 
-## Using twinBASIC
+</details>
 
-### How do I import my VB6 project into twinBASIC?
+## Using twinBASIC
+ 
+<details>
+
+<summary><h3>How do I import my VB6 project into twinBASIC?</h3></summary>
 
 The easiest way is through the import wizard. When you first start the twinBASIC IDE, you're presented with the New Project dialog- this contains an 'Import from VBP' option:
 
@@ -138,7 +205,10 @@ This is currently the only way to import Forms, UserControls, and .res Resource 
 >[!NOTE]
 >If you import Forms or UserControls through this method, they are currently processed as plain text and will not be recognized by the compiler. This will be fixed in the future. For now, please import these as part of a VBP project.
 
-### Why do I see a lot of errors saying my variables are unrecognized?
+</details>
+<details>
+
+<summary><h3>Why do I see a lot of errors saying my variables are unrecognized?</h3></summary>
 
 ![image](https://github.com/user-attachments/assets/e409ea37-96ad-44c5-8017-3699ef04b53d)
 
@@ -155,7 +225,10 @@ For an existing project, the Project Scope Option Explicit can be turned on or o
 ![image](https://github.com/user-attachments/assets/01009879-fdbc-4a8e-8683-353aab6193df)
 
 
-### Does twinBASIC support addins?
+</details>
+<details>
+
+<summary><h3>Does twinBASIC support addins?</h3></summary>
 
 Addins for VB6 and VBA are not supported by the twinBASIC IDE. However, tB has it's own powerful addin infrastructure based on modern web technologies. See Samples 10 through 16 in the 'Samples' tab of the New Project dialog:
 
@@ -163,7 +236,10 @@ Addins for VB6 and VBA are not supported by the twinBASIC IDE. However, tB has i
 
 twinBASIC supports **creating** addins for VBA. It's currently the only tool that supports creating these addins for 64bit Office using a language with 100% compatible syntax. See Sample 4 and Sample 5. 
 
-### How do I use resources in twinBASIC?
+</details>
+<details>
+
+<summary><h3>How do I use resources in twinBASIC?</h3></summary>
 
 Currently tB does not have a dedicated resource editor; instead, resources are managed through the Project Explorer. In the tree, you'll see a Resources folder; by default, it will include ICON in a Standard EXE, and MANIFEST, if you've chosen to enable Visual Styles:
 
@@ -198,7 +274,10 @@ For other standard types, you must use the # (pound sign) followed their number.
 >[!NOTE]
 >At this time, .res files can only be imported as part of a VBP.
 
-### How do I set my own icon for my program?
+</details>
+<details>
+
+<summary><h3>How do I set my own icon for my program?</h3></summary>
 
 By default newly created projects use the twinBASIC logo.\
 Imported projects use the icon of the Form chosen in Settings. This can be modified or set for all projects in the same way: in the Settings dialog for your project, there is an "Icon Form" option from which you can select which Form's icon will be used for your exe.
@@ -213,3 +292,5 @@ In the above picture, MyOwnIcon.ico would be used by Explorer and other apps to 
 Note that this will not be set as the icon of any form; icons for forms are set by the "Icon" property in the Properties list.
 
 You may set both the Icon Form option and include additional ICON resources. In this scenario, the Icon Form will take precedence- it will be inserted as #1, making it the first possible entry and therefore being used by Explorer. Do not use #1 for any of your additional icons in Resources in this scenario, the results may be unpredictable.
+
+</details> 
