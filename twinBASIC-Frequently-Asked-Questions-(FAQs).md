@@ -138,9 +138,28 @@ This is currently the only way to import Forms, UserControls, and .res Resource 
 >[!NOTE]
 >If you import Forms or UserControls through this method, they are currently processed as plain text and will not be recognized by the compiler. This will be fixed in the future. For now, please import these as part of a VBP project.
 
+### Why do I see a lot of errors saying my variables are unrecognized?
+
+![image](https://github.com/user-attachments/assets/e409ea37-96ad-44c5-8017-3699ef04b53d)
+
+twinBASIC **does not** require `Option Explicit`. If you're seeing these errors, you may have overlooked a new feature of twinBASIC: automatically enabling `Option Explicit` project-wide. When you import a VB6 project, or create a new one, a small dialog pops up:
+
+![image](https://github.com/user-attachments/assets/05306a72-4ff6-427d-8970-969ef0c582e6)
+
+If you leave "Option Explicit ON" checked, that means it will be enforced project-wide, regardless of whether Option Explicit is used in the form/module/etc itself. If you uncheck it, you won't get any errors for it, just a warning: "This variable has been auto-declared by the compiler due to Option Explicit being OFF". If you want, you can disable that warning in Project Settings:
+
+![image](https://github.com/user-attachments/assets/2a1c71fd-f81c-4bd3-b61a-0f2979e8961f)
+
+For an existing project, the Project Scope Option Explicit can be turned on or off from Project Settings, under "Project: Option Explicit On":
+
+![image](https://github.com/user-attachments/assets/01009879-fdbc-4a8e-8683-353aab6193df)
+
+
 ### Does twinBASIC support addins?
 
-Addins for VB6 and VBA are not supported by the twinBASIC IDE. However, tB has it's own powerful addin infrastructure based on modern web technologies. See Samples 10 through 16 in the 'Samples' tab of the New Project dialog. 
+Addins for VB6 and VBA are not supported by the twinBASIC IDE. However, tB has it's own powerful addin infrastructure based on modern web technologies. See Samples 10 through 16 in the 'Samples' tab of the New Project dialog:
+
+![image](https://github.com/user-attachments/assets/0e24eb5c-c9af-49a9-a908-03968b211554) 
 
 twinBASIC supports **creating** addins for VBA. It's currently the only tool that supports creating these addins for 64bit Office using a language with 100% compatible syntax. See Sample 4 and Sample 5. 
 
