@@ -862,6 +862,11 @@ The following attributes are also available but haven't been described above:
 * `[DllStackCheck(False)]` attribute for DLL Declares giving minor codegen size reduction on 32-bit API calls.
 * `[Debuggable(False)]` attribute turns of breakpoints and stepping for the method or module.
 * `[PopulateFrom()]` to populate enums via JSON
+* `[Flags]` - Calculate implicit enum values as a flag set (powers of 2). (Note: To prevent confusion, once an explicit value is used, all remaining values after it must also be explicit)  
+![image](https://github.com/user-attachments/assets/4c4d2582-5c79-43bc-bd77-26cdfa49ed7f)
+
+
+
 
 Note that you can also use VBx attributes with the new syntax; `[PredeclaredId]`, `[Hidden]`, `[Restricted]` \etc.
 
