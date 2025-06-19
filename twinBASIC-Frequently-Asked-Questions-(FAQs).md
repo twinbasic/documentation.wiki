@@ -212,7 +212,7 @@ This is currently the only way to import Forms, UserControls, and .res Resource 
 
 ![image](https://github.com/user-attachments/assets/e409ea37-96ad-44c5-8017-3699ef04b53d)
 
-twinBASIC **does not** require `Option Explicit`. If you're seeing these errors, you may have overlooked a new feature of twinBASIC: automatically enabling `Option Explicit` project-wide. When you import a VB6 project, or create a new one, a small dialog pops up:
+While use is strongly recommended and considered a best practice, twinBASIC **does not** require `Option Explicit`. If you're seeing these errors, you may have overlooked a new feature of twinBASIC: automatically enabling `Option Explicit` project-wide. When you import a VB6 project, or create a new one, a small dialog pops up:
 
 ![image](https://github.com/user-attachments/assets/05306a72-4ff6-427d-8970-969ef0c582e6)
 
