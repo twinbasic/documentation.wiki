@@ -1008,6 +1008,10 @@ Easily display custom QR codes with a native control.
 This control allows you to create a number of frames within it with their size specified as a percentage, such that as the control is resized the frames within expand proportionally. For details and a video demonstration, Mike Wolfe's twinBASIC Weekly Update [covered it when released](https://nolongerset.com/twinbasic-update-april-29-2025/#experimental-multi-frame-control).\
 Combined with anchors and docking, this allows designing highly functional and complex layouts visually, without writing any code to handling resizing.
 
+### CheckMark Control
+![image](https://github.com/user-attachments/assets/5fc60b7b-4f54-445c-8504-451019b7ec55)
+
+Primarily intended for reports but available in Forms and UserControls as well, the CheckMark control provides a scalable check component where this is fixed to a single size in a normal CheckBox control.
 
 # Design Experience and Compiler Features
 
