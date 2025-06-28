@@ -216,7 +216,7 @@ While use is strongly recommended and considered a best practice, twinBASIC **do
 
 ![image](https://github.com/user-attachments/assets/05306a72-4ff6-427d-8970-969ef0c582e6)
 
-If you leave "Option Explicit ON" checked, that means it will be enforced project-wide, regardless of whether Option Explicit is used in the form/module/etc itself. If you uncheck it, you won't get any errors for it, just a warning: "This variable has been auto-declared by the compiler due to Option Explicit being OFF". If you want, you can disable that warning in Project Settings:
+If you leave "Option Explicit ON" checked, that means it will be enforced project-wide, regardless of whether `Option Explicit` is used in the form/module/etc itself. If you uncheck it, you won't get any errors for it, just a warning: "This variable has been auto-declared by the compiler due to Option Explicit being OFF". If you want, you can disable that warning in Project Settings:
 
 ![image](https://github.com/user-attachments/assets/2a1c71fd-f81c-4bd3-b61a-0f2979e8961f)
 
@@ -230,7 +230,7 @@ For an existing project, the Project Scope Option Explicit can be turned on or o
 
 <summary><h3>Does twinBASIC support addins?</h3></summary>
 
-Addins for VB6 and VBA are not supported by the twinBASIC IDE. However, tB has it's own powerful addin infrastructure based on modern web technologies. See Samples 10 through 16 in the 'Samples' tab of the New Project dialog:
+Addins for VB6 and VBA are not supported by the twinBASIC IDE. However, tB has its own powerful addin infrastructure based on modern web technologies. See Samples 10 through 16 in the 'Samples' tab of the New Project dialog:
 
 ![image](https://github.com/user-attachments/assets/0e24eb5c-c9af-49a9-a908-03968b211554) 
 
