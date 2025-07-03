@@ -31,7 +31,7 @@
 ---
 
 <sup>1</sup>: [IAccessibleWindowlessSite Interface on Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/api/ocidl/nn-ocidl-iaccessiblewindowlesssite)  
-<sup>2</sup>: Originally reported in [TwinBASIC GitHub Issue #1310 – Windowless Anchor Resizing Bug](https://github.com/twinbasic/twinbasic/issues/1310). Fixed in BETA 162.  
+<sup>2</sup>: Originally reported in [twinBASIC GitHub Issue #1310 – Windowless Anchor Resizing Bug](https://github.com/twinbasic/twinbasic/issues/1310). Fixed in BETA 162.  
 <sup>3</sup>: Overview of GDI handles and hWnd overhead in Windows UI architecture: [MSDN – Window Resources](https://learn.microsoft.com/en-us/windows/win32/winmsg/window-resources)  
 <sup>4</sup>: Background on Z-order rendering and Windows control layering: [Windows Controls - Z-order](https://learn.microsoft.com/en-us/windows/win32/winmsg/z-order)
 
@@ -63,15 +63,74 @@
 ### 🪟 Windowless Control Examples
 
 - **[SweetIceLolly/VB6-MemoryDC](https://github.com/SweetIceLolly/VB6-MemoryDC)** – A VB6 project demonstrating off-screen rendering using memory device contexts. Great for illustrating custom-drawn, windowless UI elements.  
-- **[fafalone/WinDevLib](https://github.com/fafalone/WinDevLib)** – A TwinBASIC library with low-level Win32 API wrappers. Includes examples of custom rendering and control logic that bypass hWnds.  
-- **[fafalone/EventTrace](https://github.com/fafalone/EventTrace)** – A TwinBASIC port of an ETW file activity monitor. Uses lightweight, non-windowed UI elements for performance.
+- **[fafalone/WinDevLib](https://github.com/fafalone/WinDevLib)** – A twinBASIC library with low-level Win32 API wrappers. Includes examples of custom rendering and control logic that bypass hWnds.  
+- **[fafalone/EventTrace](https://github.com/fafalone/EventTrace)** – A twinBASIC port of an ETW file activity monitor. Uses lightweight, non-windowed UI elements for performance.
 
 ### 🧱 Windowed Control Examples
 
-- **[fafalone/UIRibbonDemos](https://github.com/fafalone/UIRibbonDemos)** – TwinBASIC demos of the Windows Ribbon UI framework. Showcases interactive, hWnd-backed controls with full accessibility and Z-order behavior.  
+- **[fafalone/UIRibbonDemos](https://github.com/fafalone/UIRibbonDemos)** – twinBASIC demos of the Windows Ribbon UI framework. Showcases interactive, hWnd-backed controls with full accessibility and Z-order behavior.  
 - **[SweetIceLolly/DragControlsIDE](https://github.com/SweetIceLolly/DragControlsIDE)** – A VB6-based IDE-like interface with draggable, windowed controls. Useful for demonstrating layout and anchoring behavior.  
-- **[bclothier/TwinBasicSevenZip](https://github.com/bclothier/TwinBasicSevenZip)** – A TwinBASIC wrapper for 7-Zip COM integration. Includes a UI with standard windowed controls for file selection and progress.
+- **[bclothier/TwinBasicSevenZip](https://github.com/bclothier/TwinBasicSevenZip)** – A twinBASIC wrapper for 7-Zip COM integration. Includes a UI with standard windowed controls for file selection and progress.
+ 
+---
 
+### 🖨️ **Printing Mixed-Control Forms in VBx/twinBASIC**
+
+#### ✅ **What Works Out of the Box**
+
+* **Windowed controls** (e.g., `TextBox`, `CommandButton`) can often be captured using `Form.DrawToDC` or `PrintForm` in VB6, or by rendering the form’s `hDC` in twinBASIC.
+* **Windowless controls**, however, don’t have their own `hWnd` or device context, so they won’t appear unless you explicitly draw them.
+
+---
+
+#### 🧰 **Recommended Strategy**
+
+1. **Render the Entire Form to a Bitmap**
+
+   * In VB6: Use `BitBlt` or `PaintPicture` to copy the form’s visible area.
+   * In TwinBASIC: Use the form’s `Canvas` or `ICustomControl.Paint` logic to manually render windowless elements to a bitmap.
+
+2. **Ensure Windowless Controls Are Painted**
+
+   * For custom controls using `ICustomControl.Paint`, call their paint routines manually into the same bitmap or `DC`.
+   * If using `Canvas.AddElement`, simulate a paint pass with the same layout logic used during runtime.
+
+3. **Send the Bitmap to the Printer**
+
+   * Use `Printer.PaintPicture` in VB6 or `Printer.Canvas.DrawImage` in twinBASIC (if available).
+   * Alternatively, use `GDI` or `GDI+` APIs to send the bitmap to the printer’s `DC`.
+
+---
+
+#### 🧪 **Tips for Accuracy**
+
+* **Z-Order Matters**: Since windowless controls render behind windowed ones, draw them first.
+* **DPI Awareness**: Match the printer’s DPI to your form’s layout scale to avoid blurry output.
+* **Off-Screen Rendering**: Consider rendering to a memory `DC` or `StdPicture` object before printing to avoid flicker or partial paints.
+
+---
+
+#### **Code Snippet for twinBASIC**
+
+```vba
+' Example: Printing a Mixed-Control Form in twinBASIC
+Dim bmp As StdPicture
+Set bmp = CreateCompatibleBitmap(Me.Width, Me.Height)
+
+' Render windowless controls
+For Each ctrl In Me.Controls
+    If TypeOf ctrl Is ICustomControl Then
+        ctrl.Paint bmp.Canvas
+    End If
+Next
+
+' Render windowed controls 
+Me.DrawToDC bmp.Canvas
+
+' Send to printer 
+Printer.Canvas.DrawImage bmp, 0, 0`
+Printer.EndDoc
+```
 ---
 
 For DPI-aware, multi-monitor layout work, windowless controls can be a powerful tool—especially for static or decorative elements—but they demand more orchestration when interactivity or layering is involved. If you're building a hybrid layout, a mix of both types might give you the best of both worlds.
