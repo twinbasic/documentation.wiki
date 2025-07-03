@@ -27,9 +27,10 @@
 2. [Customize the UserDataFolder](https://github.com/twinbasic/documentation/wiki/twinBASIC-WebView2-Customize-The-UserDataFolder)
 3. [Information about re-entrancy](https://github.com/twinbasic/documentation/wiki/twinBASIC-WebView2-Information-about-re-entrancy)
 
-## New Language and IDE Features
+## Language and IDE Features
 1. [Overview of features new to twinBASIC](https://github.com/twinbasic/documentation/wiki/twinBASIC-Features) (compared to VBx)
 2. [Control Anchoring and Docking ‐ Automatic size and position management](https://github.com/twinbasic/documentation/wiki/Control-Anchoring-and-Docking-%E2%80%90-Automatic-size-and-position-management)
+3. [Windowless vs. Windowed Controls in VBx and twinBASIC](https://github.com/twinbasic/documentation/wiki/Windowless-vs.-Windowed-Controls-in-VBx-and-twinBASIC)
 
 ## twinBASIC Compiler Constants
 1. [List of available compiler constants](https://github.com/twinbasic/documentation/wiki/twinBASIC-Compiler-Constants)
