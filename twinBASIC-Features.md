@@ -620,6 +620,8 @@ Private Sub Test()
 End Sub
 ```
 
+For functions which contain the `va_list` type as part of their arguments the ParamArray declaration must be `ByRef`
+
 ### `[PreserveSig]`
 The `[PreserveSig]` attribute was described earlier for COM methods, but it can also be used on API declares. For APIs, the default is `True`. So therefore, you can specify `False` in order to rewrite the last parameter as a return. Example:
 
