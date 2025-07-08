@@ -294,3 +294,11 @@ Note that this will not be set as the icon of any form; icons for forms are set 
 You may set both the Icon Form option and include additional ICON resources. In this scenario, the Icon Form will take precedence- it will be inserted as #1, making it the first possible entry and therefore being used by Explorer. Do not use #1 for any of your additional icons in Resources in this scenario, the results may be unpredictable.
 
 </details> 
+
+<details>
+
+<summary><h3>Why are EXEs produced by twinBASIC larger than VB6?</h3></summary>
+
+The large majority of functionality, including major pieces like the Forms engine, is provided in VB6 applications/components by the msvbvm60.dll runtime, a 1.4MB file. twinBASIC applications/components have no such outside dependency; the Forms engine and all other functionality is included in the single exe, so the combined size isn't too far off. EXE size is expected to be reduced significantly with the introduction of LLVM-optimized compilation, coming soon.
+
+</details> 
