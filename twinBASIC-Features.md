@@ -150,7 +150,7 @@ You can see that the Honk method is only implemented by the parent class, then c
 There is native support for calling a function by pointer, by way of `Delegate` syntax. A delegate in twinBASIC is a function pointer type that's compatible with LongPtr. `AddressOf` returns a delegate type, that's also backwards compatible with `LongPtr`.
 
 The syntax looks like this:
-7
+
 ```vba
     Private Delegate Function Delegate1 (ByVal A As Long, ByVal B As Long) As Long
     
@@ -929,6 +929,9 @@ You no longer face an incredibly limited format selection for images in tB Forms
 
 ### Improved `LoadPicture`
 Additionally, `LoadPicture` can load all image types directly from a byte array, rather than requiring a file on disk. You can use this to load images from resource files or other sources. Note that if your projects references stdole2.tlb (most do), currently you must qualify it as `Global.LoadPicture` to get tB's custom binding that supports byte arrays.
+
+### High quality scaling in Image controls
+Image controls now offer a `StretchMode` property that allows you to choose Bilinear, Bicubic, Lanczos3 and Lanczos8 strectching algorithms, which are far superior to the default stretching algorithm. These use built in algorithms so do not add additional depencies or API calls.
 
 ## Transparency and Alpha Blending on Forms
 
