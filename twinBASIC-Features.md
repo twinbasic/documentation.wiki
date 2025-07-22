@@ -84,7 +84,7 @@ End Interface
 
 
 ### Defining coclasses
-In addition to interfaces, twinBASIC also allows defining coclasses-- creatable classes that implement one or more defined interfaces. Like interfaces, these too must be in .twin files and not legacy .bas/.cls files, and must appear prior to the `Class` or `Module` statement. The generic form is:
+In addition to interfaces, twinBASIC also allows defining coclasses -- creatable classes that implement one or more defined interfaces. Like interfaces, these too must be in .twin files and not legacy .bas/.cls files, and must appear prior to the `Class` or `Module` statement. The generic form is:
 
 ```vba
 [CoClassId("00000000-0000-0000-0000-000000000000")]
@@ -95,13 +95,14 @@ CoClass <name>
     *<additional Interface items>*
 End CoClass
 ```
-Each coclass must specify a `[Default]` interface, a source interface and additional interfaces are optional. Each represents a contract that the class will provide an implementation of the given interface. Note that at this time, twinBASIC does not yet support defining `dispinterface` interfaces, the usual form of Source interfaces for events.
+Each coclass must specify at least one interface but may have several more. It can optionally mark an interface as default or a source. It is typical and highly recommended that an interface be marked with `[Default]` attribute and in cases where it has events to also specify `[Default, Source]` to indicate the default interface used for events. Each represents a contract that the class will provide an implementation of the given interface. Note that at this time, twinBASIC does not yet support defining `dispinterface` interfaces (aka, dispatch-only interface) the usual form of source interfaces for events.
 
 The attributes available for coclasses are as follows:
 * `[Description("text")]` - Provides a description in info popups and other places.
 * `[ComCreatable(True/False)]` - Indicates that this coclass can be created with the `New` keyword. This is *True* by default. 
 * `[AppObject]` - Indicates the class is part of the global namespace. You should not include this attribute without a full understanding of the meaning.
 * `[Hidden]` - Hides the coclass from appearing in certain places. 
+* `[CoClassCustomConstructor("fully qualified path to factory method")]` - Allows custom logic for creating and returning a new instance of the coclass' implementation.
 
 #### Example
 ```vba
@@ -112,6 +113,63 @@ CoClass Foo
 End CoClass
 ```
 Where `IFoo` and `IBar` are interface defined with the `Interface` syntax described earlier.
+
+For custom constructor, you should provide a method on a module to create the instance. Here's an example of how this can be achieved.
+```vba
+[InterfaceId("016BC30A-A8E0-4AAF-93AE-13BD838A149E"))]
+Public Interface IFoo
+    Sub Foo()
+End Interface
+
+[InterfaceId("2A20E655-30A4-4534-86BC-6A7E281C425D")]
+Public Interface IBar
+    Sub Bar()
+End Interface
+
+[CoClassId("7980D953-10BF-478C-93BB-DD0093315D96")]
+[CoClassCustomConstructor("FooFactory.CreateFoo")]
+[COMCreatable(True)]
+Public CoClass Foo
+    [Default] Interface IFoo
+    Interface IBar
+End CoClass
+
+' The implementation do not have to be exposed. The coclass is a sufficient description
+' and we should implement the interfaces that the coclass exposes.
+Private Class FooImpl
+    Implements IFoo
+    Implements IBar
+    
+    Public Sub Foo() Implements IFoo.Foo
+        Debug.Print "Foo ran"
+    End Sub
+
+    Public Sub Bar() Implements IBar.Bar
+        Debug.Print "Bar ran"
+    End Sub
+End Class
+
+Public Module FooFactory
+    ' The signature must be "preserved", returning a HRESULT
+    ' and the new instance via the "out" parameter. 
+    ' Note that we new up the FooImpl but return the Foo coclass.
+    Public Function CreateFoo(ByRef RHS As Foo) As Long
+        Set RHS = New FooImpl
+        Return 0 ' S_OK
+    End Function
+End Module
+
+Public Module Test
+    Public Sub DoIt()
+        Dim MyFoo As Foo
+        ' create a new instance of coclass Foo 
+        ' this implicilty calls the custom constructor
+        ' in the FooFactory.
+        Set MyFoo = New Foo
+        MyFoo.Foo
+    End Sub
+End Module
+```
 
 ### Enhancements to `Implements`
 * `Implements` in twinBASIC is allowed on inherited interfaces-- for instance, if you have `Interface IFoo2 Extends IFoo`, you then use `Implements IFoo2` in a class, where in VBx this would not be allowed. You'll need to provide methods for all inherited interfaces (besides `IDispatch` and `IUnknown`). The class will mark all interfaces as available-- you don't need a separate statement for `IFoo`, it will be passed through `Set` statements (and their underlying `QueryInterface` calls) automatically.
@@ -144,6 +202,7 @@ It's now possible to have simple inheritance among classes. For example, if you 
 ![image](https://github.com/twinbasic/documentation/assets/7834493/b0724fe2-636d-47db-a8fc-531a585ddaf9)
 
 You can see that the Honk method is only implemented by the parent class, then called from the child class when you click the CodeLens button to run the sub in place from the IDE.
+
 
 ## Delegate types for Call By Pointer
 
