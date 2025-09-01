@@ -952,7 +952,7 @@ Others with a similar format should be accepted depending on system support.
 
 ## New Built-in functions:
 
-In addition to the new datatype-related and component name functions already described, the standard builtin `VBA` library functions include:
+In addition to the new datatype-related and component name functions already described, the standard builtin `VBA` library now includes:
 
 * `IsArrayInitialized(variable)` - Determines if an array is initialized. Note: A `Variant` declared as empty array with `Array()` will return `True`. 
 * `RGBA(r, g, b, a)` - Like the `RBG()` function, only including the alpha channel.
@@ -980,6 +980,13 @@ tB has built in support for some of the most commonly used runtime functions, fo
 * `vbaAryMove` and `vbaRefVarAry` (currently only with a `Declare` statement).
 * tB also has an instrinsic `VarPtr` but will still redirect calls via a declare statement, e.g. aliases used for arrays (though tB's `VarPtr` supports arrays natively).
 
+### New `App` object properties
+
+* `App.IsInIDE` - `True` when running from the IDE.
+* `App.IsElevated` - Returns whether the program is currently running with administrator rights.
+* `App.LastBuildPath` - Returns the full path of the last build. Does not persist between compiler/IDE restarts.
+* `App.Build` - For the additional version number field.
+* `App.ModulePath` - Returns the full path of the currently executing module. For example, if placed in a DLL and called from an EXE, the path of the DLL would be returned. Also, the twinBASIC debugger DLL is given when running from the IDE, when the method is in the app itself.
 
 # GUI components 
 
@@ -1043,7 +1050,7 @@ The best option is Krool's VBCCR and VBFlexGrid projects. These are now availabl
 
 Additionally, the original OCX controls provided by Microsoft will work fine; however, they're mostly 32-bit only. The x64 version of `MSComCtl.ocx` doesn't come with Windows and isn't legally redistributable but if you have Office 64bit, it works in tB.
 
-## Misc additional control properties
+## Misc additional control properties and enhancements
 
 * `TextBox.NumbersOnly` property: Restricts input to 0-9 by setting the `ES_NUMBER` style on the underlying control.
 
@@ -1058,6 +1065,8 @@ Additionally, the original OCX controls provided by Microsoft will work fine; ho
 * `Label.Angle` property (in degrees, rotates the label text)
 
 * `Label.BorderCustom` property (has suboptions to set size, padding and color of borders independently for each side). 
+
+* `Timer.Interval` can now be set to any positive `Long` instead of being limited to 65,535.
 
 ## New Controls
 
