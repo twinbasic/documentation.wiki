@@ -40,6 +40,10 @@ This is a guide to the built in compiler constants in twinBASIC. It includes the
 **Purpose:** Provides a `Long` value giving the current twinBASIC Build Number.\
 **Value:** Currently this is the same as the "BETA" number, e.g. for Beta 610 it will have a value of 610.
 
+## `TWINBASIC_BUILD_TYPE`
+**Purpose:** Allows conditional compilation based on whether the project is an exe, dll, or ocx.\
+**Value:** A `String` that can be one of "Standard EXE", "Standard DLL", "ActiveX DLL", or "ActiveX Control", determined by the "Build Type" option in Project Settings.
+
 
 # Usage
 
@@ -52,6 +56,9 @@ Usage of these follows the standard syntax of using a hashtag before the standar
         'We're in either 64bit VBA7 or 64bit twinBASIC
         #If TWINBASIC Then
             'We're in 64bit twinBASIC
+            #If TWINBASIC_BUILD_TYPE = "ActiveX Control" Then
+                'And we're building an OCX
+            #End If
         #Else
             'We're in 64bit VBA7
         #End If
