@@ -161,8 +161,7 @@ This issue is sometimes encountered on Windows 7. To be used on Windows 7, the O
 
 tB does not require a full installation process, you need only extract the ZIP file. Download the latest version from the [Releases page](https://github.com/twinbasic/twinbasic/releases), named `twinBASIC_IDE_BETA_xxx.zip` (where xxx is a version number; click on 'Assets' to expand the file list if it's not already visible), and extract the contents of the zip to a folder of your choice. It will run from this folder; some settings will be placed in AppData.  
 
-> [!IMPORTANT]
-> It's highly recommended that you either install each new version to a new folder, or first delete all existing files in the destination folder. Unusual bugs have been traced to simply attempting to overwrite old installations with new ones.
+**NOTE:** It's highly recommended that you either install each new version to a new folder, or first delete all existing files in the destination folder. Unusual bugs have been traced to simply attempting to overwrite old installations with new ones.
 
 
 </details>
@@ -202,8 +201,7 @@ This is currently the only way to import Forms, UserControls, and .res Resource 
 
 ![image](https://github.com/twinbasic/documentation/assets/7834493/60335cfc-3573-489a-90e9-9dbec2b2113c)
 
->[!NOTE]
->If you import Forms or UserControls through this method, they are currently processed as plain text and will not be recognized by the compiler. This will be fixed in the future. For now, please import these as part of a VBP project.
+**NOTE:** If you import Forms or UserControls through this method, they are currently processed as plain text and will not be recognized by the compiler. This will be fixed in the future. For now, please import these as part of a VBP project.
 
 </details>
 <details>
@@ -271,8 +269,7 @@ MESSAGETABLE
 For other standard types, you must use the # (pound sign) followed their number. For example, for DIALOG (RT_DIALOG) resources, do not name the folder dialog, it must be named `#5`. ANICURSOR would be named `#21`. And so on, for the [standard types](https://learn.microsoft.com/en-us/windows/win32/menurc/resource-types) with `RT_` constants. For any others, you can use any name you want, e.g. UIFILE can just be named UIFILE. 
 
 
->[!NOTE]
->At this time, .res files can only be imported as part of a VBP.
+Note: At this time, .res files can only be imported as part of a VBP.
 
 </details>
 <details>
@@ -294,6 +291,17 @@ Note that this will not be set as the icon of any form; icons for forms are set 
 You may set both the Icon Form option and include additional ICON resources. In this scenario, the Icon Form will take precedence- it will be inserted as #1, making it the first possible entry and therefore being used by Explorer. Do not use #1 for any of your additional icons in Resources in this scenario, the results may be unpredictable.
 
 </details> 
+
+<details>
+
+<summary><h3>What are the runtime requirements for twinBASIC-produced EXEs/binaries?</h3></summary>
+
+Programs and modules/controls produced by twinBASIC have no native dependencies besides standard Windows system DLLs and are completely standalone/portable, besides of course 3rd party files your code may use. No runtime is required to be present.\
+Currently the minimum supported Windows version is **Windows XP**, with Windows 2000 support likely in the future. There are no current plans to support Windows ME, 98, 95, NT4, or earlier versions, as these lack key features for basic modernization provided by tB.\
+Certain new tB-exclusive features like child control transparency require newer versions only if they're used.\
+Everything should also work under WINE and ReactOS, but testing, while successful, has been minimal. Please share your experiences if you try this.
+
+</details>
 
 <details>
 
