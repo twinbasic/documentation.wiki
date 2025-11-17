@@ -1175,6 +1175,8 @@ Additionally, the original OCX controls provided by Microsoft will work fine; ho
 
 * `Timer.Interval` can now be set to any positive `Long` instead of being limited to 65,535.
 
+* `StrConv()` now has `vbUTF8` / `vbFromUTF8`
+
 ## New Controls
 
 ### QR Code Control
