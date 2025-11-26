@@ -526,6 +526,7 @@ Dim lpfn As LongPtr = AddressOf foo1.bar
 
 ## Enhanced pointer functionality
 
+### `CType(Of )`
 The `CType(Of <type>)` operator specifies an explicit intent to cast one type to another. This can be used for casting `LongPtr` (or `Long` on 32bit/`LongLong` on 64bit) to a custom user-defined type, with or without making a copy of it, depending on the usage. This allows not just for casting directly without a `CopyMemory` call, but also, setting the members of a UDT represented only by a pointer, without copying memory back and forth.
 
 Consider the following UDTs:
@@ -592,6 +593,20 @@ End Sub
 ```
 
 Free standing use and nesting is also allowed; the above will print `4`. While the examples here are local code only, this is particularly useful for APIs, where you're forced to work with pointers extensively.
+
+### Substitute pointers for UDTs
+
+In both APIs and local methods, any argument taking a user-defined type can instead be passed a `ByVal LongPtr`, with the new special constant `vbNullPtr` used for a null pointer:
+
+```vba
+Public Declare PtrSafe Function CreateFileW Lib "kernel32" (ByVal lpFileName As LongPtr, ByVal dwDesiredAccess As Long, ByVal dwShareMode As Long, lpSecurityAttributes As SECURITY_ATTRIBUTES, ByVal dwCreationDisposition As Long, ByVal dwFlagsAndAttributes As Long, ByVal hTemplateFile As LongPtr) As LongPtr
+
+hFile = CreateFileW(StrPtr("name"), 0, 0, ByVal vbNullPtr, ...)
+'---or---
+Dim pSec As SECURITY_ATTRIBUTES
+Dim lPtr As LongPtr = VarPtr(pSec)
+hFile = CreateFileW(StrPtr("name"), 0, 0, ByVal lPtr, ...)
+```
 
 
 ## `Len/LenB(Of <type>)` Support
@@ -847,7 +862,53 @@ Similar to the above, for forms/UCs/classes that use `Implements`, you can use `
 >These are opt-in and optional\
 >For compatibility, twinBASIC will always continue to support the traditional syntax for event handling and Implements, and you're not required to use this new syntax (or *any* of the additions described in this article). Whether or not automatically created prototypes use this syntax is controlled via IDE Options: "IDE: Use new handles/implements syntax".
 
-## Custom UDT packing
+## Enhancements to user-defined types (UDTs)
+
+## Procedures and events
+
+You can now place methods inside UDTs, as well as API declarations. With APIs, if the first parameter is named `Me` and is the same type as the UDT, it's treated as an implicit member call,
+
+```vba
+Type HWND
+   Value As LongPtr ' the raw HWND
+   Public DeclareWide PtrSafe Function BringWindowToTop Lib "user32" (ByVal Me As HWND) As Long
+End Type
+...
+myHwnd.BringWindowToTop()
+```
+
+There's also associated events, including a constructor and destructor that make it possible to create lightweight objects, like a C++ class;
+```vba
+    Type myType
+        a As Long
+    
+        Private Sub Type_Initialize()
+            ' NOTE: currently you can only access the UDT members using the "Me." prefix
+        End Sub
+        
+        Private Sub Type_Assignment(ByVal RHS As Variant)    ' TIP: You can change the RHS type, and you can define multiple assignment functions
+            ' NOTE: currently you can only access the UDT members using the "Me." prefix
+        End Sub
+        
+        Private Function Type_Conversion() As Variant ' TIP: you can change the return type here, and you can define multiple conversion functions
+            ' NOTE: currently you can only access the UDT members using the "Me." prefix
+        End Function
+        
+        Private Function Type_DebugView() As String
+            ' NOTE: currently you can only access the UDT members using the "Me." prefix
+        End Function
+        
+        Private Sub Type_Terminate()
+            ' NOTE: currently you can only access the UDT members using the "Me." prefix
+        End Sub
+    
+    End Type
+```
+
+UDTs of these types are still stack allocated structs that can be used with standard Win32 APIs.
+
+
+### Custom UDT packing
 If you've done extensive work with the Windows API, every so often you'll come across user-defined types that have an extraneous member added called pad, padding, reserved, etc, that doesn't appear in the documentation for that type. This is the result of the UDT applying packing rules different from the default. By default, UDTs have hidden spacing bytes that make their largest sized member appear at a multiple of it's size, and making the entire UDT be a multiple of that size. Consider the following UDT:
 ```vba
 Private Type MyUDT
