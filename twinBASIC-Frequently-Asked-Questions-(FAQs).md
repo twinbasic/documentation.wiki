@@ -197,11 +197,14 @@ The easiest way is through the import wizard. When you first start the twinBASIC
 
 ![image](https://github.com/twinbasic/documentation/assets/7834493/7e1cb69c-6db3-4f3f-aea1-c1fae25938a2)
 
-This is currently the only way to import Forms, UserControls, and .res Resource files. For standard modules and class modules, you can import them individually by right-clicking the 'Sources' folder in the Project Explorer, and choosing Import file:
+You can import individual files, from VB projects or any type, through the Import option on the Add menu, under Project or by right clicking the desired folder in the Project Explorer pane:
 
-![image](https://github.com/twinbasic/documentation/assets/7834493/60335cfc-3573-489a-90e9-9dbec2b2113c)
+<img width="677" height="608" alt="image" src="https://github.com/user-attachments/assets/2b32ab8c-fabc-4f42-9e6b-06e85574eaf4" />
 
-**NOTE:** If you import Forms or UserControls through this method, they are currently processed as plain text and will not be recognized by the compiler. This will be fixed in the future. For now, please import these as part of a VBP project.
+**NOTE:** You can select .bas/.cls files individually, but to import Forms, UserControls, Property Pages, and Resource Files you must currently select the .vbp file they're associated with. You'll then be shown a list of files you can import (with their new twinBASIC extensions .tbform/.twin etc-- make sure to import both, e.g. for Form1.frm you'll see Form1.frm.tbform and Form1.frm.twin:
+
+<img width="413" height="441" alt="image" src="https://github.com/user-attachments/assets/16833fae-4bd7-418f-bb16-691a611a5b01" />
+
 
 </details>
 <details>
