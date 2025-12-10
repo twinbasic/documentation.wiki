@@ -22,7 +22,8 @@ twinBASIC is the work of Wayne Phillips, who operates the company [Everything Ac
 
 <summary><h3>Where can I get twinBASIC?</h3></summary>
 
-The latest version can be downloaded from the [Releases section](https://github.com/twinbasic/twinbasic/releases) of the [main twinBASIC GitHub repository](https://github.com/twinbasic/twinbasic).
+The latest version can be downloaded from the [Releases section](https://github.com/twinbasic/twinbasic/releases) of the [main twinBASIC GitHub repository](https://github.com/twinbasic/twinbasic). See [How do I install twinBASIC](https://github.com/twinbasic/documentation/wiki/twinBASIC-Frequently-Asked-Questions-(FAQs)#how-do-i-install-twinbasic) for more information on installation.
+
 
 </details>
 <details>
@@ -159,9 +160,11 @@ This issue is sometimes encountered on Windows 7. To be used on Windows 7, the O
 
 <summary><h3>How do I install twinBASIC?</h3></summary>
 
-tB does not require a full installation process, you need only extract the ZIP file. Download the latest version from the [Releases page](https://github.com/twinbasic/twinbasic/releases), named `twinBASIC_IDE_BETA_xxx.zip` (where xxx is a version number; click on 'Assets' to expand the file list if it's not already visible), and extract the contents of the zip to a folder of your choice. It will run from this folder; some settings will be placed in AppData.  
+tB does not require a full installation process, you need only extract the ZIP file. Download the latest version from the [Releases page](https://github.com/twinbasic/twinbasic/releases), named `twinBASIC_IDE_BETA_xxx.zip` (where xxx is a version number; click on 'Assets' to expand the file list if it's not already visible).
 
-**NOTE:** It's highly recommended that you either install each new version to a new folder, or first delete all existing files in the destination folder. Unusual bugs have been traced to simply attempting to overwrite old installations with new ones.
+<img width="921" height="170" alt="image" src="https://github.com/user-attachments/assets/ac019c1a-dcef-4964-a730-bc5b86c644ba" />
+
+Download the zip and extract it to an **empty** folder. Do not simply overwrite a previous version; either delete everything in the folder or use a different one. Odd errors have been known to occur otherwise.  It will run from this folder; some settings will be placed in AppData. 
 
 
 </details>
