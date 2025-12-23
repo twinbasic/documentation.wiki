@@ -19,7 +19,9 @@ If you'd like to contribute directly to the documentation repository (github.com
 
 > [!IMPORTANT]
 > If you notice spam or abusive content in the wiki, please report it:
-> 1. By [submitting an issue](https://github.com/twinbasic/documentation/issues), or
-> 2. on our [docs Discord channel](https://discord.com/channels/927638153546829845/1021635324809596988).
+> 1. By [submitting an issue](https://github.com/twinbasic/documentation/issues), and/or
+> 2. on our [docs Discord channel](https://discord.com/channels/927638153546829845/1021635324809596988);
+> 3. In cases of gross abuse, don't hesitate to [report the offending user directly to GitHub][reporting].
 
 [create]: https://github.com/twinbasic/documentation/wiki/_new
+[reporting]: https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam
