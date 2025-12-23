@@ -5,3 +5,17 @@ The wiki is meant as a supplement to the documentation. It facilitates quick con
 See [docs.twinbasic.com](https://docs.twinbasic.com) for the published version of documentation.
 
 If you'd like to contribute directly to the documentation repository (github.com/twinbasic/documentation), pull requests are welcome!
+
+> [!NOTE]
+> Anyone with an established GitHub account (not brand new users) can contribute to the Wiki.
+> We encourage on-topic contributions from everyone.
+>
+> However, off-topic content as well as content that violates GitHub community
+> standards will be removed, and the involved users will be reported to GitHub
+> to protect our community. That's the only way for this Wiki to stay open for
+> public contributions.
+
+> [!IMPORTANT]
+> If you notice spam or abusive content in the wiki, please report it:
+> 1. By [submitting an issue](https://github.com/twinbasic/documentation/issues), or
+> 2. on our [docs Discord channel](https://discord.com/channels/927638153546829845/1021635324809596988).
