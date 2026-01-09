@@ -6,7 +6,7 @@ However, keep in mind that public at large can contribute to this wiki. **Never 
 
 **To contribute, please [create a new page][create], or edit an existing page _other than this home page_**.
 
-See [docs.twinbasic.com](https://docs.twinbasic.com) for the published version of documentation.
+See [docs.twinbasic.com](https://docs.twinbasic.com) for the official documentation.
 
 If you'd like to contribute directly to the documentation repository (https://github.com/twinbasic/documentation), pull requests are welcome and appreciated!
 
