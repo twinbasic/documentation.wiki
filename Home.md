@@ -1,14 +1,11 @@
 ### Welcome to the twinBASIC wiki!
 
-The wiki is meant as a supplement to the documentation. It facilitates quick contributions. Over time, the team will be incorporating those into the documentation.
+The wiki was formerly the official documentation repository for twinBASIC before that was migrated to be built from the markdown documents in this repo and hosted at [docs.twinbasic.com](https://docs.twinbasic.com). As such many of the pages here simply contain links to redirect to the official docs. If you'd like to contribute directly to the documentation repository (https://github.com/twinbasic/documentation), pull requests are welcome and appreciated!
 
-However, keep in mind that public at large can contribute to this wiki. **Never run untrusted code from the web, or code you're unsure about, and follow any content here with CAUTION.**
+This wiki is still available as a supplement to the main documentation. It facilitates quick contributions for anyone with an established GitHub account without the overhead of pull requests. Over time, the team will be incorporating those into the documentation. However, keep in mind that public at large can contribute to this wiki. **Never run untrusted code from the web, or code you're unsure about, and follow any content here with CAUTION.**
 
 **To contribute, please [create a new page][create], or edit an existing page _other than this home page_**.
 
-See [docs.twinbasic.com](https://docs.twinbasic.com) for the official documentation.
-
-If you'd like to contribute directly to the documentation repository (https://github.com/twinbasic/documentation), pull requests are welcome and appreciated!
 
 > [!NOTE]
 > Anyone with an established GitHub account (not brand new users) can contribute to the Wiki.
