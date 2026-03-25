@@ -76,7 +76,7 @@ A project-level setting allows you to control where the Fusion host EXE is gener
 
 - **ActiveX Hosting EXE Output Path**
 
-<img width="1649" height="704" alt="tbFusionProjectSettings" src="https://github.com/user-attachments/assets/cfb91169-3b7e-4b3d-98aa-bfbdca7944c8" />
+<img width="1649" height="504" alt="tbFusionProjectSettings" src="https://github.com/user-attachments/assets/cfb91169-3b7e-4b3d-98aa-bfbdca7944c8" />
 
 If left blank (default), the standard build path set in the project settings is used.  Unless overriden, the standard build path is:
 ${SourcePath}\Build${ProjectName}_${Architecture}.${FileExtension}
@@ -91,7 +91,7 @@ This allows Fusion host EXEs to be clearly distinguished from normal build outpu
 
 Each COM reference (type library) exposes Fusion-specific options.
 
-![Uploading tbFusionPerLibraryOptions.png…]()
+<img width="737" height="323" alt="tbFusionPerLibraryOptions" src="https://github.com/user-attachments/assets/f1f2790a-0094-4843-809f-a8a9e928fd41" />
 
 ### ActiveX Fusion Mode
 
