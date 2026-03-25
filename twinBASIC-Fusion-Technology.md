@@ -4,6 +4,8 @@
 
 Traditionally, ActiveX controls must match the bitness of the host application.  This limitation has long prevented the use of legacy 32-bit controls in modern 64-bit applications. Fusion removes this restriction by introducing a bridging layer that allows cross-architecture interaction.
 
+Please note: this technology has currently only been tested on Windows 10 and 11 machines.  Results may vary on older operating systems.
+
 ## What does "out-of-process" mean?
 
 An **out-of-process** component runs in a separate executable (process) rather than within the same memory space as the main application.
