@@ -69,9 +69,9 @@ This additional EXE acts as the out-of-process container for those controls and 
 
 A project-level setting allows you to control where the Fusion host EXE is generated:
 
-- **ActiveX Hosting EXE Output Path**
+- **ActiveX Fusion Host EXE Output Path**
 
-<img width="1649" height="504" alt="tbFusionProjectSettings" src="https://github.com/user-attachments/assets/cfb91169-3b7e-4b3d-98aa-bfbdca7944c8" />
+<img width="800" height="400" alt="tbFusionProjectSettings" src="https://github.com/user-attachments/assets/9ffc87ac-250d-40a4-bb47-669b607ad76f" />
 
 If left blank (default), the standard build path set in the project settings is used.  Unless overriden, the standard build path is:
 ${SourcePath}\Build${ProjectName}_${Architecture}.${FileExtension}
@@ -138,7 +138,7 @@ For compiled builds at runtime:
 If required, you can override this behaviour:
 
 ```vb
-App.AxHostEXEPath = "C:\Path\To\Host.exe"
+App.FusionHostEXEPath = "C:\Path\To\Host.exe"
 ```
 
 ### Important:
