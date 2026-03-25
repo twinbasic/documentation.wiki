@@ -90,41 +90,32 @@ Each COM reference (type library) exposes Fusion-specific options.
 
 Controls how (and if) Fusion is applied for a given library.
 
-Available options:
+**Available options:**
 
-- `none`  
-- `auto` *(default)*  
-- `fusion32To64`  
-- `fusion64To32`  
-- `fusionAllTo32`  
-- `fusionAllTo64`  
-
-**Behaviour:**
-
-- **auto**  (DEFAULT)
+- `auto`  (DEFAULT)
   
   Enables Fusion automatically only when the library is not available for the current architecture  
   - 32-bit control in 64-bit build → uses `fusion64To32`  
   - 64-bit control in 32-bit build → uses `fusion32To64`  
 
-- **fusion32To64**  
+- `fusion32To64`  
   - 32-bit builds: generates and uses a **64-bit host EXE**  
   - 64-bit builds: Fusion is not used  
 
-- **fusion64To32**  
+- `fusion64To32`  
   - 64-bit builds: generates and uses a **32-bit host EXE**  
   - 32-bit builds: Fusion is not used  
 
-- **fusionAllTo64**  
-  - Both 32-bit and 64-bit builds use a **64-bit host EXE**
+- `fusionAllTo64`  
+  - Both 32-bit and 64-bit builds use a **64-bit host EXE**  
 This option allows you to run these controls as out-of-process Fusion controls on both architectures.
 
-- **fusionAllTo32**  
+- `fusionAllTo32`  
   - Both 32-bit and 64-bit builds use a **32-bit host EXE**  
 This option allows you to run these controls as out-of-process Fusion controls on both architectures.
 
-- **none**  
-  Disables Fusion entirely for this library  
+- `none`  
+  - Disables Fusion entirely for this library  
 
 Please note: you cannot mix and match the explicit "Fusion Mode" settings across multiple libraries (except for 'auto' and 'none' modes, which can always be used).
 
