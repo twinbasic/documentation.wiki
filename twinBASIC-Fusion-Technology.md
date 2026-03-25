@@ -55,9 +55,7 @@ This changes how events are delivered across the IPC boundary and can help avoid
 
 When you open a twinBASIC project, the compiler evaluates whether all referenced ActiveX controls are available and registered for the current architecture.
 
-If one or more controls are not registered for the current architecture  
-
-then twinBASIC will automatically generate a **Fusion host EXE** alongside your project, when required.
+If one or more controls are not registered for the current architecture then twinBASIC will automatically generate a **Fusion host EXE** alongside your project, when required.
 
 When this occurs, you will see a note in the DEBUG CONSOLE:
 
