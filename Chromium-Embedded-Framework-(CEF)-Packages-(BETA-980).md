@@ -78,22 +78,38 @@ depending on your target environment.
 
 # Downloading Runtime Files
 
-CEF runtime packages are available here:
+Download the runtime ZIP file matching both:
 
-https://github.com/twinbasic/cef-runtimes/releases/tag/v1.0.0
+- the CEF version you want to target
+- your application bitness (Win32 or Win64)
 
-Available runtime ZIP files:
+## v49 Runtime Downloads
 
-```text
-cefRuntime49_win32.zip
-cefRuntime49_win64.zip
+### Win32
+https://github.com/twinbasic/cef-runtimes/releases/download/v1.0.0/cefRuntime49_win32.zip
 
-cefRuntime109_win32.zip
-cefRuntime109_win64.zip
+### Win64
+https://github.com/twinbasic/cef-runtimes/releases/download/v1.0.0/cefRuntime49_win64.zip
 
-cefRuntime145_win32.zip
-cefRuntime145_win64.zip
-```
+---
+
+## v109 Runtime Downloads
+
+### Win32
+https://github.com/twinbasic/cef-runtimes/releases/download/v1.0.0/cefRuntime109_win32.zip
+
+### Win64
+https://github.com/twinbasic/cef-runtimes/releases/download/v1.0.0/cefRuntime109_win64.zip
+
+---
+
+## v145 Runtime Downloads
+
+### Win32
+https://github.com/twinbasic/cef-runtimes/releases/download/v1.0.0/cefRuntime145_win32.zip
+
+### Win64
+https://github.com/twinbasic/cef-runtimes/releases/download/v1.0.0/cefRuntime145_win64.zip
 
 ---
 
